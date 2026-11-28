@@ -1912,10 +1912,20 @@ async function briefImportList(env, briefId) { const L = (await env.TRADES.get("
 // background PER SCRIPT showing what that script is about — objects, places, hands; never faces or posed people. Layout, script length and
 // line pacing unchanged (operator: those "worked very well").
 const VSTYLE_FALLBACK = { format: "one_line", typography: { headlineFont: "Inter", headlineWeight: 900, headlineSizeVmin: 7.4, headlineTracking: -2.5, captionFont: "Inter", captionWeight: 600, captionSizeVmin: 6.2, captionTracking: -1, keyWordWeight: 800, textTransform: "none" },
-  colors: { text: "#ffffff", highlight: "#16a34a", shade: "#0f1f2e", shadeOpacity: 0.38, ctaBg: "#0f7a3a", ctaText: "#ffffff" }, pacing: { wordsPerSecond: 2.8, minSeconds: 1.6, maxSeconds: 6 },
+  colors: { text: "#ffffff", highlight: "#16a34a", shade: "#0f1f2e", shadeOpacity: 0.38, ctaBg: "#0f7a3a", ctaText: "#ffffff", captionBg: "" }, pacing: { wordsPerSecond: 2.8, minSeconds: 1.6, maxSeconds: 6 },
   lines: { maxWordsPerLine: 12, minLines: 5, maxLines: 8, headlineMaxWords: 8, keyWords: "one per line" },
   backgrounds: { mode: "per_script", direction: "", settings: [], objects: [], light: "", palette: "", avoid: ["faces", "people looking at the camera", "posed or staged people", "generic office teams"], samplePrompt: "" } };
 const VS_NO_FACES = "No people's faces, no posed or staged people; at most hands or a figure from behind, out of focus.";
+// 🤖 bot mascot scenes (operator 2026-11-27, "yes I like them"): backgrounds.mode "bot" → the plan picks the scene that fits the script's problem
+// (no Grok call per video). Ink-style stills on R2, one per customer pain point from the Audit research.
+const VS_BOT_BASE = "https://pub-74b0072d4e4947dfbaf4afa7daecbfe7.r2.dev/images/video-bg/4241f7d3a4bb8131a9ace27345d04068/";
+const VS_BOTS = {
+  leaks: { problem: "paying several agencies/vendors while leads slip out the back unnoticed", url: VS_BOT_BASE + "bot-leaks-mwzpye8l.png" },
+  dashboard: { problem: "dashboards and reports instead of a working process; follow-up, forms and calls pile up undone", url: VS_BOT_BASE + "bot-dashboard-mwzpy49y.png" },
+  tangle: { problem: "too many tools that don't connect; nobody owns the system end to end; manual handoffs", url: VS_BOT_BASE + "bot-tangle-mwzpyl39.png" },
+  funnel: { problem: "no idea where the funnel is leaking; lost leads; slow response", url: VS_BOT_BASE + "bot-funnel-mwzpy7s0.png" },
+  fix: { problem: "the answer: an audit / clear plan that cuts through the mess and names what to fix first", url: VS_BOT_BASE + "bot-fix-mwzpybfm.png" } };
+async function vsBgFor(env, cid, aid, plan, tag) { const b = plan && plan.bot && VS_BOTS[plan.bot]; return b ? b.url : vsBgMake(env, cid, aid, plan.bgPrompt, tag); }
 async function videoStyleGet(env, cid) { return cid ? await env.TRADES.get("vstyle:" + cid, "json").catch(() => null) : null; }
 const vsHex = (v, ok, d) => { const h = String(v || "").trim().toLowerCase(); return /^#[0-9a-f]{6}$/.test(h) && (!ok || ok.includes(h)) ? h : d; };
 const vsNum = (v, lo, hi, d) => { const n = Number(v); return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
@@ -1961,6 +1971,7 @@ function vsMods(st) { if (!st) return {}; const T = st.typography, C = st.colors
   // tracking: style value is in % of an em ×10 (CSS -0.025em = -2.5) → Creatomate "% of font size ÷ 10" ("-25%")
   if (T.headlineTracking != null) m["Headline.letter_spacing"] = Math.round(Number(T.headlineTracking) * 10) + "%";
   if (T.captionTracking != null) for (let k = 1; k <= 8; k++) m[`Caption-${k}.letter_spacing`] = Math.round(Number(T.captionTracking) * 10) + "%";
+  if (C.captionBg) for (let k = 1; k <= 8; k++) { m[`Caption-${k}.background_color`] = C.captionBg; m[`Caption-${k}.background_x_padding`] = "30%"; m[`Caption-${k}.background_y_padding`] = "18%"; m[`Caption-${k}.background_border_radius`] = "8%"; }
   m["Shade.fill_color"] = C.shade + a; m["CTA.background_color"] = C.ctaBg; m["CTA.fill_color"] = C.ctaText; m["CTA.font_family"] = T.captionFont; return m; }
 // one key word per caption line → highlight colour + heavier weight (Creatomate inline spans). The word must be in the line; otherwise plain.
 function vsKeyWord(text, word, st) { const w = String(word || "").trim(); if (!w || !st) return text; const i = String(text).toLowerCase().indexOf(w.toLowerCase()); if (i < 0) return text;
@@ -1970,6 +1981,22 @@ function vsKeyWord(text, word, st) { const w = String(word || "").trim(); if (!w
 // of each caption line. Stored on the video (vshort .plan) so re-renders reuse it.
 async function vsPlanVideo(env, st, v) {
   const B = (st && st.backgrounds) || VSTYLE_FALLBACK.backgrounds, lines = (v.beats || []).map(x => x.text);
+  const kwAsk = `keyWords: for EACH caption line (same order, same count), the ONE word (copied exactly from that line) that carries its meaning — a noun, number or strong verb, never "the/and/your/you". Empty string if no word earns it.
+
+HEADLINE: ${v.headline}
+CAPTION LINES:
+${lines.map((t, i) => (i + 1) + ". " + t).join("\n")}`;
+  const kwFix = kw => { if (!Array.isArray(kw)) { try { kw = JSON.parse(kw); } catch (e) { kw = []; } } return lines.map((t, i) => { const w = String(kw[i] || "").trim(); return w && t.toLowerCase().includes(w.toLowerCase()) ? w : ""; }); };
+  if (B.mode === "bot") { const keys = Object.keys(VS_BOTS);
+    const o = await hcClaude(env, `A short vertical caption video over a cartoon robot mascot scene. Plan two things for THIS script.
+
+1) bot: pick the ONE scene whose problem this script is mostly about:
+${keys.map(k => "- " + k + ": " + VS_BOTS[k].problem).join("\n")}
+(Pick "fix" only when the script is mainly about the solution/offer.)
+2) ${kwAsk}`, "video_plan",
+      { type: "object", required: ["bot", "keyWords"], properties: { bot: { type: "string", enum: keys }, keyWords: { type: "array", items: { type: "string" } } } }, 1000);
+    if (!o || !VS_BOTS[o.bot]) throw new Error("The video plan didn't come back");
+    return { bot: o.bot, bgPrompt: "", keyWords: kwFix(o.keyWords), at: new Date().toISOString() }; }
   const out = await hcClaude(env, `A short vertical (9:16) caption video: white text over a photo, one line at a time. Plan two things for THIS script.\n\n` +
     `1) bgPrompt: one 60-100 word prompt for xAI Grok Imagine — a REAL PHOTOGRAPH of the concrete thing this script is about (the object, place or situation it names or implies, as a visual metaphor if needed), so a viewer sees the subject, not a stranger. ` +
     `${VS_NO_FACES} Calm, uncluttered (2-3 objects), soft depth of field, the upper third and the centre band plain and a little dark so captions read, no bright hotspots. The hub's look: light ${JSON.stringify(B.light || "")}; palette ${JSON.stringify(B.palette || "")}; avoid ${JSON.stringify([...(B.avoid || []), "faces", "posed people"])}. ` +
@@ -2066,7 +2093,7 @@ async function shortVideoOp(env, body) {
     const same = !body.newBg && T.plan && T.text === text && T.headline === headline;
     const plan = same ? T.plan : await vsPlanVideo(env, st, { headline, beats });
     let bgUrl = String(body.bgUrl || "").trim() || (same && T.bgUrl) || "";
-    if (!bgUrl) { try { bgUrl = await vsBgMake(env, b.campaignId, aid, plan.bgPrompt, "test"); } catch (e) { return { error: e.message }; } }
+    if (!bgUrl) { try { bgUrl = await vsBgFor(env, b.campaignId, aid, plan, "test"); } catch (e) { return { error: e.message }; } }
     const v = { headline, beats, plan, cta: String(body.cta || "").trim().slice(0, 80) };
     const d = await ctmApi(env, "POST", "/v2/renders", { template_id: settings.templateId, modifications: ctmMods(v, bgUrl, st), metadata: "test:" + aid, ...(body.dry ? { dry_run: true } : {}) }); const r = Array.isArray(d) ? d[0] : d;
     if (body.dry) { await env.TRADES.put(TK, JSON.stringify({ ...T, bgUrl, plan, headline, text, cta: v.cta, beats })); return { ok: true, dry: true, result: { valid: r.valid, errors: r.errors, warnings: r.warnings }, bgUrl }; }
@@ -2104,7 +2131,7 @@ async function shortVideoOp(env, body) {
     // v2 (operator 2026-11-27, process-wide): every video gets its OWN plan — a background of what the script is about (no faces) + a key
     // word per line. Made once and kept on the video; body.newBg / body.replan remake them. Shared themes are no longer used.
     if (!v.plan || body.replan || body.newBg) { try { v.plan = await vsPlanVideo(env, st, v); v.bgUrl = ""; } catch (e) { return { error: e.message }; } }
-    if (!v.bgUrl) { try { v.bgUrl = await vsBgMake(env, b.campaignId, v.assetId, v.plan.bgPrompt, "bg"); } catch (e) { await put(v.assetId, v); return { error: e.message }; } }
+    if (!v.bgUrl) { try { v.bgUrl = await vsBgFor(env, b.campaignId, v.assetId, v.plan, "bg"); } catch (e) { await put(v.assetId, v); return { error: e.message }; } }
     await put(v.assetId, v);
     const req = { template_id: settings.templateId, modifications: ctmMods(v, v.bgUrl, st), metadata: v.assetId, ...(body.dry ? { dry_run: true } : {}) };
     const d = await ctmApi(env, "POST", "/v2/renders", req); const r = Array.isArray(d) ? d[0] : d;
