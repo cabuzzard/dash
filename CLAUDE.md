@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Authority order** (from the Contract): the Contract → the Graph (KV `infoflow:table:informationflowgraph`) → method writing specs (Current Methods contract / inputs / mapped) → Methods DB recipes → the Registry (Content Hubs 2 Keywords). Records (titles, products, assets, research) are inputs, not authority.
 - **This file, memory and docs/ restate or implement the Contract; they never override it.** On any conflict, the Contract wins — flag the conflict, don't silently pick.
 - **Don't create a parallel governing store** (a new "charter", schema file, KV key or .md) for something the Contract already places. Find where the Contract puts it and make code read that.
-- **Claude never edits the Contract.** Propose wording on the 🤝 Claude ↔ Cowork Dialogue page and wait for the operator's yes, every time.
+- **Never change the Contract without the operator's yes, every time.** Draft the exact wording in chat, wait for the yes, then edit (add, don't rewrite) and fetch back to verify. A yes covers that one change only.
 - In the worker, prompts that need the flow use `getInformationFlowContext(env)`; writers go through `writeAsset` and the Current Methods row.
 
 > **Deep history / incident write-ups live in `docs/`** to keep this file small (it's injected every turn):
