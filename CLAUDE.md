@@ -2,6 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Governing source: the Information Flow Contract (read first)
+
+**Everything points to the Contract** (operator, 2026-12-03). Before any dash work that touches how information moves (research, keywords, titles, methods, assets, voice, design, publishing), read the **🗺️ Pipeline — Information Flow Contract** in Notion: https://app.notion.com/p/3c21f7d3a4bb81119dffef23153e97d7 (fetch with the Notion connector; it is ~95 KB, start with "The Entities — Authority and Development" at the end, then the stage you're touching).
+
+- **Authority order** (from the Contract): the Contract → the Graph (KV `infoflow:table:informationflowgraph`) → method writing specs (Current Methods contract / inputs / mapped) → Methods DB recipes → the Registry (Content Hubs 2 Keywords). Records (titles, products, assets, research) are inputs, not authority.
+- **This file, memory and docs/ restate or implement the Contract; they never override it.** On any conflict, the Contract wins — flag the conflict, don't silently pick.
+- **Don't create a parallel governing store** (a new "charter", schema file, KV key or .md) for something the Contract already places. Find where the Contract puts it and make code read that.
+- **Claude never edits the Contract.** Propose wording on the 🤝 Claude ↔ Cowork Dialogue page and wait for the operator's yes, every time.
+- In the worker, prompts that need the flow use `getInformationFlowContext(env)`; writers go through `writeAsset` and the Current Methods row.
+
 > **Deep history / incident write-ups live in `docs/`** to keep this file small (it's injected every turn):
 > `docs/flyout-addresses.md` (**an outside AI rewriting one flyout field — addresses + the worker `flyout` action**) · > `docs/page-versioning.md` (version bar + `?v=` rules — read before shipping any page/shared-JS change) · `docs/visual-brief.md` · `docs/hub-hosting-history.md` · `docs/notion-incidents.md` · `docs/strategy-changelog.md` · `docs/methods-titles-assets.md` · `docs/strategy-sequence-next.md` · `docs/lead-sourcing.md`
 
