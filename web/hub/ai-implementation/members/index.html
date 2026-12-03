@@ -92,6 +92,10 @@ body.rp-side.rp-nhide .rp-nbtn { display: block; }
 .mg-new { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 20px; }
 .mg-in { flex: 1; min-width: 0; font: 500 15px "Hanken Grotesk", sans-serif; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 38px; }
 .mg-msg { font-size: 13px; color: var(--ink-soft); }
+.pr-c { padding: 8px 14px; margin: 0 0 8px; } .pr-h { display: flex; align-items: center; gap: 6px; } .pr-h .mg-in { margin: 4px 0; }
+.pr-t { flex: 1; min-width: 0; } .pr-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pr-car { color: var(--ink-soft); width: 14px; flex: 0 0 14px; }
+.pr-b { margin: 0 !important; padding: 6px 12px; min-height: 36px; flex: 0 0 auto; } .pr-c .od-ta { margin-top: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+.pr-new { padding: 14px; }
 .mg-g { margin: 0 0 22px; }
 .mg-gh { display: flex; align-items: center; gap: 6px; font: 600 16px "Hanken Grotesk", sans-serif; color: var(--ink-head); margin: 0 0 10px; }
 .mg-gh > .mg-t { flex: 1; }
@@ -173,7 +177,7 @@ function appsView(d, tab) {
   // writer briefs sit on their report card (operator 2026-11-26: "instead of listing in apps, if writer brief exists link to it in the report card"); a brief whose report isn't listed stays in Apps
   const rIds = new Set(reports.map(a => a.id)), briefsOf = id => d.apps.filter(a => a.kind === "brief" && a.reportId === id).sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
   const apps = d.apps.filter(a => a.kind !== "report" && !(a.kind === "brief" && rIds.has(a.reportId)));
-  const tabs = [["reports", "📊 Reports", reports], ["interviews", "🎤 Interviews", (IVM.items || []), d.superadmin], ["apps", "Apps", apps]].filter(t => t[2].length || t[3]);
+  const tabs = [["reports", "📊 Reports", reports], ["interviews", "🎤 Interviews", (IVM.items || []), d.superadmin], ["prompts", "📝 Prompts", (PR.items || []), d.superadmin], ["apps", "Apps", apps]].filter(t => t[2].length || t[3]);
   tab = tab || store.get("mb_tab"); if (!tabs.some(t => t[0] === tab)) tab = tabs.length ? tabs[0][0] : "";
   const when = at => { const x = new Date(at); return isNaN(x) ? "" : x.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
   const RS = { development: "Development", interview: "🎤 Interview in progress", publish: "✓ Publish" };
@@ -183,10 +187,49 @@ function appsView(d, tab) {
         <div style="display:flex;gap:16px;align-items:center;margin-top:12px;"><a class="go" href="${esc(a.path)}" style="text-decoration:none;margin:0;">Open →</a>${d.superadmin ? `<button class="share" onclick="shareMembers(this)">Share with client</button>` : ""}</div></div>`;
   const bar = tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" aria-selected="${t[0] === tab}" class="tab${t[0] === tab ? " on" : ""}" onclick="store.set('mb_tab','${t[0]}');appsView(_mbD,'${t[0]}')">${t[1]} <span>${t[2].length}</span></button>`).join("")}</div>` : "";
   if (tab === "interviews" && !IVM.items && !IVM.busy && !IVM.open) setTimeout(() => ivmLoad(), 0);
-  const list = tab === "interviews" ? ivmHtml() : tab === "reports" ? mgList(d, reports, reportCard) : tab === "apps" ? apps.map(appCard).join("") : "";
+  if (tab === "prompts" && !PR.items && !PR.busy) setTimeout(() => prLoad(), 0);
+  const list = tab === "prompts" ? prHtml() : tab === "interviews" ? ivmHtml() : tab === "reports" ? mgList(d, reports, reportCard) : tab === "apps" ? apps.map(appCard).join("") : "";
   out.innerHTML = `<div class="who">${pic ? `<img src="${esc(pic)}" alt="">` : ""}<span>${esc(d.name || d.email)}${d.superadmin ? " · Superadmin — every client's apps" : ""}</span><button onclick="signOut()">Sign out</button></div>`
     + (tabs.length ? bar + (tabs.length === 1 ? `<h2 class="sec">${tabs[0][1]}</h2>` : "") + list : `<div class="card">You're signed in, but nothing is set up for you yet.</div>`);
 }
+// 📝 Prompts tab (operator 2026-12-03): a prompt library — add, rename, edit, one-click copy; every prompt starts collapsed. Admin only, saved on the server.
+const PR = { items: null, busy: false, open: new Set(), edit: "", draft: {}, del: "", msg: "", adding: false };
+function prApi(sub, p) { return call(Object.assign({ op: "prompts", token: store.get("mb_token"), sub }, p || {})); }
+async function prLoad() { PR.busy = true; const r = await prApi("list").catch(e => ({ error: e.message })); PR.busy = false;
+  if (r && r.ok) PR.items = r.items; else { PR.items = []; PR.msg = "✗ " + ((r && r.error) || "Couldn't load prompts"); } appsView(_mbD, "prompts"); }
+function prFlash(m) { PR.msg = m; appsView(_mbD, "prompts"); if (/^✓/.test(m)) setTimeout(() => { if (PR.msg === m) { PR.msg = ""; appsView(_mbD, "prompts"); } }, 1800); }
+function prHtml() {
+  if (!PR.items) return '<div class="od-mute">Loading prompts…</div>';
+  const add = PR.adding ? `<div class="card pr-new"><input class="mg-in" id="prNN" placeholder="Prompt name" maxlength="160" style="width:100%;margin:0 0 8px">
+      <textarea class="od-ta" id="prNT" rows="8" placeholder="Paste or write the prompt…"></textarea>
+      <div class="wb-row"><button class="share od-go" style="margin:0" onclick="prAdd(this)">Save prompt</button><button class="share" style="margin:0" onclick="PR.adding=false;appsView(_mbD,'prompts')">Cancel</button></div></div>`
+    : `<div class="mg-new"><button class="share od-go" style="margin:0" onclick="PR.adding=true;appsView(_mbD,'prompts');setTimeout(()=>{const i=document.getElementById('prNN');if(i)i.focus()},0)">＋ New prompt</button>
+      ${PR.items.length > 1 ? `<button class="share" style="margin:0" onclick="PR.open=new Set(${PR.open.size ? "" : "PR.items.map(x=>x.id)"});appsView(_mbD,'prompts')">${PR.open.size ? "Collapse all" : "Expand all"}</button>` : ""}<span class="od-mute">${esc(PR.msg)}</span></div>`;
+  if (!PR.items.length) return add + (PR.adding ? "" : '<div class="card">No prompts yet. Add your first one.</div>');
+  return add + PR.items.map(p => { const id = esc(p.id), on = PR.open.has(p.id), ren = PR.edit === p.id, dr = PR.draft[p.id];
+    const head = ren ? `<input class="mg-in" id="prRn" value="${esc(p.name)}" maxlength="160" onkeydown="if(event.key==='Enter')prRename('${id}');if(event.key==='Escape'){PR.edit='';appsView(_mbD,'prompts')}"><button class="share" style="margin:0" onclick="prRename('${id}')">Save</button>`
+      : `<button class="mg-t pr-t" aria-expanded="${on}" onclick="prToggle('${id}')"><span class="pr-car">${on ? "▾" : "▸"}</span><span class="pr-n">${esc(p.name)}</span></button>
+         <button class="share pr-b" title="Rename" aria-label="Rename" onclick="PR.edit='${id}';appsView(_mbD,'prompts');setTimeout(()=>{const i=document.getElementById('prRn');if(i){i.focus();i.select()}},0)">✎</button>
+         <button class="share pr-b pr-cp" onclick="prCopy('${id}',this)">📋 Copy</button>`;
+    const body = on ? `<textarea class="od-ta" rows="${Math.min(24, Math.max(6, String(dr != null ? dr : p.text).split("\n").length + 1))}" oninput="PR.draft['${id}']=this.value;document.getElementById('prS_${id}').disabled=false">${esc(dr != null ? dr : p.text)}</textarea>
+      <div class="wb-row"><button class="share od-go" style="margin:0" id="prS_${id}" ${dr != null ? "" : "disabled"} onclick="prSaveText('${id}',this)">Save changes</button>
+      ${dr != null ? `<button class="share" style="margin:0" onclick="delete PR.draft['${id}'];appsView(_mbD,'prompts')">Discard</button>` : ""}
+      <button class="share" style="margin:0 0 0 auto" onclick="prDelete('${id}')">${PR.del === p.id ? "Click again to delete" : "🗑 Delete"}</button></div>` : "";
+    return `<section class="card pr-c"><div class="pr-h">${head}</div>${body}</section>`; }).join("");
+}
+function prToggle(id) { PR.open.has(id) ? PR.open.delete(id) : PR.open.add(id); appsView(_mbD, "prompts"); }
+async function prCopy(id, b) { const p = PR.items.find(x => x.id === id); if (!p) return; const t = PR.draft[id] != null ? PR.draft[id] : p.text;
+  try { await navigator.clipboard.writeText(t); b.textContent = "✓ Copied"; } catch (e) { b.textContent = "Copy failed"; } setTimeout(() => { b.textContent = "📋 Copy"; }, 1500); }
+async function prSave(p, b) { if (b) b.disabled = true; const r = await prApi("save", p).catch(e => ({ error: e.message }));
+  if (r && r.ok) { PR.items = r.items; return true; } if (b) b.disabled = false; prFlash("✗ " + ((r && r.error) || "Not saved")); return false; }
+async function prAdd(b) { const n = document.getElementById("prNN").value.trim(), t = document.getElementById("prNT").value; if (!n) { document.getElementById("prNN").focus(); return; }
+  if (await prSave({ name: n, text: t }, b)) { PR.adding = false; PR.open.add(PR.items[0].id); prFlash("✓ Prompt added"); } }
+async function prRename(id) { const p = PR.items.find(x => x.id === id), n = (document.getElementById("prRn") || {}).value; PR.edit = "";
+  if (!p || !n || !n.trim() || n.trim() === p.name) return appsView(_mbD, "prompts"); if (await prSave({ id, name: n.trim(), text: p.text })) prFlash("✓ Renamed"); }
+async function prSaveText(id, b) { const p = PR.items.find(x => x.id === id); if (!p || PR.draft[id] == null) return;
+  if (await prSave({ id, name: p.name, text: PR.draft[id] }, b)) { delete PR.draft[id]; prFlash("✓ Saved"); } }
+async function prDelete(id) { if (PR.del !== id) { PR.del = id; appsView(_mbD, "prompts"); setTimeout(() => { if (PR.del === id) { PR.del = ""; appsView(_mbD, "prompts"); } }, 4000); return; }
+  PR.del = ""; const r = await prApi("delete", { id }).catch(e => ({ error: e.message })); if (r && r.ok) { PR.items = r.items; PR.open.delete(id); delete PR.draft[id]; prFlash("✓ Deleted"); } else prFlash("✗ " + ((r && r.error) || "Not deleted")); }
 // 🎤 Interviews tab (operator 2026-11-25: "list interviews also in the members area in their own tab") — admin only for now. Open interviews,
 // the ones an offer stack is waiting on first; answer in place (answers save as you go; ✓ Finish lets a waiting stack continue). Same worker
 // actions as the dash (getInterview / saveInterview) through the member op "interviews", so voice learning + downstream sync still happen.

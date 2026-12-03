@@ -2517,6 +2517,19 @@ async function handleMember(env, body) {
     if (body.remove) { if (prev) await env.TRADES.put("member:email:" + em, JSON.stringify({ ...prev, briefs: (prev.briefs || []).filter(x => x !== aid), updatedAt: Date.now() })); return { ok: true, removed: em }; }
     const r2 = prev || { name: String(body.name || "").slice(0, 120), links: [], at: Date.now() }; r2.briefs = [...new Set([...(r2.briefs || []), aid])]; r2.updatedAt = Date.now();
     await env.TRADES.put("member:email:" + em, JSON.stringify(r2)); return { ok: true, email: em, newMember: !prev }; }
+  // 📝 Prompts tab (operator 2026-12-03: "prompt library in my members area … add, edit, rename, one click copy, collapsed") — admin only, KV member:prompts:<email>
+  if (op === "prompts") { if (!(rec.links || []).includes("*")) return { error: "Only the admin has a prompt library." };
+    const key = "member:prompts:" + email, D = (await env.TRADES.get(key, "json").catch(() => null)) || { items: [] }, sub = String(body.sub || "list"), now = new Date().toISOString();
+    if (sub === "list") return { ok: true, items: D.items };
+    const id = String(body.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+    if (sub === "save") { const name = String(body.name || "").trim().slice(0, 160), text = String(body.text || "").slice(0, 100000);
+      if (!name) return { error: "Give the prompt a name" };
+      const it = id && D.items.find(x => x.id === id);
+      if (it) Object.assign(it, { name, text, at: now });
+      else { if (D.items.length >= 500) return { error: "500 prompts max — delete some first" }; D.items.unshift({ id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, text, at: now }); }
+      await env.TRADES.put(key, JSON.stringify(D)); return { ok: true, items: D.items }; }
+    if (sub === "delete") { D.items = D.items.filter(x => x.id !== id); await env.TRADES.put(key, JSON.stringify(D)); return { ok: true, items: D.items }; }
+    return { error: "Unknown prompts op" }; }
   if (op === "groupsSave") { if (!(rec.links || []).includes("*")) return { error: "Only the admin can arrange report groups." }; return await reportGroupsSave(env, body.data); }
   if (g && (g.name !== rec.gName || g.picture !== rec.picture)) await env.TRADES.put("member:email:" + email, JSON.stringify({ ...rec, gName: g.name, picture: g.picture, lastIn: Date.now() })).catch(() => {});
   const exp = Date.now() + MEMBER_DAYS * 864e5;
