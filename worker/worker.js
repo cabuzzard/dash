@@ -2449,7 +2449,7 @@ async function handleMember(env, body) {
   const op = String(body.op || "me");
   let email = null, g = null;
   if (op === "google") { g = await googleIdTokenEmail(body.credential); email = g.email; }
-  else if (op === "me" || op === "report" || op === "notes" || op === "groupsSave" || op === "brief" || op === "briefShare" || op === "briefReturn" || op === "briefDir" || op === "briefStackAdd") { email = await memberFromToken(env, body.token); if (!email) return { error: "Please sign in again.", code: "signed_out" }; }
+  else if (op === "me" || op === "report" || op === "notes" || op === "groupsSave" || op === "brief" || op === "briefShare" || op === "briefReturn" || op === "briefDir" || op === "briefStackAdd" || op === "prompts") { email = await memberFromToken(env, body.token); if (!email) return { error: "Please sign in again.", code: "signed_out" }; }
   else return { error: "Unknown member request" };
   const rec = await env.TRADES.get("member:email:" + email, "json").catch(() => null);
   if (!rec) return { ok: false, code: "not_member", email };
