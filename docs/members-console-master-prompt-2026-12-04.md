@@ -10,6 +10,7 @@ READ FIRST — THE SPEC (process docs are already built; read them, do not rebui
 - Schema field definitions: docs/schemas/{soul,design,voice,audience}.md
 - The kit's governing schema, including the writer column: worker/spec/schema/research.md
 - The schema lives in Notion (the kit on the hub's Research record). The MD files in docs/schemas/ define the shape only — never read values from them. Every step that reads the schema reads it from Notion; every step that writes the schema writes it to Notion through the worker op in Stage 2.
+- Apply the process as taught. The course prompts are verbatim in the docs — do not adapt, shorten, or reinterpret them. The process docs are the process; the console is only where Evan runs it.
 - Key→property mapping for Notion: docs/schema-build/assemble-migration.py
 
 STAGE 1 — INSTALL THE 5 SKILLS THAT INSTALL CLEANLY
@@ -87,8 +88,10 @@ What to build:
 5. Run state per field: not started / draft / approved.
 6. Reconciliation gate: Evan approves each row (yes / no / change). Only approved rows write to Notion, through the worker op from Stage 2, one property at a time — then read back and compare value by value. A write is not done until the read-back matches.
 7. Run state per field is visible — the writer in Stage 4 reads only approved values.
-8. Look: match the existing members page and the AI Implementation design system (Inter, green #0f7a3a, clean editorial). No new design language.
-9. The page reads the process docs through a small build step that turns the doc into JSON and the page loads that JSON — the doc stays the source; never paste prompt text into the page.
+8. Highly detailed, in database form. Fill every field to the full detail the process produces — the palette with all its tokens, the format recipes with all their inner fields, the voice with its word rules and sentence patterns, the audience with its buyer language. The database holds the complete identity, not a summary or a sketch. A thin value is an unfinished field, not a done one.
+9. Updatable by addition. The identity is living: Evan adds an idea or a new keyword, and the console routes it to the fields it touches, shows the prompts that need re-running for those fields, and stages the updates as drafts for approval. Addition grows the identity — it never overwrites existing values without approval, and it never replaces the kit wholesale. Once approved and written, the writer in Stage 4 reads the updated kit on its next run.
+10. Look: match the existing members page and the AI Implementation design system (Inter, green #0f7a3a, clean editorial). No new design language.
+11. The page reads the process docs through a small build step that turns the doc into JSON and the page loads that JSON — the doc stays the source; never paste prompt text into the page.
 
 Stage 3 does not block on Stage 1: the console displays skill names and downloadables; it does not execute skills, so it can be built before the install is done. The prompts cannot be RUN until Stage 1 is done.
 
@@ -121,5 +124,7 @@ RULES — DO NOT BREAK THESE (all stages)
 - Nothing posts, publishes, or sends.
 - Skills execute in Claude Code. The UI never claims to run a skill in the browser. Copy-paste is the flow.
 - The writer reads the four zones from Notion, never from the MD files. The MD files define the shape; Notion holds the values.
+- Apply the process as taught — verbatim prompts, no adaptation, no shortening, no reinterpretation.
+- The identity is living and updates by addition: a new idea or keyword routes to the fields it touches and stages the change as a draft. Addition grows the identity; it never overwrites approved values without a fresh approval.
 - Do not rename or repurpose any Notion property. Use the key→property mapping (image_direction = "Photography Direction", typography = "Fonts", avoid = "Visual Avoid"; full mapping in docs/schema-build/assemble-migration.py).
 - Build one piece at a time and check each piece as you go. Do not write the whole console in one pass and hope.
