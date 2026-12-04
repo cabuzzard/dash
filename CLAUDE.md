@@ -16,6 +16,38 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > **Deep history / incident write-ups live in `docs/`** to keep this file small (it's injected every turn):
 > `docs/flyout-addresses.md` (**an outside AI rewriting one flyout field — addresses + the worker `flyout` action**) · > `docs/page-versioning.md` (version bar + `?v=` rules — read before shipping any page/shared-JS change) · `docs/visual-brief.md` · `docs/hub-hosting-history.md` · `docs/notion-incidents.md` · `docs/strategy-changelog.md` · `docs/methods-titles-assets.md` · `docs/strategy-sequence-next.md` · `docs/lead-sourcing.md`
 
+## Operator direction: the identity kit and the design cascade (Dec 4, 2026)
+
+The operator's direction for hub identity. Every session follows it. It is not yet Contract wording: where `worker/spec/` disagrees, flag the conflict and draft the Contract change for the operator's yes. Don't silently pick either side.
+
+**1. Research lands in the identity kit.** The four kit schemas (soul, design, voice, audience) on the hub's Research record are where hub research goes. Existing research is moved into the kit losslessly through a ledger: each Research property gets one destination, nothing is deleted, and the old property stays until the new value reads back identical. Destinations:
+- **Kit:** the kit fields, plus identity properties not yet in it (Key Message, Statement, Unique Opportunity, Characters, Design Notes, Image Spec, Approved Plate, Token Notes, Platforms & Methods, Seed Channels).
+- **Niche snapshot:** dated market intel (trends, outliers, Etsy/KDP/TikTok Shop products, job listings, news, market updates). Snapshots live on niche records (Products) inside the hub, or on the hub's ★ Main niche when the intel is hub-wide. They are not part of the kit.
+- **Keywords:** these stay in the Keywords flow, which is the spine.
+- **Hub facts:** name, status, SEO/OG fields, URL, email and notes.
+
+**2. The kit covers the hub's main keyword group only.** Clusters and topics below it are niche work. The kit points to the main group in the Keywords hierarchy and reads it; it never copies keywords.
+
+**3. Design is enforced top-down. Soul, voice and audience only influence.**
+- **Design:** the hub's design kit is complete (every token, type, spacing, logo, the avoid list, format recipes and photography direction), and it is the one design source for every level: hub → niche → product/title → run. No lower level stores or redefines design. Every renderer reads it through one reader. Product-level Palette/Fonts are leftovers: read-only, then retired. What each level may choose:
+  - **Niche:** its accent from the palette, its photography subject, and new recipes built only from existing tokens.
+  - **Product/title:** which recipe, and the subject matter.
+  - **Run:** text and image subject only.
+- **Soul, voice, audience:** these stay minimal at the top, a short core whose job is to inform the design kit and set direction. Niches, products and titles inherit them and may extend or shift them with their own audience, angle and direction.
+- **Design proof at every level:** the 10-background test runs at the hub, then with a niche's subject and a product's subject. All of them must read as one system. A failure is fixed in the kit, never by loosening the test.
+
+**4. Snapshots respond to the kit and never copy it.** Niche research takes the kit as input. A snapshot finding that touches identity comes back as a draft through the addition route, never as a direct write.
+
+**5. Standing rules:**
+- The live site is the master for design values. A kit value that loses to the live site is kept as a noted alternative, never deleted.
+- No kit value is written to Notion until the operator approves that row, and every write is verified by read-back.
+- A blank stays blank; never invent a value.
+- The identity lives only in the Notion kit, never in loose .md files. Course prompts that save a file get the line "return the result here; don't save a file".
+- Skills run in Claude Code; no page claims to run one.
+- Nothing posts, publishes or sends.
+
+**Order of work:** the ledger (operator marks up) → Contract wording (operator's yes) → schema update (`docs/schemas/`, `worker/spec/schema/research.md`) → the design kit → one design reader → the per-level variance table → the proofs. Soul, voice and audience come after design.
+
 ## Hub specs — the Contract governs
 
 The **Information Flow Contract** governs this repo: `worker/spec/flow.md`, under the graph `worker/spec/flow.json`, which wins on conflict. (The Notion page is frozen history since Dec 3, 2026.)
