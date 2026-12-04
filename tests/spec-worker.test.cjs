@@ -32,7 +32,7 @@ const ENV=(trades=kv())=>({GITHUB_TOKEN:'test-token\n',TRADES:trades});
 
 test('the deployed copy is the bundled file, parsed fresh on every read',()=>{
   const c=load(github(files()));const a=c.specTable('informationflowgraph');
-  assert.equal(a.rows.length,50);assert.equal(c.specTable('assetflowgraph').rows.length,229);assert.equal(c.specTable('currentmethods'),null);
+  assert.equal(a.rows.length,50);assert.equal(c.specTable('assetflowgraph').rows.length,228); // was 229: the Offer<->Lead List feeds pair became one syncs-with edge (Dec 4, 2026)assert.equal(c.specTable('currentmethods'),null);
   a.rows.length=0;assert.equal(c.specTable('informationflowgraph').rows.length,50);
 });
 test('the tab reads the repo copy; equal bytes say so; no token or an unreadable repo falls back to the deployed copy',async()=>{

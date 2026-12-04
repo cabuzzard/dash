@@ -121,8 +121,10 @@ Leftover KV keys (frozen history, read by no code): `infoflow:table:informationf
   file as the source.
 - **The publish-time check is undescribed** — the repo CLAUDE.md says the worker must check work against the hub's
   Research record at publish time; no spec says what that check is.
-- Also found: `asset-flow.json` fails the tab's validator with 3 problems (two nodes, Lead List and External Intake, have
-  no interview rule; one dependency cycle), so the Asset Flow tab's load stops with "Saved graph invalid";
+- Also found: `asset-flow.json` failed the tab's validator with 3 problems at the cutover (two nodes, Lead List and External Intake, had
+  no interview rule; one dependency cycle), so the Asset Flow tab's load stopped with "Saved graph invalid" — fixed Dec 4, 2026
+  (Lead List interview From parent, External Intake None, the Offer<->Lead List feeds pair became one syncs-with edge; the validator
+  now reports 0 problems);
   `asset-flow.json` stores `at` as an ISO string and `flow.json` as milliseconds; the Information Flow tab still calls the
   graph a "draft"; `HUB_SITES` lists 10 of the 12 hubs and the Hubs DB was not part of this cutover; list-typed audience
   and voice fields have no declared text encoding (see `schema/research.md`, Known gaps).
