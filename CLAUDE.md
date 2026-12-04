@@ -18,7 +18,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Operator direction: the identity kit and the design cascade (Dec 4, 2026)
 
-The operator's direction for hub identity. Every session follows it. It is not yet Contract wording: where `worker/spec/` disagrees, flag the conflict and draft the Contract change for the operator's yes. Don't silently pick either side.
+The operator's direction for hub identity. Every session follows it. Where the Information Flow (`worker/spec/flow.md` or `flow.json`) contradicts it or doesn't work this way, the Information Flow is what changes. Flag the conflict, draft the exact Contract wording, and edit after the operator's yes; Graph changes go through the operator's PIN save. Never work around a conflict, and never leave one standing.
+
+**0. How identity is built and used.**
+- **Built:** a hub's identity is built with a system of prompts and a set of skills, defined in `docs/identity-prompting-process-2026-12-04.md` and `docs/design-system-prompting-process-2026-12-04.md`. Every skill the process calls is installed in this repo (`.claude/skills/`). The prompts and skills are available to the operator in the **prompting section** of the members area (aisystemimplementation.com/members). The operator copies a prompt, runs it in Claude Code, pastes the result back and approves it, and only approved values are written to the kit.
+- **Used:** the worker follows the identity kit whenever it writes anything for a hub. It also follows the downstream research that is specific to the cluster, topic or niche being written for. Kit first, then the narrower research. The narrower research can extend or shift soul, voice and audience, but never design (see 3). No writer may skip the kit, and no writer may use its own copy of identity.
 
 **1. Research lands in the identity kit.** The four kit schemas (soul, design, voice, audience) on the hub's Research record are where hub research goes. Existing research is moved into the kit losslessly through a ledger: each Research property gets one destination, nothing is deleted, and the old property stays until the new value reads back identical. Destinations:
 - **Kit:** the kit fields, plus identity properties not yet in it (Key Message, Statement, Unique Opportunity, Characters, Design Notes, Image Spec, Approved Plate, Token Notes, Platforms & Methods, Seed Channels).
