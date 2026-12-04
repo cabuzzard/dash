@@ -15,6 +15,41 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > **Deep history / incident write-ups live in `docs/`** to keep this file small (it's injected every turn):
 > `docs/flyout-addresses.md` (**an outside AI rewriting one flyout field — addresses + the worker `flyout` action**) · > `docs/page-versioning.md` (version bar + `?v=` rules — read before shipping any page/shared-JS change) · `docs/visual-brief.md` · `docs/hub-hosting-history.md` · `docs/notion-incidents.md` · `docs/strategy-changelog.md` · `docs/methods-titles-assets.md` · `docs/strategy-sequence-next.md` · `docs/lead-sourcing.md`
 
+## Hub specs — the Contract governs
+
+The **Information Flow Contract** governs this repo: https://app.notion.com/p/3c21f7d3a4bb81119dffef23153e97d7
+
+Nothing in this repo overrides it. If anything here disagrees with the Contract, the Contract wins. Do not edit the Contract from here — changes to it go through the operator: draft wording in chat, operator says yes, then the Contract is edited and read back.
+
+### The four schemas
+
+A hub's spec is four schemas, not prose files:
+
+- **soul** — why this hub exists, what it stands for
+- **design** — how it looks (palette in hex, typography, spacing, components)
+- **voice** — how it talks (tone, word rules, sentence patterns, structure)
+- **audience** — who it serves (the person, wants, pains, day, what they tried, what makes them say yes, never say)
+
+Schemas are additive: new fields are appended with new keys; existing keys are never renamed or repurposed. The worker reads the live field list, so it absorbs new fields without a code change.
+
+Each schema is defined in `docs/schemas/<name>.md` as JSON fields — the blank form. The filled values live in the hub's Notion Research record, fields matching that JSON exactly. One governing schema each; every hub gets a blank copy of the same schema, filled from that hub's information flow. These schema definitions are the proposed field list for the Contract's Research record — they become authority only when the Contract adopts them, through the operator's yes. Until then they are the draft, not a second governing store.
+
+### Reconciling new discoveries
+
+When writing, designing, or creating content for any hub asset or other hub record, refer to the information saved to inform decisions, as described by the Information Flow Contract. When further research discovers new information, reconcile it with the information already in the Contract: check whether it contradicts anything stored, and surface any conflict instead of overwriting it. A new discovery may change a value stored in the existing schema, or it may require extending the schema itself. Either way, no change is made until it is discussed in chat and the operator says yes, and the agreed change is then recorded in the Contract. This covers the hub schemas and the database schemas alike — a new Notion property is added, never renamed or repurposed.
+
+### Rules for every session
+
+1. Do all work from the hub's filled-in schema. Read the Research record; do not work from memory. New discoveries are reconciled against the Research record — see "Reconciling new discoveries".
+2. Never invent a value. A blank field stays blank.
+3. If a field is missing from the Research record, say so. Do not fill it. If research shows the missing field is a real gap the schema itself lacks, that is a schema extension — it goes through the reconcile-and-discuss route in "Reconciling new discoveries", not a silent fill.
+4. Never paste spec text into repo files. Repo files reference the schema; they do not copy it.
+5. Reconcile, never silently overwrite — contradictions are surfaced as conflicts, and no value change or schema extension happens until the operator says yes in chat.
+
+### Enforcement
+
+This file instructs; it does not lock. The lock must be the worker: it must read the hub's Research record and check the work against it at publish time. A session that skips the schema is caught there, not here.
+
 ## Architecture Overview
 
 This is a static GitHub Pages site (`cabuzzard/dash`, hosted at `https://cabuzzard.github.io/dash/`) backed by a **Cloudflare Worker** that proxies all Notion API calls and handles auth.
