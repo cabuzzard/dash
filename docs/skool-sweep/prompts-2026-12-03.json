@@ -1,0 +1,2316 @@
+[
+  {
+    "id": "S3-P1",
+    "lesson": "Lesson 2 — What The Heck Is An MD File?",
+    "module": "Stage 3 — Memory",
+    "prompt": "What's in this file? Explain it to me like I've never seen one before, and tell me what Claude would do with it.",
+    "purpose": "Ask Claude Code to explain the example file"
+  },
+  {
+    "id": "S3-P2",
+    "lesson": "Lesson 3 — Import Your Memory from ChatGPT or Gemini",
+    "module": "Stage 3 — Memory",
+    "prompt": "/import-memory",
+    "purpose": "Run the built-in import in the terminal; Claude then gives a prompt to paste into ChatGPT/Gemini"
+  },
+  {
+    "id": "S3-P3",
+    "lesson": "Lesson 3 — Import Your Memory from ChatGPT or Gemini",
+    "module": "Stage 3 — Memory",
+    "prompt": "save these memories of me",
+    "purpose": "Terminal-route prompt to paste into ChatGPT"
+  },
+  {
+    "id": "S3-P4",
+    "lesson": "Lesson 3 — Import Your Memory from ChatGPT or Gemini",
+    "module": "Stage 3 — Memory",
+    "note": "PARTIAL — text cut off in source thumbnail",
+    "prompt": "Export all of my stored memories and [obscured] learned about me from past conversations. Preserve my words verbatim where possible, especially for instructions and preferences. ## Categories (output in this order): 1. **Instructions**: Rules I've explicitly asked you to follow going forward — tone, format, style, \"always do X\", \"never do Y\", and corrections to your behavior. Only include rules from stored memories, not from conversations. 2. **Identity**: Name, age, location, education, family, relationships, languages, and personal interests. 3. **Career**: Current and past roles, companies, and general skill areas. 4. **Projects**: Projects I meaningfully built or committed to. Ideally ONE entry per project. Include what it does, current status, and any key decisions. Use the project name or a short descriptor as the first words of the entry. 5. **Preferences**: Opinions, tastes, and working-style preferences that apply [cut off in the thumbnail].",
+    "purpose": "Export prompt visible only in the video thumbnail (partly covered by the play button; remainder cut off — incomplete)"
+  },
+  {
+    "id": "S3-P5",
+    "lesson": "Lesson 4 — Bring Your Chat And Cowork Memory Over",
+    "module": "Stage 3 — Memory",
+    "prompt": "Look through my notes for anything about the Coffee Brand project. If there's a clear fact I should remember, add one line to my CLAUDE.md and tell me what you added.",
+    "purpose": "Folder prompt — point Claude at a notes folder and save one fact"
+  },
+  {
+    "id": "S3-P6",
+    "lesson": "Lesson 4 — Bring Your Chat And Cowork Memory Over",
+    "module": "Stage 3 — Memory",
+    "prompt": "Find [fact] in my files",
+    "purpose": "Cowork prompt — pull a fact from Cowork's files"
+  },
+  {
+    "id": "S3-P7",
+    "lesson": "Lesson 4 — Bring Your Chat And Cowork Memory Over",
+    "module": "Stage 3 — Memory",
+    "prompt": "Write out everything you remember about me, word for word. Don't summarize anything — I want the full version.",
+    "purpose": "Chat-export prompt — get Claude Chat to write out everything it remembers"
+  },
+  {
+    "id": "S3-P8",
+    "lesson": "Lesson 4 — Bring Your Chat And Cowork Memory Over",
+    "module": "Stage 3 — Memory",
+    "prompt": "This is everything Claude Chat has learned about me over the last year. Save it as my memory in ~/.claude/CLAUDE.md. If there's anything already in there, keep it — but add this as new information. And if there's anything that contradicts what's already there, flag it for me and I'll decide.",
+    "purpose": "Claude Code save prompt — save Chat's export as global memory"
+  },
+  {
+    "id": "S3-P9",
+    "lesson": "Lesson 4 — Bring Your Chat And Cowork Memory Over",
+    "module": "Stage 3 — Memory",
+    "prompt": "I want to check you know my background. Tell me three things you know about me and my work, and tell me which file each one came from.",
+    "purpose": "Verification prompt — check the import worked and which file each fact came from"
+  },
+  {
+    "id": "S3-P10",
+    "lesson": "Lesson 5 — Build Your Global CLAUDE.md",
+    "module": "Stage 3 — Memory",
+    "prompt": "Summarize this in a short list of one-line bullet points so I can review it. Don't miss anything important, but keep each line short and specific.",
+    "purpose": "Step 2 summary prompt — turn raw notes into a reviewable bullet list"
+  },
+  {
+    "id": "S3-P11",
+    "lesson": "Lesson 5 — Build Your Global CLAUDE.md",
+    "module": "Stage 3 — Memory",
+    "prompt": "Save this as my global memory in ~/.claude/CLAUDE.md. Overwrite whatever's already there. Make sure it follows the rules from step 2 in the lesson: short, one-line bullets, no duplicate facts, nothing about how to write it. If something in my notes contradicts what's already there, ask me before you change it.",
+    "purpose": "Step 3 save prompt — write the reviewed list as global memory"
+  },
+  {
+    "id": "S3-P12",
+    "lesson": "Lesson 5 — Build Your Global CLAUDE.md",
+    "module": "Stage 3 — Memory",
+    "prompt": "when I give you a fact about me, my business, my audience, or how I like things done, add it to my memory and show me the line you added.",
+    "purpose": "Standing memory rule to add to CLAUDE.md — make Claude update memory itself going forward"
+  },
+  {
+    "id": "S3-P13",
+    "lesson": "Lesson 6 — Give Each Project Or Client Its Own Memory",
+    "module": "Stage 3 — Memory",
+    "prompt": "Create a MUSE.md file for my new project. Here's what you need to know:\n- Project name: [name]\n- Offer: [what you're selling]\n- Audience: [who you're helping]\n- Price: [if any]\n- The project: [what you're doing]\n- Notes: [anything you know about this project]",
+    "purpose": "Create project memory — build a MUSE.md for a project"
+  },
+  {
+    "id": "S3-P14",
+    "lesson": "Lesson 6 — Give Each Project Or Client Its Own Memory",
+    "module": "Stage 3 — Memory",
+    "prompt": "Check [project name] for any new facts about the project before you start.",
+    "purpose": "Pointer line to add to the global file — teach the global file where project memory lives"
+  },
+  {
+    "id": "S3-P15",
+    "lesson": "Lesson 6 — Give Each Project Or Client Its Own Memory",
+    "module": "Stage 3 — Memory",
+    "prompt": "Tell me about the [project name] project. What's the offer? Who's the audience? What should we be working on?",
+    "purpose": "Proof prompt — verify the project memory is separate per folder, in a new chat in a different project folder"
+  },
+  {
+    "id": "S3-P16",
+    "lesson": "Lesson 7 — File 2, SOUL.md",
+    "module": "Stage 3 — Memory",
+    "prompt": "Interview me to build my SOUL.md. Ask me one question at a time, then after each answer, ask the next. Here are the 7 questions: 1. What do you believe that most people in your world get wrong? 2. What's a story from your life that shaped how you think? 3. What's a hill you'll die on — something you'd never change your mind about? 4. What's something you used to believe but don't anymore? 5. What's a value you try to live by, even when it's hard? 6. What's a story you love telling about yourself? 7. If you could only be known for one thing, what would it be? After each answer, show me the line you'll save to SOUL.md. When we're done, save it all to ~/.claude/SOUL.md.",
+    "purpose": "Interview Claude to write SOUL.md; answer one question at a time; you don't need to answer all 7"
+  },
+  {
+    "id": "S3-P17",
+    "lesson": "Lesson 8 — File 3, DESIGN.md",
+    "module": "Stage 3 — Memory",
+    "prompt": "Turn this into a design system in an html file and a design md file.",
+    "purpose": "Turn a screenshot of a design you like into a design system; drag the screenshot into Claude Code and say"
+  },
+  {
+    "id": "S3-P18",
+    "lesson": "Lesson 9 — File 4, VOICE.md",
+    "module": "Stage 3 — Memory",
+    "prompt": "Here are examples of how I write and talk. Study them and build my VOICE.md at ~/.claude/VOICE.md. I want:\n1. How I sound — sentence length, tone, energy, and the words I actually use.\n2. How I structure things — how I open, how I build an argument, and how I close.\n3. What I never do — phrases, tones, or formats I avoid.\n4. The do/don't list — a short list of things to always do and never do when writing for me.\n5. How to answer my questions — how I like Claude to respond, whether I want direct answers or exploration.\nOnly use these examples. Don't invent anything — if you're unsure, say so. Keep it short and specific.",
+    "purpose": "Build VOICE.md from real samples of your writing/speaking"
+  },
+  {
+    "id": "S3-P19",
+    "lesson": "Lesson 10 — File 5, AUDIENCE.md",
+    "module": "Stage 3 — Memory",
+    "prompt": "Build my AUDIENCE.md at ~/.claude/AUDIENCE.md. Here's who I serve: [who you serve, what they do, what they care about, how they talk]. I want:\n1. Who they are — a short description of the person I'm helping.\n2. Their world — what their life looks like, what they're dealing with, what they care about.\n3. How they talk — the words they use, the phrases they repeat, and how they describe their problem.\n4. What they want — what they're trying to achieve, and what success looks like for them.\n5. What they don't want — what they're avoiding, what frustrates them, and what they don't trust.\n6. How to speak to them — tone, style, and language I should use when I'm talking to them.\nDon't invent anything — if you don't know, say so. Use their language, not mine.",
+    "purpose": "Build AUDIENCE.md from a description of who you serve, or from real customer language"
+  },
+  {
+    "id": "S3-P20",
+    "lesson": "Lesson 11 — Update Your CLAUDE.md So It Knows You",
+    "module": "Stage 3 — Memory",
+    "prompt": "Update my global CLAUDE.md to reference my SOUL.md DESIGN.md VOICE.md and AUDIENCE.md when relevant",
+    "purpose": "Turn CLAUDE.md into the hub that points to the four satellite files"
+  },
+  {
+    "id": "S3-P21",
+    "lesson": "Lesson 12 — Prove Claude Remembers You",
+    "module": "Stage 3 — Memory",
+    "prompt": "Using my CLAUDE.md, SOUL.md, DESIGN.md, VOICE.md, and AUDIENCE.md, answer this: Who am I, what do I do, who do I help, and how do I sound? Give me a short paragraph in my voice, using my design style.",
+    "purpose": "Proof prompt — verify Claude can use all five files in a new chat"
+  },
+  {
+    "id": "S3-P22",
+    "lesson": "Lesson 12 — Prove Claude Remembers You",
+    "module": "Stage 3 — Memory",
+    "prompt": "Re-save my [soul / voice / audience] file so you read it every session.",
+    "purpose": "Re-save prompt — fix a file Claude didn't read"
+  },
+  {
+    "id": "S3-P23",
+    "lesson": "Lesson 13 — Generate Your 'Claude Knows Me' Card",
+    "module": "Stage 3 — Memory",
+    "prompt": "Using my CLAUDE.md, SOUL.md, DESIGN.md, VOICE.md, and AUDIENCE.md, create a one-page html file called index.html. I want a 'Claude Knows Me' card. It should:\n- Be one single html file with inline styles — no external files\n- Show my name, my story, and my vibe in a beautiful layout\n- Use my colors and fonts from DESIGN.md\n- Use my voice from VOICE.md — the card should sound like me\n- Include a small section about my audience from AUDIENCE.md\n- Look like a design card — clean, beautiful, and professional\n- Use the vibe: [choose one: bold, soft, minimal, luxurious, playful, or futuristic]\nUse Google Fonts: Playfair Display for headings, Inter for body text, and JetBrains Mono for labels.",
+    "purpose": "Generate a shareable one-page HTML \"Claude Knows Me\" card from the memory files; copy-paste the prompt, choose a vibe"
+  },
+  {
+    "id": "S3-P24",
+    "lesson": "Lesson 13 — Generate Your 'Claude Knows Me' Card",
+    "module": "Stage 3 — Memory",
+    "prompt": "Try the same card but make it a playful vibe",
+    "purpose": "Follow-up — choose a vibe (example given in the lesson)"
+  },
+  {
+    "id": "S3-P25",
+    "lesson": "Lesson 13 — Generate Your 'Claude Knows Me' Card",
+    "module": "Stage 3 — Memory",
+    "prompt": "open the card",
+    "purpose": "Follow-up — to view the generated card"
+  },
+  {
+    "id": "S3-P26",
+    "lesson": "Lesson 15 — MONEY, Sell the thinking, not the setup",
+    "module": "Stage 3 — Memory",
+    "prompt": "Go to Airtable's forums. Sort by most replies. Find the threads where people are asking for help with a specific problem, not just asking how to do something. For each thread, give me:\n- The problem they're trying to solve\n- How many replies it got\n- What they're offering to pay\n- Whether anyone's already helping them",
+    "purpose": "Forum-audit prompt — find paid-work demand in a software's forums"
+  },
+  {
+    "id": "S3-P27",
+    "lesson": "Lesson 15 — MONEY, Sell the thinking, not the setup",
+    "module": "Stage 3 — Memory",
+    "prompt": "Turn this into a one-page PDF for [company]. I want:\n- A short summary of what they're doing wrong\n- Three specific things they should fix\n- What it would cost to fix it\n- A clear next step",
+    "purpose": "Audit-file prompt — turn the research into a one-page sellable audit"
+  },
+  {
+    "id": "S3-P28",
+    "lesson": "Lesson 15 — MONEY, Sell the thinking, not the setup",
+    "module": "Stage 3 — Memory",
+    "prompt": "I noticed [specific problem] in your [product / service]. I put together a quick audit — it took me about 20 minutes. Here's what I found: [one line]. Want me to send you the full audit?",
+    "purpose": "Outreach message — send the audit to the company"
+  },
+  {
+    "id": "S3-P29",
+    "lesson": "Lesson 17 — Keep Your Memory Alive",
+    "module": "Stage 3 — Memory",
+    "prompt": "Remember this for next time: [the fact].",
+    "purpose": "Capture prompt — add a fact the moment it happens"
+  },
+  {
+    "id": "S3-P30",
+    "lesson": "Lesson 17 — Keep Your Memory Alive",
+    "module": "Stage 3 — Memory",
+    "prompt": "Remember this for next time: [paste a real fact: something you're building, a decision you made, or how you like something done]. Save it to my memory and show me the line you added.",
+    "purpose": "Save prompt — save a real fact to memory and show the line added"
+  },
+  {
+    "id": "S3-P31",
+    "lesson": "Lesson 17 — Keep Your Memory Alive",
+    "module": "Stage 3 — Memory",
+    "prompt": "Take a look at my memory and tell me if anything's gone stale or is just taking up space. Suggest what to trim or sharpen, but don't change anything until I say go.",
+    "purpose": "Prune prompt — audit memory for stale or bloated entries; Claude must not change anything until told"
+  },
+  {
+    "id": "S3-P32",
+    "lesson": "Lesson 16 — Prompt Pack (1. Build a Lean CLAUDE.md)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Help me create a CLAUDE.md file for this project. Ask me clarifying questions first, then keep the file lean — under 150–200 lines. Structure it as the WHAT (tech stack, project structure, build commands), the WHY (purpose of each part), and the HOW (how I want you to work). It's read on every single message, so every line must earn its place — no history, no filler.",
+    "purpose": "Build a Lean CLAUDE.md — CLAUDE.md is injected into every conversation as a system prompt; a lean, well-structured file directly improves both cost and output quality"
+  },
+  {
+    "id": "S3-P33",
+    "lesson": "Lesson 16 — Prompt Pack (2. CLAUDE.md as an Index, Not a Dump)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Restructure my CLAUDE.md so it routes to other files instead of containing everything. It should only hold the never-forget rules plus a map: 'For who I am, read me.md. For business details, read business.md. For project status, read current-priorities.md.' Move all the detailed content into those separate files so you only load detail when it's relevant.",
+    "purpose": "CLAUDE.md as an Index, Not a Dump — keeps the always-loaded system prompt small while preserving deep context"
+  },
+  {
+    "id": "S3-P34",
+    "lesson": "Lesson 16 — Prompt Pack (3. The 95% Confidence Rule)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Add this rule to my CLAUDE.md word for word: 'Do not make any changes until you have 95% confidence in what you need to build. Ask follow-up questions one at a time until you reach that confidence level.' Then read it back to me so I can confirm it's in there.",
+    "purpose": "The 95% Confidence Rule — prevents token waste by forcing alignment before any code is written"
+  },
+  {
+    "id": "S3-P35",
+    "lesson": "Lesson 16 — Prompt Pack (4. Self-Evolving Applied Learning Block)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Add an 'Applied Learning' section to the bottom of my CLAUDE.md with this instruction: 'When something fails repeatedly, when I have to re-explain something, or when a workaround is found for a tool limitation, add a one-line bullet here. Keep each bullet under 15 words, no explanations. Only add things that will save time in future sessions.'",
+    "purpose": "Self-Evolving Applied Learning Block — makes the project's memory learn over time"
+  },
+  {
+    "id": "S3-P36",
+    "lesson": "Lesson 16 — Prompt Pack (5. Memory Consolidation (Dream))",
+    "module": "Stage 3 — Memory",
+    "prompt": "Do a reflective consolidation pass over my memory files: merge any duplicate files, resolve contradictions, convert relative dates like 'next Friday' into absolute dates, and synthesize recent sessions into durable, well-organized memories. Keep the memory index under 200 lines — it's an index, not a dump. Link to memory files with one-line descriptions; do not copy full content into it.",
+    "purpose": "Memory Consolidation (Dream) — periodic consolidation pass keeps the index tight and current"
+  },
+  {
+    "id": "S3-P37",
+    "lesson": "Lesson 16 — Prompt Pack (6. Turn Corrections Into Permanent Memory)",
+    "module": "Stage 3 — Memory",
+    "prompt": "That second version was much better than your first attempt. Now update my CLAUDE.md (or the relevant skill) so this preference is captured permanently — here's what I told you to fix, here's what I liked, here's what I didn't like. Reflect all of it so you never make that mistake again.",
+    "purpose": "Turn Corrections Into Permanent Memory — turns every correction into a permanent improvement"
+  },
+  {
+    "id": "S3-P38",
+    "lesson": "Lesson 16 — Prompt Pack (7. Karpathy Markdown Wiki (Second Brain))",
+    "module": "Stage 3 — Memory",
+    "prompt": "I want a personal knowledge base with no vector database — just markdown files you organize. Set up a vault with a 'raw' folder for sources I dump in, a 'wiki' folder of interlinked markdown articles you maintain, and a master index.md. Create a CLAUDE.md that describes this structure. When I drop a document in 'raw' and say 'ingest that', file it into the wiki and update related pages.",
+    "purpose": "Karpathy Markdown Wiki (Second Brain) — replicates Karpathy's no-vector-DB RAG with markdown files"
+  },
+  {
+    "id": "S3-P39",
+    "lesson": "Lesson 16 — Prompt Pack (8. Session Handoff Document)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Summarize this conversation succinctly into a handoff.md file: where we started, the decisions we locked in, what shipped, the key files for next session, the running state, what's left, and any open questions — written so a new agent could pick up exactly where you left off. Then I'll /clear and start fresh from that file.",
+    "purpose": "Session Handoff Document — resets context without losing it"
+  },
+  {
+    "id": "S3-P40",
+    "lesson": "Lesson 16 — Prompt Pack (9. Personal / Business Context File)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Help me create a business.md file covering: what my business is, who I serve, how it makes money, my target customer, the 3 biggest problems I solve, my revenue, my channels, and my goals. Ask me one question at a time to fill it in. Then add a rule to CLAUDE.md: 'When I ask anything strategic or growth-related, read business.md first for context.'",
+    "purpose": "Personal / Business Context File — the memory layer every founder's CLAUDE.md runs on"
+  },
+  {
+    "id": "S3-P41",
+    "lesson": "Lesson 16 — Prompt Pack (10. Decision Log)",
+    "module": "Stage 3 — Memory",
+    "prompt": "From now on, whenever we make a meaningful architectural or strategic decision, log it to decisions/log.md with the date, the decision, the reasoning, and the context. Save decisions, not conversations. Create that file now and add the decisions we've already made today.",
+    "purpose": "Decision Log — an auditable decision history"
+  },
+  {
+    "id": "S3-P42",
+    "lesson": "Lesson 16 — Prompt Pack (11. GSD Multi-File State System)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Set up a four-file state system for this project so you always know where things stand, instead of one CLAUDE.md doing everything. Create: project.md (the North Star — what we're building and why), requirements.md (exactly what to build), roadmap.md (phases, what's done, what's next), and state.md (current progress and where we left off). At the start of every session read all four; at the end of a work block, update state.md and roadmap.md.",
+    "purpose": "GSD Multi-File State System — splitting memory into purpose-built files"
+  },
+  {
+    "id": "S3-P43",
+    "lesson": "Lesson 16 — Prompt Pack (12. Voice Memory From Your Real Posts)",
+    "module": "Stage 3 — Memory",
+    "prompt": "I'm pasting in a batch of content I've personally written: [PASTE 15-30 OF YOUR REAL POSTS, EMAILS, OR CAPTIONS]. Study them and create a voice.md file written as direct INSTRUCTIONS for emulating my style — vocabulary, sentence length, punctuation habits, rhetorical patterns, what I never do. Include good and bad examples. Then add a rule to CLAUDE.md: 'When writing anything in my voice, read voice.md first.'",
+    "purpose": "Voice Memory From Your Real Posts — a referenced voice file makes every generated draft match your real style"
+  },
+  {
+    "id": "S3-P44",
+    "lesson": "Lesson 16 — Prompt Pack (13. Caveman Conciseness Rule)",
+    "module": "Stage 3 — Memory",
+    "prompt": "Add a conciseness instruction to my CLAUDE.md: 'Be concise. No filler, no preamble, no flattery — straight to the point, fewer words. When I ask a question, answer it directly first, then add detail only if needed.' Confirm it's in there.",
+    "purpose": "Caveman Conciseness Rule — forcing brief responses can improve large-model accuracy"
+  },
+  {
+    "id": "S3-P45",
+    "lesson": "Lesson 16 — Prompt Pack (14. Local Docs Index for a Big Knowledge Base)",
+    "module": "Stage 3 — Memory",
+    "prompt": "I'm going to work with [BIG DOCS SET — e.g. the Claude Code docs, an API reference, a long PDF]. Read it all once, then build me a lean docs-index.md: a small file that lists each topic and the exact file path or URL section where the answer lives. From now on, when I ask about this, check the index first and jump straight to the right section instead of re-reading everything.",
+    "purpose": "Local Docs Index for a Big Knowledge Base — a tiny routing index turns a huge knowledge base into a cheap lookup"
+  },
+  {
+    "id": "S3-P46",
+    "lesson": "Lesson 16 — Prompt Pack (15. Stateless Automation Memory Trail)",
+    "module": "Stage 3 — Memory",
+    "prompt": "This task will run on a schedule, and each run starts with a blank slate. Give it a memory trail: have it read last-run.md at the start, do its job, then overwrite last-run.md at the end with the date, what it did, the current state, and any known issues for the next run. Use a single overwritten file, not an append log, so it never bloats. Create last-run.md now.",
+    "purpose": "Stateless Automation Memory Trail — scheduled and cloud automations are stateless; a single overwritten status file gives them just enough memory"
+  },
+  {
+    "id": "S4-P1",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 2 — Vague vs. Surgical: The One Skill That Decides",
+    "purpose": "specific, surgical prompts get a page that looks designed; vague prompts get a generic page.",
+    "prompt": "Build a landing page for my plumbing business in Manchester. One page. The headline should be: 'Leak? We fix it today.' Under it, a sentence: 'Call now and we'll be at your door within two hours.' Then a big green button that says 'Call Now' and links to my number 0161 555 0123. Below that, add three short customer reviews in plain words. Make the design clean, white, with one accent color. When you're done, show me the page."
+  },
+  {
+    "id": "S4-P2",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 2 — Vague vs. Surgical: The One Skill That Decides",
+    "purpose": "specific, surgical prompts get a page that looks designed; vague prompts get a generic page.",
+    "prompt": "Build a website for a plumbing business. I need a website for a plumbing business. Make it look nice. It should be modern and cool. Add some features. Make sure it works well."
+  },
+  {
+    "id": "S4-P3",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 4 — Write The Offer In Plain English First",
+    "purpose": "find how buyers actually talk, in their own words, before writing the offer; re-read the offer out loud — if it sounds like a person talking, it is ready.",
+    "prompt": "You're a researcher. I'm a [say what you do — for example: a gardener, a tutor, a dog walker]. Go and find how people in [place — city or country] actually talk about [your service] online — Reddit, Facebook, TikTok, review sites, forums. Don't summarise. Copy out the exact sentences they use, in their own words, and tell me the 5 most common frustrations they have and the 5 most common things they wish were true. Then write me a one-line offer in those words, for someone who has never heard of me."
+  },
+  {
+    "id": "S4-P4",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 5 — The One Job Rule",
+    "purpose": "one page, one job, one action; Claude is bad at juggling five jobs.",
+    "prompt": "Build a one-page website for a local dog walker in Austin. The page has one job: get a visitor to book a free 15-minute meet-and-greet call. The visitor is a busy dog owner who has never heard of the business. Keep it to one job — don't add anything else. The headline should be: 'Your dog's new best friend is waiting.' The button should say: 'Book a Free Meet-and-Greet.' The rest of the page should make the visitor feel safe: show one photo of a happy dog, say the walker is insured, and add one short review."
+  },
+  {
+    "id": "S4-P5",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 5 — The One Job Rule",
+    "purpose": "one page, one job, one action; Claude is bad at juggling five jobs.",
+    "prompt": "Now make it a page. The headline is 'Your dog's new best friend is waiting.' Under it, put a button that says 'Book a Free Meet-and-Greet.' Then show one photo of a happy dog, a line that says 'Insured, trusted, and loved by 30+ Austin families,' and one short review. Nothing else on the page."
+  },
+  {
+    "id": "S4-P6",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 6 — Anatomy Of A Page That Converts",
+    "purpose": "the five moves of a converting page — 1. Promise, 2. Problem, 3. Proof, 4. Bridge (the button), 5. Ask.",
+    "prompt": "Build Me A Landing Page for a local cleaning business in Birmingham. Here's the situation: The visitor is a busy working parent who has never heard of the business. They're visiting the page because their house feels like a mess and they don't have time to clean. The one action the page needs to get is: Book a free cleaning quote. The headline should make a promise: 'A spotless home, without lifting a finger.' Then, make the visitor feel the problem: 'You come home tired, and the house is still a mess.' Then, show them proof it works: a short review from a parent who uses the service every week. Then, show them the next step: a big button that says 'Book Your Free Quote.' Keep the words plain. Keep it to one page. Don't add anything else."
+  },
+  {
+    "id": "S4-P7",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 8 — Building Your First Site",
+    "purpose": "the first real site build, using the skill library (ui-skills.com) to pick Hero, Feature and Testimonial sections.",
+    "prompt": "Build me a one-page website for [your business or offer]. The visitor is [describe them in one sentence]. The one action the page needs to get is [one thing — call, book, message, buy]. The headline should make a promise: [write your headline — or say 'write me a promise headline']. Under it, put a button that says [write your button — 'Call Now', 'Book a Free Call', 'Get a Quote']. Below that, use the skill library to pick a Hero Section, a Feature Section, and a Testimonial Section that fit the style, and combine them into one page. Then, tell me what each section says, in plain words, so I can check it before you show me."
+  },
+  {
+    "id": "S4-P8",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 9 — Make It Feel Alive",
+    "purpose": "make the page feel alive, one move at a time; the video also shows a video, a hover on a button, and things that move as you scroll.",
+    "prompt": "Add one small animation to the page. When the visitor scrolls down, make the sections fade in gently. Don't add anything else. Keep it simple. When you're done, show me the page, and tell me what you changed."
+  },
+  {
+    "id": "S4-P9",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 10 — Make Real Images for Your Page",
+    "purpose": "edit a photo with Gemini / Nano Banana — change one thing, keep the rest the same.",
+    "prompt": "change the person in this photo to look like they're wearing a neon orange t-shirt. Keep the background and everything else exactly the same."
+  },
+  {
+    "id": "S4-P10",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 10 — Make Real Images for Your Page",
+    "purpose": "JSON prompting for images — label, tags, subject, madeOutOf, arrangement, lighting, camera (lens/aperture), colorRestriction; never invent fields, use concrete descriptors and a negative space with \"avoid\".",
+    "prompt": "{\n \"label\": \"editorial-portrait-01\",\n \"tags\": [\"film-aesthetic\", \"retro\", \"street\"],\n \"subject\": [\n  \"28yo woman\",\n  \"short dark hair with curtain bangs\",\n  \"worn denim jacket\",\n  \"neutral expression\"\n ],\n \"madeOutOf\": \"cotton twill, worn leather patches, vintage enamel pin\",\n \"arrangement\": \"Subject sits centered, cross-legged on concrete steps\",\n \"lighting\": \"overcast diffused daylight, soft shadows, no direct sun\",\n \"camera\": {\n  \"lens\": \"35mm\",\n  \"aperture\": \"f/2.8\"\n },\n \"colorRestriction\": \"Muted earth tones, faded indigo denim, dusty concrete grays\"\n}"
+  },
+  {
+    "id": "S4-P11",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 10 — Make Real Images for Your Page",
+    "purpose": "JSON prompting for images — label, tags, subject, madeOutOf, arrangement, lighting, camera (lens/aperture), colorRestriction; never invent fields, use concrete descriptors and a negative space with \"avoid\".",
+    "prompt": "{\n \"label\": \"food-shot-01\",\n \"tags\": [\"macro\", \"editorial\"],\n \"subject\": [\"one hand holding a ceramic bowl of ramen\", \"steam rising\"],\n \"madeOutOf\": \"hand-thrown ceramic with speckled glaze, visible craquelure\",\n \"arrangement\": \"Bowl angled at 45° toward camera, chopsticks rest on bowl edge, out-of-focus ramen shop counter in background\",\n \"lighting\": \"soft tungsten overhead light, warm glow on broth, gentle highlight on chopsticks\",\n \"camera\": {\n  \"lens\": \"50mm\",\n  \"aperture\": \"f/1.4\"\n },\n \"colorRestriction\": \"warm amber broth, earthy tones, avoid neon, avoid high saturation\"\n}"
+  },
+  {
+    "id": "S4-P12",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 10 — Make Real Images for Your Page",
+    "purpose": "JSON prompting for images — label, tags, subject, madeOutOf, arrangement, lighting, camera (lens/aperture), colorRestriction; never invent fields, use concrete descriptors and a negative space with \"avoid\".",
+    "prompt": "{\n \"label\": \"product-still-01\",\n \"tags\": [\"premium\", \"minimal\"],\n \"subject\": [\"black aluminum headphone case\", \"open, lid at 110°\", \"earbuds resting inside\"],\n \"madeOutOf\": \"anodized aluminum, matte finish, brushed steel logo plate\",\n \"arrangement\": \"Case on matte black surface, 2cm gap from its lid, soft shadow to the right, generous empty space around the object\",\n \"lighting\": \"diffused studio light from upper left, high specular highlight on lid edge\",\n \"camera\": {\n  \"lens\": \"85mm\",\n  \"aperture\": \"f/2.0\"\n },\n \"colorRestriction\": \"monochrome with a single warm accent, avoid bright colors\"\n}"
+  },
+  {
+    "id": "S4-P13",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 10 — Make Real Images for Your Page",
+    "purpose": "JSON prompting for images — label, tags, subject, madeOutOf, arrangement, lighting, camera (lens/aperture), colorRestriction; never invent fields, use concrete descriptors and a negative space with \"avoid\".",
+    "prompt": "Convert this prompt into a JSON object using these rules: 1. Use camelCase for all keys. 2. Only include fields that have explicit values — do not invent defaults. 3. The subject is a single-element array if the description mentions a single person, object, or scene. 4. For age, use numbers with 'yo' suffix (e.g. '28yo'). 5. For the arrangement field, put subject position, object placement, and background description in one string. 6. Use 2-4 tags. 7. For the colorRestriction field, use the format 'muted [color], [color]' or 'avoid [color], avoid [color]'. 8. For camera fields, only include lens and aperture — do not invent additional fields. 9. Do not include a style field — the tags field serves this purpose."
+  },
+  {
+    "id": "S4-P14",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 11 — Make The Button Go Somewhere",
+    "purpose": "connect every call to action to a real booking link (Calendly or Cal.com), opening in a new tab, phone-tappable.",
+    "prompt": "The main button on my page needs to go somewhere real. Point it at my booking link: [paste your link]. Make every call to action on the page use that same link, open it in a new tab, and make the buttons big enough to tap easily on a phone. Then tell me exactly how to test it myself."
+  },
+  {
+    "id": "S4-P15",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 12 — Publishing It Live",
+    "purpose": "publish the site live for free with Netlify Drop (drag the folder, get a link).",
+    "prompt": "Show me how to publish this page on the internet for free. Explain it like I'm five. Give me the steps, one at a time, and tell me what I should see after each step. The tool is Netlify Drop. The file I need is the index.html in this project. Walk me through it."
+  },
+  {
+    "id": "S4-P16",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 13 — Iterate From Real Reactions",
+    "purpose": "iterate from a real reaction, one change at a time.",
+    "prompt": "Look at this page for ten seconds. Then tell me: what does it do, and what would you do next?"
+  },
+  {
+    "id": "S4-P17",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 13 — Iterate From Real Reactions",
+    "purpose": "iterate from a real reaction, one change at a time.",
+    "prompt": "Someone looked at my page for ten seconds and said: \"[paste exactly what they said, their words]\". Based only on that, tell me the single highest-impact change to make and why. Don't give me a list. One change. Then make it and tell me what you changed."
+  },
+  {
+    "id": "S4-P18",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 14 — Show It Off — Ship a Live Site",
+    "purpose": "share the live site and get feedback; the lesson's rule is \"Ugly-but-live beats pretty-but-local.\"",
+    "prompt": "Hey everyone! I just built my first website with Claude Code. It's for [who it's for] and it helps them [what it does]. Check it out here: [paste your link]. Would love your honest feedback — what would you change?"
+  },
+  {
+    "id": "S4-P19",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 14 — Show It Off — Ship a Live Site",
+    "purpose": "share the live site and get feedback; the lesson's rule is \"Ugly-but-live beats pretty-but-local.\"",
+    "prompt": "Just shipped my first site! 🚀 [paste your link] — built with Claude Code. What do you think?"
+  },
+  {
+    "id": "S4-P20",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 14 — Show It Off — Ship a Live Site",
+    "purpose": "share the live site and get feedback; the lesson's rule is \"Ugly-but-live beats pretty-but-local.\"",
+    "prompt": "Someone just told me: \"[paste what they said]\". What is the single most important thing I should change on my site, and why?"
+  },
+  {
+    "id": "S4-P21",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 15 — MONEY — Rebuild a Stranger's Homepage",
+    "purpose": "find a real business with a bad site, rebuild it as a $10,000-style page, send it free, then offer monthly updates.",
+    "prompt": "Find me a real business in [city / niche] with a website that looks like it was built 10 years ago. It should be a small business, with a real product or service, and a website that is clearly not working. Give me the business name, the website link, and three specific things that are wrong with it."
+  },
+  {
+    "id": "S4-P22",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 15 — MONEY — Rebuild a Stranger's Homepage",
+    "purpose": "find a real business with a bad site, rebuild it as a $10,000-style page, send it free, then offer monthly updates.",
+    "prompt": "Here's a real business: [paste the business name and website]. Rebuild their homepage as a one-page website. Use the 5-move structure: promise, problem, proof, bridge, ask. The one action it needs to get is: [book a call / get a quote / buy]. Make it look like a $10,000 website. Link the buy button to their payment link (Stripe, Lemon Squeezy, Gumroad…). When you're done, show me the page and tell me the 3 biggest changes you made."
+  },
+  {
+    "id": "S4-P23",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 15 — MONEY — Rebuild a Stranger's Homepage",
+    "purpose": "find a real business with a bad site, rebuild it as a $10,000-style page, send it free, then offer monthly updates.",
+    "prompt": "Write me a short, friendly email to [business owner name] at [business name]. Say: I rebuilt your homepage for free — here's the link: [paste your link]. The old one was [say what's wrong in one sentence]. The new one is built to [say the one action]. I can keep it updated for you every month — one small fix every month, so it never goes out of date. The first fix is free. If you like it, we can talk about a monthly price. Keep it short, warm, and human. Don't sound like a salesperson."
+  },
+  {
+    "id": "S4-P24",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Make me a single-page website for a [local coffee shop / yoga teacher / photographer / restaurant]. The audience is [who it's for]. The one action it should get is [call / book a visit / send a message]. Write it for [their location] and don't mention prices unless I give them to you. Keep the words simple, keep the sections short, and use a light and airy style with big photos and a calm headline. Add a form that sends an email."
+  },
+  {
+    "id": "S4-P25",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Give me the HTML and CSS for a landing page for a [freelance service / online course / newsletter] with a big headline, a short description, one price, and a call-to-action button. Then tell me which parts are still missing so I can improve it. Use dark mode, a clean layout, and no jargon."
+  },
+  {
+    "id": "S4-P26",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Pretend you're a web designer. Give me 5 ideas for a website for [your business or project] that would convert visitors into customers. Rank them from easiest to hardest and tell me why each would work."
+  },
+  {
+    "id": "S4-P27",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "I want to create a portfolio site for [your name / your skill]. Suggest a layout with sections for About, Work, and Contact. Write the headings and short descriptions for each section. The style should be modern, minimal, and professional."
+  },
+  {
+    "id": "S4-P28",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Build a website that sells [your product or service]. Include a homepage, a services page, and a contact page. Write the content for each page using language my customers use, not mine. Keep sentences short and end each page with a clear next step."
+  },
+  {
+    "id": "S4-P29",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Create a simple website for a local [business type] in [city]. Focus on one thing: getting people to call. Make the phone number big and visible on every page. Add a short testimonial section and a Google Maps link."
+  },
+  {
+    "id": "S4-P30",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Design a landing page for an event: [event name], [date], [location]. The page needs a countdown, a registration form, and a section for speakers. Use bright colors and bold headlines to create excitement."
+  },
+  {
+    "id": "S4-P31",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Make a website for a non-profit called [name]. The site should explain what we do, how people can help, and how to donate. Use stories, not statistics. The tone should be warm, human, and trustworthy."
+  },
+  {
+    "id": "S4-P32",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "I want a website that shows off [your product]. Create a page with a hero section, a features list, pricing, and FAQ. Add a button that says 'Start Free Trial' and make it stand out."
+  },
+  {
+    "id": "S4-P33",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 19 — (EXTRAS) 10 Proven Websites Prompts",
+    "purpose": "all ten are copy-paste Claude Code prompts, each with a different business type and action.",
+    "prompt": "Build a one-page site for [your idea]. Start with a big question that your audience is asking, then show them how your solution answers it. End with a simple form to join a waitlist. Keep it under 300 words."
+  },
+  {
+    "id": "S4-P34",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 22 — (EXTRAS) Bonus: 4 Design Skills For Your Site",
+    "purpose": "vet a design skill repo before installing it; pick one of the first three skills, not all of them, then re-run the same build prompt and compare.",
+    "prompt": "here's a repo I found [paste link]. read it and tell me what it does, how I'd use it on my website, and if anything in it looks off before I install it"
+  },
+  {
+    "id": "S4-P35",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 23 — (EXTRAS) Design the Page in Claude Design First",
+    "purpose": "design the page in Claude Design first, get a design system (colours, fonts, spacing), then take that look into Claude Code.",
+    "prompt": "Create a [hero section, pricing page…] for [business]."
+  },
+  {
+    "id": "S4-P36",
+    "module": "Stage 4 — Websites",
+    "lesson": "Lesson 23 — (EXTRAS) Design the Page in Claude Design First",
+    "purpose": "design the page in Claude Design first, get a design system (colours, fonts, spacing), then take that look into Claude Code.",
+    "prompt": "I want [this business] to feel [luxury, friendly, modern]. What color palette should I use?"
+  },
+  {
+    "id": "P1",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 3 — What A Skill Actually Is",
+    "purpose": "Ask Claude what a skill does and how to use it.",
+    "prompt": "Tell me what this skill does and how I can use it for my projects"
+  },
+  {
+    "id": "P2",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 3 — Commands Built Into Claude Code (Google Doc)",
+    "purpose": "When you've forgotten what you've got — list all your skills.",
+    "prompt": "List every skill I have available, and tell me in one line what each one does."
+  },
+  {
+    "id": "P3",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 3 — Commands Built Into Claude Code (Google Doc)",
+    "purpose": "When your list has got long — find unused skills.",
+    "prompt": "Run /skill-doctor and tell me which of my skills I'm not using."
+  },
+  {
+    "id": "P4",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 4 — Finding & Installing Your First Skill",
+    "purpose": "Ask Claude to download and upload the Bio Writer zip and install the skill.",
+    "prompt": "Download the Bio Writer zip from the Resources below, and upload it to me"
+  },
+  {
+    "id": "P5",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 4 — Finding & Installing Your First Skill",
+    "purpose": "Ask Claude to install the skill.",
+    "prompt": "Please install this skill."
+  },
+  {
+    "id": "P6",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 6 — How to Use a Skill You Just Installed",
+    "purpose": "ASK — ask what the skill does and how to get the most out of it, before running it.",
+    "prompt": "What does this skill do, and how do I get the most out of it? I want a new Instagram bio for my business."
+  },
+  {
+    "id": "P7",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 6 — How to Use a Skill You Just Installed",
+    "purpose": "RUN — give the skill real details and run it (dog groomer example).",
+    "prompt": "I'm a dog groomer in Austin. I come to your house, so you don't have to drive. Most of my clients are busy families. I want people to DM me to book."
+  },
+  {
+    "id": "P8",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 6 — How to Use a Skill You Just Installed",
+    "purpose": "FIX — correct the output in plain words.",
+    "prompt": "Too cheesy. Drop the emojis and the word \"pawsome.\" Make it sound like a real person wrote it."
+  },
+  {
+    "id": "P9",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 6 — How to Use a Skill You Just Installed",
+    "purpose": "SAVE — save the fix into the skill so it stays fixed next time.",
+    "prompt": "Update the skill so it always writes like this from now on. No emojis, no puns."
+  },
+  {
+    "id": "P10",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — Make Your Own Skill",
+    "purpose": "Route one — the fill-in template for making a skill from scratch.",
+    "prompt": "Make me a skill called [short-name].\n\nHere's the job and when I'd want it done: [the job in one line, and what has to be true for this to be the right thing to run].\n\nHere's how I actually do it, in my order: [your steps, including the one you always forget and go back for].\n\nHere's what done looks like: [the finished thing]. Put a description at the top that says exactly when to use it."
+  },
+  {
+    "id": "P11",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — Make Your Own Skill",
+    "purpose": "Route two (lesson-text version) — turn work you just did with Claude into a skill.",
+    "prompt": "I want to turn what we just did into a skill so I never work it out from scratch again. Make me a skill called [short-name] and write down the steps we followed so it works the same way next time."
+  },
+  {
+    "id": "P12",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — The Skill Prompt (Google Doc)",
+    "purpose": "Route two (doc version) — fuller than the lesson text: adds the folder and SKILL.md instruction.",
+    "prompt": "I want to turn what we just did into a skill so I never work it out from scratch again. Make a folder in my Claude Code skills folder with a SKILL.md inside it, and write down the steps we followed so it works the same way next time."
+  },
+  {
+    "id": "P13",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — The Skill Prompt (Google Doc)",
+    "purpose": "Worked example One — weekly-numbers: a short weekly numbers post every Friday morning from pasted figures.",
+    "prompt": "Make me a skill called weekly-numbers. Create a folder called weekly-numbers in my Claude Code skills folder, with a file inside it called SKILL.md. Here's the job and when I'd want it done: a short weekly numbers post for my business, every Friday morning, using only the figures I've pasted in. Here's how I actually do it, in my order: I write down my sales and enquiries for the week, then I check them against last week's, then I pick the one number that moved most, then I write two sentences about it, and the one I always forget is to leave out anything I haven't checked, so I need a step that checks my numbers first. Here's what done looks like: two or three sentences with my numbers in, in my own voice, ready to paste into the post I make on Fridays. Put a description at the top that says exactly when to use it."
+  },
+  {
+    "id": "P14",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — The Skill Prompt (Google Doc)",
+    "purpose": "Worked example Two — call-to-post: turn notes from a customer call into a short post right after the call.",
+    "prompt": "Make me a skill called call-to-post. Create a folder called call-to-post in my Claude Code skills folder, with a file inside it called SKILL.md. Here's the job and when I'd want it done: turning notes from a customer call into a short post, right after the call while it's still fresh. Here's how I actually do it, in my order: I read the notes for the one thing the customer said that other customers would recognize, I write the post around that line, then I go back and check I haven't invented a quote, which is the step I always skip. Here's what done looks like: a short post whose first line works on its own, with nothing in quote marks the customer didn't actually say. Put a description at the top that says exactly when to use it."
+  },
+  {
+    "id": "P15",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — The Skill Prompt (Google Doc)",
+    "purpose": "Worked example Three — page-check: check a page before it goes live.",
+    "prompt": "Make me a skill called page-check. Create a folder called page-check in my Claude Code skills folder, with a file inside it called SKILL.md. Here's the job and when I'd want it done: checking a page I built before it goes live. Here's how I actually do it, in my order: I look for one clear headline, then one button, then that the button says what happens next, then that it reads fine on a phone, then that no placeholder text is left in, and last that every link goes somewhere, which is the one I always run out of patience for. Here's what done looks like: a list of what's wrong and nothing else. Put a description at the top that says exactly when to use it."
+  },
+  {
+    "id": "P16",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — Make Your Own Skill",
+    "purpose": "Fix a skill's description so it triggers at the right time.",
+    "prompt": "Open my [short-name] skill and rewrite the description at the top so it clearly says when to use this and when not to."
+  },
+  {
+    "id": "P17",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 7 — Make Your Own Skill",
+    "purpose": "Test a skill on real input and get one improvement suggestion.",
+    "prompt": "Run my [short-name] skill on this: [paste your real input]. Then tell me one thing about the result you'd change if you were me."
+  },
+  {
+    "id": "P18",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 8 — How are Plugins Different than Skills?",
+    "purpose": "Install a plugin (spoken to Claude after choosing it in the marketplace).",
+    "prompt": "Install it."
+  },
+  {
+    "id": "P19",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 10 — The Beginner MCP Pack",
+    "purpose": "First thing to try after adding the GitHub MCP.",
+    "prompt": "I've just added the GitHub MCP — what's the first thing you'd suggest I try with it?"
+  },
+  {
+    "id": "P20",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 10 — The Beginner MCP Pack",
+    "purpose": "Get Claude to walk through setting up GitHub for a new project.",
+    "prompt": "I'm starting a project and want to get my GitHub set up properly. Walk me through the first steps."
+  },
+  {
+    "id": "P21",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 10 — The Beginner MCP Pack",
+    "purpose": "Ask what to do next once the GitHub MCP is installed.",
+    "prompt": "I've got the GitHub MCP installed. What should I do next?"
+  },
+  {
+    "id": "P22",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 11 — Connect One Outside Tool",
+    "purpose": "Use the Google Calendar connector to find real free time to build.",
+    "prompt": "Look at my calendar for the next seven days. Tell me how many hours I've actually got free to build, and which day has the biggest block."
+  },
+  {
+    "id": "P23",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 9 — MCPs and Connectors (Google Doc)",
+    "purpose": "Find the one block of time to protect for building.",
+    "prompt": "Read my calendar for the next seven days and tell me the one block of time I should protect for building."
+  },
+  {
+    "id": "P24",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 12 — When An MCP Shows Red",
+    "purpose": "Ask what an MCP error means and how to fix it (short version given in the lesson text).",
+    "prompt": "what's this MCP error telling me and how do I fix it?"
+  },
+  {
+    "id": "P25",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 12 — When An MCP Shows Red",
+    "purpose": "Get a step-by-step fix for a named MCP (short version).",
+    "prompt": "My [name] MCP is showing red with this error. Walk me through fixing it one step at a time."
+  },
+  {
+    "id": "P26",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 12 — When An MCP Shows Red",
+    "purpose": "Full diagnostic prompt for a failed MCP — check API key, server install, restart, then config typos, and read the config before changing anything.",
+    "prompt": "My [name] MCP is showing red / failed in /mcp. Here's the error it shows: [paste the error]. Walk me through fixing it ONE step at a time — check the API key first, then whether the server's installed, then whether I need to restart, then my config for typos. Read my MCP config file and tell me exactly what's wrong before changing anything."
+  },
+  {
+    "id": "P27",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 13 — MONEY: Do Their Weekly Job Before They Ask",
+    "purpose": "Improve a prospect's weekly job and explain why the new version is better.",
+    "prompt": "Here's my [business type] and what I do every week. Make the [weekly job] better than what I'm doing, and tell me why it's better."
+  },
+  {
+    "id": "P28",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 13 — MONEY: Do Their Weekly Job Before They Ask",
+    "purpose": "Make a better version of something the prospect already has (a checklist, process or page).",
+    "prompt": "Here's [the thing you already have — a checklist, a process, a page]. Make me a version of this that works better."
+  },
+  {
+    "id": "P29",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 13 — MONEY: Do Their Weekly Job Before They Ask",
+    "purpose": "Write a post that does the same job as a post on a prospect's website.",
+    "prompt": "Read the post on [website or link]. Then write me a post that does the same job for me."
+  },
+  {
+    "id": "P30",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 17 — My 16 Favorite Repos",
+    "purpose": "Vet a repo before installing it — ask Claude to read it, explain it, say how you'd use it, and flag anything that looks off.",
+    "prompt": "here's a repo I found [paste link]. read it and tell me what it does, how I'd actually use it for my business, and if anything in it looks off before I install it"
+  },
+  {
+    "id": "P31",
+    "module": "Stage 5 — Skills & MCPs",
+    "lesson": "Lesson 18 — I Made 55 Skills for YOU!",
+    "purpose": "Pick the best skills from the 55 for your business type and niche.",
+    "prompt": "Here is a list of skills I've created [paste list]. I'm a [business type] and I work in [niche]. Look through the list and tell me the best skills to use for my business."
+  },
+  {
+    "id": "S7-P1",
+    "lesson": "L2 — What An Agent Actually Is (Plain English)",
+    "module": "Stage 7 — Agents",
+    "prompt": "go handle this and come back when it's done.",
+    "purpose": "example delegation phrasing"
+  },
+  {
+    "id": "S7-P2",
+    "lesson": "L3 — Build an Agentic Workflow",
+    "module": "Stage 7 — Agents",
+    "prompt": "Create a high-quality video advertisement for this product: [PRODUCT IMAGE]. Make it look like real UGC, shot on a phone, with natural lighting. The video should be 15 seconds long, show the product in use, and end with a clear call to action.",
+    "purpose": "UGC video-ad prompt"
+  },
+  {
+    "id": "S7-P3",
+    "lesson": "L4 — Scoping A Job So It Finishes Without You",
+    "module": "Stage 7 — Agents",
+    "prompt": "Clean up my notes folder.",
+    "purpose": "weak prompt (example of what not to do)"
+  },
+  {
+    "id": "S7-P4",
+    "lesson": "L4 — Scoping A Job So It Finishes Without You",
+    "module": "Stage 7 — Agents",
+    "prompt": "Clean up my notes folder. Move every file into one of these folders: Ideas, Projects, Archive. Delete duplicates. Don't delete anything with 'final' in the name. When you're done, show me a list of what you moved and what you deleted.",
+    "purpose": "scoped prompt"
+  },
+  {
+    "id": "S7-P5",
+    "lesson": "L5 — Hand Off Your First Real Multi-Step Task",
+    "module": "Stage 7 — Agents",
+    "prompt": "Research the top 5 AI tools for content creators, write a 500-word summary of each, and save them to a file called ai-tools.md. Stop after 5 tools — don't keep going.",
+    "purpose": "handoff prompt, multi-step job with stop rule"
+  },
+  {
+    "id": "S7-P6",
+    "lesson": "L5 — Hand Off Your First Real Multi-Step Task",
+    "module": "Stage 7 — Agents",
+    "prompt": "Go through my last 20 tweets, find the 3 that got the most engagement, and write 3 new tweets in the same style. Save them to a file called ideas.md, then show me the file before you do anything else.",
+    "purpose": "second handoff prompt, bigger job with checkpoint"
+  },
+  {
+    "id": "S7-P7",
+    "lesson": "L7 — The 5-Part Agent Recipe (Every Agent You'll Ever Build)",
+    "module": "Stage 7 — Agents",
+    "prompt": "You are an expert content strategist. You write in a clear, direct voice. You hate fluff.",
+    "purpose": "Soul prompt"
+  },
+  {
+    "id": "S7-P8",
+    "lesson": "L7 — The 5-Part Agent Recipe (Every Agent You'll Ever Build)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Every morning at 9am, check my notes folder, find the best idea from yesterday, and write a LinkedIn post about it. Save it to drafts.md and send it to my Telegram bot.",
+    "purpose": "Job prompt"
+  },
+  {
+    "id": "S7-P9",
+    "lesson": "L7 — The 5-Part Agent Recipe (Every Agent You'll Ever Build)",
+    "module": "Stage 7 — Agents",
+    "prompt": "You can read files, write files, and send Telegram messages. You cannot post to LinkedIn — only draft.",
+    "purpose": "Keys quote"
+  },
+  {
+    "id": "S7-P10",
+    "lesson": "L7 — The 5-Part Agent Recipe (Every Agent You'll Ever Build)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Stop after one post. If you can't find a good idea, stop and tell me. Don't make one up.",
+    "purpose": "Stop quote"
+  },
+  {
+    "id": "S7-P11",
+    "lesson": "L8 — Orchestrator + Sub-Agents (When To Split A Job)",
+    "module": "Stage 7 — Agents",
+    "prompt": "You are the content orchestrator. Research the topic deeply, draft the content, and criticise it like a hard editor. Send the final to this Telegram chat.",
+    "purpose": "orchestrator brief"
+  },
+  {
+    "id": "S7-P12",
+    "lesson": "L9 — Custom Slash Commands — Bottle The Whole Thing",
+    "module": "Stage 7 — Agents",
+    "prompt": "Create a command that drafts my next LinkedIn post from this week's best idea, then asks me to approve it before it goes into drafts.",
+    "purpose": "try-this prompt: LinkedIn draft command"
+  },
+  {
+    "id": "S7-P13",
+    "lesson": "L9 — Custom Slash Commands — Bottle The Whole Thing",
+    "module": "Stage 7 — Agents",
+    "prompt": "Make a command that reviews my last 20 tweets and writes a new one in my voice. Save it to a file called ideas.md.",
+    "purpose": "try-this prompt: tweet review command"
+  },
+  {
+    "id": "S7-P14",
+    "lesson": "L10 — Hooks — The Pre-Action Safety Net",
+    "module": "Stage 7 — Agents",
+    "prompt": "Set up a hook that blocks me from running 'drop database' or 'force push' in this project. I want it to ask me first.",
+    "purpose": "hooks prompt to set up safety net"
+  },
+  {
+    "id": "S7-P15",
+    "lesson": "L11 — Putting It All Together — Your Personal Agent System",
+    "module": "Stage 7 — Agents",
+    "prompt": "Build me an agent file for a daily LinkedIn post. I need it to check my notes, write in my voice, and post to my Telegram bot at 9am every day. Add a Stop rule that tells it when to stop.",
+    "purpose": "agent-file prompt"
+  },
+  {
+    "id": "S7-P16",
+    "lesson": "L12 — Agent Teams vs Sub-Agents (And When TeamCreate…)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Use a sub-agent to review this code and tell me the 3 biggest problems. Don't fix anything — just report.",
+    "purpose": "sub-agent prompt, one agent one job"
+  },
+  {
+    "id": "S7-P17",
+    "lesson": "L12 — Agent Teams vs Sub-Agents (And When TeamCreate…)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Create a team to build me a landing page. One agent writes the copy, one agent builds the page, and one agent reviews it. I want the final page in index.html.",
+    "purpose": "TeamCreate prompt, real team for big job"
+  },
+  {
+    "id": "S7-P18",
+    "lesson": "L13 — The Four Subagent Patterns (Code-Review · Explore · Plan · General)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Review this code and tell me the 3 biggest problems. Don't fix anything — just report.",
+    "purpose": "Code-Review pattern"
+  },
+  {
+    "id": "S7-P19",
+    "lesson": "L13 — The Four Subagent Patterns (Code-Review · Explore · Plan · General)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Explore this codebase and tell me how the auth system works. Don't change anything — just report.",
+    "purpose": "Explore pattern"
+  },
+  {
+    "id": "S7-P20",
+    "lesson": "L13 — The Four Subagent Patterns (Code-Review · Explore · Plan · General)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Plan how to add a login page to this app. Don't write any code — just give me the plan.",
+    "purpose": "Plan pattern"
+  },
+  {
+    "id": "S7-P21",
+    "lesson": "L13 — The Four Subagent Patterns (Code-Review · Explore · Plan · General)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Fix the bug in the login form. You can read files, run tests, and change code.",
+    "purpose": "General pattern"
+  },
+  {
+    "id": "S7-P22",
+    "lesson": "L14 — Make Work Happen Without You (Scheduling)",
+    "module": "Stage 7 — Agents",
+    "prompt": "/loop Check my inbox every 30 minutes and draft replies to anything urgent. Don't send without approval.",
+    "purpose": "/loop prompt, run job over and over"
+  },
+  {
+    "id": "S7-P23",
+    "lesson": "L14 — Make Work Happen Without You (Scheduling)",
+    "module": "Stage 7 — Agents",
+    "prompt": "/schedule Every morning at 9am, write a LinkedIn post from my best idea yesterday and send it to my Telegram bot.",
+    "purpose": "/schedule prompt, run on a clock"
+  },
+  {
+    "id": "S7-P24",
+    "lesson": "L16 — Chain A Tiny Automation You'll Actually Use",
+    "module": "Stage 7 — Agents",
+    "prompt": "Every time someone fills in my Typeform, send the answers to Claude, ask it to write a personalised reply, and send the reply on WhatsApp.",
+    "purpose": "n8n natural-language prompt, Typeform chain"
+  },
+  {
+    "id": "S7-P25",
+    "lesson": "L16 — Chain A Tiny Automation You'll Actually Use",
+    "module": "Stage 7 — Agents",
+    "prompt": "Every morning at 9am, check my GitHub issues, turn any new ones into Trello cards, and send me a summary on Slack.",
+    "purpose": "daily-digest prompt"
+  },
+  {
+    "id": "S7-P26",
+    "lesson": "L17 — Claude --worktree — Two Branches, Two Brains",
+    "module": "Stage 7 — Agents",
+    "prompt": "Use --worktree to build the new feature in a separate branch. Don't touch main.",
+    "purpose": "feature-branch prompt"
+  },
+  {
+    "id": "S7-P27",
+    "lesson": "L17 — Claude --worktree — Two Branches, Two Brains",
+    "module": "Stage 7 — Agents",
+    "prompt": "Use --worktree to fix the bug in a separate branch, then show me the diff before you merge.",
+    "purpose": "bug-fix prompt"
+  },
+  {
+    "id": "S7-P28",
+    "lesson": "L18 — The 3-Session Ceiling — Why More Claudes Backfire",
+    "module": "Stage 7 — Agents",
+    "prompt": "Open three sessions: one to write the code, one to review it, and one to test it. Each session should have one job.",
+    "purpose": "three-session prompt"
+  },
+  {
+    "id": "S7-P29",
+    "lesson": "L18 — The 3-Session Ceiling — Why More Claudes Backfire",
+    "module": "Stage 7 — Agents",
+    "prompt": "Session 1: write the code. Session 2: review it. Session 3: test it. When you're done, show me the results.",
+    "purpose": "handoff prompt"
+  },
+  {
+    "id": "S7-P30",
+    "lesson": "L19 — Routines + Webhooks — Scheduling Without A Cron",
+    "module": "Stage 7 — Agents",
+    "prompt": "/schedule Every morning at 9am, check my GitHub issues and send me a summary on Telegram.",
+    "purpose": "/schedule routine prompt"
+  },
+  {
+    "id": "S7-P31",
+    "lesson": "L19 — Routines + Webhooks — Scheduling Without A Cron",
+    "module": "Stage 7 — Agents",
+    "prompt": "When a webhook hits this URL, run Claude Code, ask it to summarise the payload, and send the summary to Slack.",
+    "purpose": "webhook prompt"
+  },
+  {
+    "id": "S7-P32",
+    "lesson": "L20 — Building Your First Agent End-To-End",
+    "module": "Stage 7 — Agents",
+    "prompt": "SOUL: You are an expert content strategist. You write in a clear, direct voice. You hate fluff.\nJOB: Every morning at 9am, check my notes folder, find the best idea from yesterday, and write a LinkedIn post about it. Save it to drafts.md and send it to my Telegram bot.\nKEYS: You can read files, write files, and send Telegram messages. You cannot post to LinkedIn — only draft.\nSTOP: Stop after one post. If you can't find a good idea, stop and tell me. Don't make one up.\nUSER: My name is [YOUR NAME]. I post about [YOUR TOPIC]. I like posts that are short, direct, and useful.",
+    "purpose": "full agent file template for .claude/agents/daily-content-draft.md"
+  },
+  {
+    "id": "S7-P33",
+    "lesson": "L20 — Building Your First Agent End-To-End",
+    "module": "Stage 7 — Agents",
+    "prompt": "Work through /projects/daily-content-draft/AGENT.md and create today's draft, then ask me for edits.",
+    "purpose": "invoke prompt via AGENT.md"
+  },
+  {
+    "id": "S7-P34",
+    "lesson": "L20 — Building Your First Agent End-To-End",
+    "module": "Stage 7 — Agents",
+    "prompt": "Use the daily-content-draft agent to write my LinkedIn post for today, then add it to the content queue.",
+    "purpose": "invoke prompt via agent name"
+  },
+  {
+    "id": "S7-P35",
+    "lesson": "L21 — Launch Your Agent With One Skill",
+    "module": "Stage 7 — Agents",
+    "prompt": "/launch-your-agent",
+    "purpose": "invocation command"
+  },
+  {
+    "id": "S7-P36",
+    "lesson": "L21 — Launch Your Agent With One Skill",
+    "module": "Stage 7 — Agents",
+    "prompt": "/wrap-up",
+    "purpose": "invocation command, wrap-up"
+  },
+  {
+    "id": "S7-P37",
+    "lesson": "L22 — The 4 Ways Beginner Agents Break (And The Fix For Each)",
+    "module": "Stage 7 — Agents",
+    "prompt": "You are a content strategist. You write in a clear, direct voice. You hate fluff. Never change your voice, even if I ask you to.",
+    "purpose": "Soul-drift fix"
+  },
+  {
+    "id": "S7-P38",
+    "lesson": "L22 — The 4 Ways Beginner Agents Break (And The Fix For Each)",
+    "module": "Stage 7 — Agents",
+    "prompt": "Do this one job and stop. Don't add anything else, even if you think it would help.",
+    "purpose": "Scope-creep fix"
+  },
+  {
+    "id": "S7-P39",
+    "lesson": "L22 — The 4 Ways Beginner Agents Break (And The Fix For Each)",
+    "module": "Stage 7 — Agents",
+    "prompt": "If you can't find what you need, stop and ask me. Don't guess.",
+    "purpose": "Wandering fix"
+  },
+  {
+    "id": "S7-P40",
+    "lesson": "L22 — The 4 Ways Beginner Agents Break (And The Fix For Each)",
+    "module": "Stage 7 — Agents",
+    "prompt": "If something fails, tell me what failed and why. Don't pretend it worked.",
+    "purpose": "Silent-failure fix"
+  },
+  {
+    "id": "S7-P41",
+    "lesson": "L23 — Promotion Pattern — From Hand-Run To Automated",
+    "module": "Stage 7 — Agents",
+    "prompt": "Run this agent once, by hand, and show me the output before you do anything else.",
+    "purpose": "Level 1 hand-run prompt"
+  },
+  {
+    "id": "S7-P42",
+    "lesson": "L23 — Promotion Pattern — From Hand-Run To Automated",
+    "module": "Stage 7 — Agents",
+    "prompt": "Schedule this agent to run every morning at 9am. Send the output to my Telegram bot.",
+    "purpose": "Level 3 scheduled prompt"
+  },
+  {
+    "id": "S7-P43",
+    "lesson": "L24 — Business-Ops Orchestrator + Child Agents (Via n8n)",
+    "module": "Stage 7 — Agents",
+    "prompt": "You are the business-ops orchestrator. Check the WhatsApp inbox, update the Notion database with new leads, schedule tomorrow's work on the Google calendar, then send a summary to this Telegram chat.",
+    "purpose": "orchestrator system prompt"
+  },
+  {
+    "id": "S7-P44",
+    "lesson": "L25 — Telegram Approve/Reject — A Phone-Based Supervisor",
+    "module": "Stage 7 — Agents",
+    "prompt": "Before you post anything to LinkedIn, send me the draft on Telegram with Approve and Reject buttons. Only post if I tap Approve.",
+    "purpose": "approval-gate prompt"
+  },
+  {
+    "id": "S7-P45",
+    "lesson": "L25 — Telegram Approve/Reject — A Phone-Based Supervisor",
+    "module": "Stage 7 — Agents",
+    "prompt": "Every morning at 9am, send me a summary of yesterday's work on Telegram. Add Approve and Reject buttons so I can approve it or ask for changes.",
+    "purpose": "summary prompt"
+  },
+  {
+    "id": "S7-P46",
+    "lesson": "L26 — ClawdBot — A Claude Backbone Running On A VPS",
+    "module": "Stage 7 — Agents",
+    "prompt": "Set up ClawdBot on my VPS so I can message Claude on Telegram 24/7.",
+    "purpose": "setup prompt"
+  },
+  {
+    "id": "S7-P47",
+    "lesson": "L26 — ClawdBot — A Claude Backbone Running On A VPS",
+    "module": "Stage 7 — Agents",
+    "prompt": "Every morning at 9am, check my GitHub issues and send me a summary on Telegram.",
+    "purpose": "task prompt"
+  },
+  {
+    "id": "S7-P48",
+    "lesson": "L27 — MONEY — Give one away in public",
+    "module": "Stage 7 — Agents",
+    "prompt": "Build me a small, useful agent for [YOUR NICHE] and give it away in public. Make it so simple that anyone can use it in 5 minutes.",
+    "purpose": "giveaway prompt"
+  },
+  {
+    "id": "S7-P49",
+    "lesson": "L27 — MONEY — Give one away in public",
+    "module": "Stage 7 — Agents",
+    "prompt": "Write a post about the agent I just built. Make it short, direct, and useful. End with a link to the agent.",
+    "purpose": "post prompt"
+  },
+  {
+    "id": "S7-P50",
+    "lesson": "L27 — MONEY — Give one away in public",
+    "module": "Stage 7 — Agents",
+    "prompt": "Reply to every comment on my post. Be helpful, not salesy.",
+    "purpose": "follow-up prompt"
+  },
+  {
+    "id": "S7-P51",
+    "lesson": "L28 — STAGE 7 — Homework",
+    "module": "Stage 7 — Agents",
+    "prompt": "Build me one agent for a small, daily job that I already do by hand. Use the recipe from Stage 7, add a Stop rule, and show me the file.",
+    "purpose": "homework prompt"
+  },
+  {
+    "id": "S7-P52",
+    "lesson": "L30 — STAGE 7 — Your Mission",
+    "module": "Stage 7 — Agents",
+    "prompt": "Build me one agent that does a real job for me every day. Use the recipe from Stage 7. Show me the file, run it once, and tell me what it did.",
+    "purpose": "mission prompt"
+  },
+  {
+    "id": "S7-P53",
+    "lesson": "L30 — STAGE 7 — Your Mission",
+    "module": "Stage 7 — Agents",
+    "prompt": "Write a post about the agent I built. Make it short, direct, and useful.",
+    "purpose": "post prompt"
+  },
+  {
+    "id": "S7-P54",
+    "lesson": "L30 — STAGE 7 — Your Mission",
+    "module": "Stage 7 — Agents",
+    "prompt": "Reply to every comment on my post. Be helpful, not salesy.",
+    "purpose": "follow-up prompt"
+  },
+  {
+    "id": "S7-P55",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Build the workflow before you build the agent. Before I build anything, map the exact steps: what goes in, what comes out, what tool does each step, and where a human checks it. I want a simple diagram first, then the agent.",
+    "purpose": "Workflow Before Agent"
+  },
+  {
+    "id": "S7-P56",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Wireframe the automation before you write any code. Show me the trigger, the steps, and the output in plain English. If I can't understand it in 30 seconds, it's too complicated.",
+    "purpose": "Wireframe the Automation First"
+  },
+  {
+    "id": "S7-P57",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Before you delegate anything to an agent, define what 'done' looks like. Write it in one sentence, make it checkable, and tell the agent to stop when it's met. If you can't check it, you can't delegate it.",
+    "purpose": "Define Done Before Delegating"
+  },
+  {
+    "id": "S7-P58",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Help me write a system prompt for an agent using this 6-section structure: (1) Role — 'You are a [X] agent' — state the agent's job in one sentence. (2) Backstory — add context about why this role matters. (3) Tools — list every tool it may use, how and when, and what each is for. (4) Instructions — the exact step-by-step order it must follow. (5) Examples — one good and one bad output so it can calibrate. (6) Additional rules — edge cases, formatting, and guardrails. Keep it tight and specific — the tools section is the most important part.",
+    "purpose": "The 6-Section System Prompt"
+  },
+  {
+    "id": "S7-P59",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Don't make the agent guess what to do next. Give it a clear trigger, a clear input, and a clear output. If it has to guess, it will guess wrong.",
+    "purpose": "Reactive Prompting"
+  },
+  {
+    "id": "S7-P60",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "You are the orchestrator. Break this job into 3 parts, give each part to a sub-agent, and combine the results. You do the thinking — they do the work.",
+    "purpose": "Orchestrator + Sub-Agent"
+  },
+  {
+    "id": "S7-P61",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Before you start, check the current date and time. Use it in every file name, every summary, and every message. Never use a date from your training data.",
+    "purpose": "Inject the Current Date"
+  },
+  {
+    "id": "S7-P62",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Build a loop that checks its own work. After every step, check the output against the goal. If it's wrong, fix it and try again. Stop after 3 tries and tell me what went wrong.",
+    "purpose": "Build a Self-Healing Loop"
+  },
+  {
+    "id": "S7-P63",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Before you take any action that can't be undone — posting, sending, deleting, spending — stop and ask me. Show me what you're about to do, and wait for my approval.",
+    "purpose": "Add a Human-in-the-Loop"
+  },
+  {
+    "id": "S7-P64",
+    "lesson": "L32 — 10 Proven Agents & Automations Prompts",
+    "module": "Stage 7 — Agents",
+    "note": "L32 text changed mid-read; this is the 21:15 version",
+    "prompt": "Schedule this agent to run every morning at 9am, like a 24/7 employee. It should check my inbox, draft replies to anything urgent, and send me a summary on Telegram. Don't send anything without my approval.",
+    "purpose": "Schedule the Agent as a 24/7 Employee"
+  },
+  {
+    "id": "S7-P65",
+    "lesson": "L33 — Tell It When To Stop, Not How To Work",
+    "module": "Stage 7 — Agents",
+    "prompt": "/goal every page on my site loads in under two seconds",
+    "purpose": "/goal prompt"
+  },
+  {
+    "id": "S8-P1",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L5 — Scripting It With Claude",
+    "purpose": "Write a 30-second short-form script from a build",
+    "prompt": "I just built [describe the thing in one sentence] using Claude Code by only describing it in plain English. Write me a 30-second short-form video script with: a scroll-stopping hook in the first 3 seconds, one line of context, 2–3 punchy value points, and one soft CTA. Conversational, no jargon, no hype words. Give me 3 different hook options."
+  },
+  {
+    "id": "S8-P2",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L5 — Scripting It With Claude",
+    "purpose": "Rewrite a script for a viewer who has never heard of Claude Code",
+    "prompt": "Rewrite this script for a viewer who has never heard of Claude Code and thinks coding is hard. Keep it under 110 words, keep the 4-part structure, make the hook a question that opens a curiosity loop."
+  },
+  {
+    "id": "S8-P3",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L5 — Scripting It With Claude",
+    "purpose": "Make 15-second and 45-second versions of the same build",
+    "prompt": "Turn this same build into a 15-second version and a 45-second version, keeping the strongest hook. Tell me which platform each length suits best."
+  },
+  {
+    "id": "S8-P4",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L5 — Scripting It With Claude",
+    "purpose": "Write a polished 60-second script from build notes",
+    "prompt": "Can you write a polished 60-second video script based on these build notes? Use an engaging tone."
+  },
+  {
+    "id": "S8-P5",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L6 — One Build, Many Posts",
+    "purpose": "Repurpose one build into 5 separate posts",
+    "prompt": "Here's a build I did and roughly what happened: [paste a few sentences]. Give me 5 separate posts from this ONE build: (1) a 30-sec video script, (2) a before/after caption, (3) a 'one thing I learned' text post, (4) a 'this broke, here's the fix' story post, (5) a soft offer post with a comment-a-keyword CTA. Each standalone, each in my plain-spoken voice."
+  },
+  {
+    "id": "S8-P6",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L8 — Style Anchor Phrase",
+    "purpose": "Write Visual DNA in 3 versions (warm & cozy, bold & cinematic, minimal & modern)",
+    "prompt": "Write my Visual DNA from my website, my product, and my favorite photos: give me 3 versions, one each for warm & cozy, bold & cinematic, and minimal & modern. Each one: 5 sentences, one per layer — camera body, lens, light, palette, texture. Then tell me which version is best for [your niche], and why."
+  },
+  {
+    "id": "S8-P7",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L8 — Style Anchor Phrase",
+    "purpose": "Generate 5 alternate visual anchors changing one layer at a time",
+    "prompt": "Generate 5 alternate visual anchors that keep the same mood as my anchor, but change one layer at a time — one changes only the lens, one only the light, one only the palette, one only the texture, one only the camera. Give me the full anchor for each."
+  },
+  {
+    "id": "S8-P8",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L8 — Style Anchor Phrase",
+    "purpose": "Audit an existing anchor and rewrite it to 3 sentences",
+    "prompt": "Audit my existing anchor: [paste anchor]. Tell me which parts are generic, which parts are doing the heavy lifting, and rewrite it so it's 3 sentences, not 5, without losing the mood."
+  },
+  {
+    "id": "S8-P9",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L9 — The Kling 4-Part Prompt Formula",
+    "purpose": "Rewrite a prompt using the 4-part formula",
+    "prompt": "Rewrite this prompt using the 4-part formula: [subject in motion] · [environment + light] · [camera move + lens feel] · [style anchor]. My prompt: [paste prompt]. My style anchor: [paste your locked Visual DNA from lesson 8]. Give me 2 versions: one in Kling 2.5, one in Kling 2.6 Turbo."
+  },
+  {
+    "id": "S8-P10",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L9 — The Kling 4-Part Prompt Formula",
+    "purpose": "Generate 5 Kling prompts for a product",
+    "prompt": "Generate 5 Kling prompts for my product. Each one: [subject in motion] · [environment + light] · [camera move + lens feel] · [style anchor]. My product: [paste a photo or a description]. My style anchor: [paste your locked Visual DNA]. Keep each prompt under 100 words."
+  },
+  {
+    "id": "S8-P11",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L9 — The Kling 4-Part Prompt Formula",
+    "purpose": "Audit the last 10 Kling prompts and give 3 tightening rules",
+    "prompt": "Audit my last 10 Kling prompts in @/.claude/prompts/kling/ and tell me which parts keep repeating. Then give me 3 rules to make my prompts tighter next time."
+  },
+  {
+    "id": "S8-P12",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L10 — Character Consistency",
+    "purpose": "Build a character spec from a photo",
+    "prompt": "Build me a character spec from this photo: [paste photo]. The exact look (face, skin, hair, clothes) in 6 sentences — no guessing, just what's in the photo. Then add the 3 consistency rules: keep the same face, same hair, same clothes."
+  },
+  {
+    "id": "S8-P13",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L10 — Character Consistency",
+    "purpose": "Generate 5 shots of a character doing different things in the same scene",
+    "prompt": "Here's my character spec: [paste spec]. Generate 5 shots of this character doing different things in the same scene. Each shot: same face, same hair, same clothes. If any shot drifts, tell me what changed and how to fix it."
+  },
+  {
+    "id": "S8-P14",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L10 — Character Consistency",
+    "purpose": "Create a brand character and pick the best consistency method",
+    "prompt": "I want to create a character for my brand. Here's the brief: [paste brief]. Give me 3 different character specs to choose from, and tell me which method is best for my use case: Midjourney --cref, Nano Banana Pro, or a trained LoRA."
+  },
+  {
+    "id": "S8-P15",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L11 — 144p → 4K Master Upscale",
+    "purpose": "Upscale a clip to 4K preserving grain as cinematic texture",
+    "prompt": "Upscale to 3840×2160. Preserve grain and motion artifacts as cinematic texture, do not denoise. Style anchor: [paste your locked Visual DNA]. Output as ProRes 422 HQ for editorial."
+  },
+  {
+    "id": "S8-P16",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L11 — 144p → 4K Master Upscale",
+    "purpose": "Save the upscale prompt and run it on the latest Kling output",
+    "prompt": "Save this: run it on my latest Kling output and give me the upscaled file. Prompt: 'Upscale to 3840×2160. Preserve grain and motion artifacts as cinematic texture, do not denoise. Style anchor: [paste your locked Visual DNA]. Output as ProRes 422 HQ for editorial.'"
+  },
+  {
+    "id": "S8-P17",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L11 — 144p → 4K Master Upscale",
+    "purpose": "Upscale 10 clips at 720p to 4K into /upscaled",
+    "prompt": "I have 10 Kling clips at 720p. Upscale them all to 4K with the same prompt and settings. Save the upscaled files in a new folder called /upscaled."
+  },
+  {
+    "id": "S8-P18",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L11 — 144p → 4K Master Upscale",
+    "purpose": "Compare upscaling the final video vs each clip before editing",
+    "prompt": "I want to upscale my video to 4K. Should I upscale the final video, or each clip before I edit? Tell me the pros and cons of each approach, and which one is best for my use case."
+  },
+  {
+    "id": "S8-P19",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L11 — 144p → 4K Master Upscale",
+    "purpose": "Upscale a 1080p video to 4K and report the exact settings",
+    "prompt": "Here's my 1080p video. Upscale it to 4K and tell me the exact settings you used, so I can do it again next time."
+  },
+  {
+    "id": "S8-P20",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L12 — kie.ai",
+    "purpose": "Audit the last 10 renders by model, success, and cost",
+    "prompt": "Audit my last 10 renders. Tell me which models I used, which ones worked, which ones didn't, and which ones are the cheapest for each type of shot. Then give me 3 rules for my next 10 renders."
+  },
+  {
+    "id": "S8-P21",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L12 — kie.ai",
+    "purpose": "Get a kie.ai API key, store it, register the MCP, and test it",
+    "prompt": "Do it: get me a kie.ai API key, store it as KIE_API_KEY, then write and register the kie.ai MCP for my project so I can call it from Claude Code. Test it with 'a single matcha bowl on dark stone, slow steam rising' and return the video file URL."
+  },
+  {
+    "id": "S8-P22",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L12 — kie.ai",
+    "purpose": "Render a storyboard shot with Veo 3.1 through kie.ai",
+    "prompt": "Render this shot from my storyboard using Veo 3.1 through kie.ai. Use 9:16, 5 seconds, and save it to assets/shots/shot-03-veo.mp4. Return the file URL when it finishes."
+  },
+  {
+    "id": "S8-P23",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L12 — kie.ai",
+    "purpose": "Build a cheapest-model cheat-sheet for the project",
+    "prompt": "I paid $20 in credits. I need a cheat-sheet for my project: which model is cheapest for a 5-second 9:16 clip, which one for a 10-second 16:9 cinematic shot, and which one for a character-consistent shot. Save it to .claude/prompts/cheat-sheet.md."
+  },
+  {
+    "id": "S8-P24",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L12 — kie.ai",
+    "purpose": "Render a prompt through kie.ai with Veo 3.1, 9:16, 5 seconds",
+    "prompt": "Render this prompt through kie.ai using Veo 3.1, 9:16, 5 seconds, return the file URL."
+  },
+  {
+    "id": "S8-P25",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L13 — SelfScale",
+    "purpose": "Set up a new faceless short in SelfScale",
+    "prompt": "I'm making a new faceless short. Set it up in SelfScale: record my voice in my tone, build the avatar I described, and give me back 5 video topics from this month's trends in my niche. Save the plan in my SelfScale dashboard."
+  },
+  {
+    "id": "S8-P26",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L13 — SelfScale",
+    "purpose": "Find the 3 biggest mistakes in past videos and fix them via SelfScale",
+    "prompt": "I'm a video creator. What are the 3 biggest mistakes my past videos made, and how can I use SelfScale to fix them? Give me the corrected plan in SelfScale."
+  },
+  {
+    "id": "S8-P27",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L13 — SelfScale",
+    "purpose": "Fix caption errors in a 30-second video and re-render in SelfScale",
+    "prompt": "I'm going to show my 30-second video about [topic]. Show me the exact places where captions are wrong and how to fix them, then re-render it with those changes and give me the final video in my SelfScale dashboard."
+  },
+  {
+    "id": "S8-P28",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L14 — Screen Capture Is Your Default B-Roll",
+    "purpose": "Get 5 key moments and a script for a screen recording",
+    "prompt": "I'm recording my screen now for my faceless short. Give me 5 key moments to include in this recording. Make them clear and easy to follow. Then, for each moment, give me a short script to say while I record it. Keep it simple and conversational."
+  },
+  {
+    "id": "S8-P29",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L14 — Screen Capture Is Your Default B-Roll",
+    "purpose": "Match a screen-recording shot to every script step",
+    "prompt": "I'm writing my script now. For every step I describe, give me a screen-recording shot that shows it clearly. I want the recording to feel like it was shot by a pro, not a screen capture. Keep it simple."
+  },
+  {
+    "id": "S8-P30",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L14 — Screen Capture Is Your Default B-Roll",
+    "purpose": "Turn 5 timestamps into a Descript-ready script",
+    "prompt": "I made a quick 10-second video. Here are the 5 key timestamps: [your timestamps]. Turn those 5 timestamps into a script I can paste into Descript to make a full 10-second video. Make sure the timing matches my timestamps and the script is ready to use."
+  },
+  {
+    "id": "S8-P31",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L15 — Claude Code Is The Operator",
+    "purpose": "Run the full cinematic demo workflow: storyboard, stills, motion, voice, assembly",
+    "prompt": "I want to make a 30-second cinematic demo video for [my product]. First, write me a storyboard with 6 shots. Then, for each shot, use Nano Banana Pro to make the still. Then, send the stills to Higgsfield with the best Shot preset for each one. Then use ElevenLabs to generate a 60-word voiceover. Finally, assemble everything into a 30-second video with the right music and export it."
+  },
+  {
+    "id": "S8-P32",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L15 — Claude Code Is The Operator",
+    "purpose": "Turn a build into a 30-second cinematic video",
+    "prompt": "I just built a [your thing]. Now help me turn that into a 30-second cinematic video. First, write me a storyboard with 6 shots. For each shot, give me a still to make with Nano Banana Pro and a video to make with Higgsfield, with the best Shot preset for each one. Save everything in a new folder called /shots."
+  },
+  {
+    "id": "S8-P33",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L15 — Claude Code Is The Operator",
+    "purpose": "Generate 5 story ideas with storyboards, presets, and voiceovers",
+    "prompt": "I have [product name]. I want to make a 30-second cinematic video for it. First, give me 5 different story ideas for it. For each idea, write me a storyboard with 6 shots. For each shot, tell me which Higgsfield Shot preset to use. Then, for each idea, give me a 60-word voiceover script. Finally, tell me which idea is best for my product and why."
+  },
+  {
+    "id": "S8-P34",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L15 — Claude Code Is The Operator",
+    "purpose": "Make a 30-second cinematic video about a topic and save to /shots",
+    "prompt": "I'm making a 30-second cinematic video about [topic]. First, give me a storyboard with 6 shots. For each shot, give me a still to make with Nano Banana Pro and a video to make with Higgsfield, with the best Shot preset for each one. Then, give me a 60-word voiceover script. Finally, tell me the best way to assemble it into a video. Save everything in a new folder called /shots."
+  },
+  {
+    "id": "S8-P35",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L16 — Faceless Shorts Guardrails",
+    "purpose": "Audit a caption and visual for the 6 safety risks",
+    "prompt": "Audit this caption + the visual description for the 6 safety risks (real-person likeness, brand logos, voice consent, AI-content disclosure, music rights, sensitive-claim disclaimer). Flag each as GREEN / YELLOW / RED and tell me the specific fix for any RED before I post."
+  },
+  {
+    "id": "S8-P36",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L16 — Faceless Shorts Guardrails",
+    "purpose": "Check a faceless-short script for the 6 safety risks",
+    "prompt": "I'm making a faceless short about [topic]. Check this script for the 6 safety risks and tell me if any part of it is risky. If it is, tell me how to fix it."
+  },
+  {
+    "id": "S8-P37",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L16 — Faceless Shorts Guardrails",
+    "purpose": "Audit a script and video description for the 6 safety risks",
+    "prompt": "Here's my script and the video description. Audit it for the 6 safety risks and tell me what to fix before I post it. Make sure the video is safe to share."
+  },
+  {
+    "id": "S8-P38",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L16 — Faceless Shorts Guardrails",
+    "purpose": "Pre-post safety check against the 6 safety risks",
+    "prompt": "I'm about to post this video. Check it against the 6 safety risks and tell me if it's safe. If not, tell me what to change."
+  },
+  {
+    "id": "S8-P39",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L17 — Airtable + n8n Batch-Render Queue",
+    "purpose": "Build the Airtable video-queue base and seed one row",
+    "prompt": "Build the Airtable base video-queue in my Airtable account: prompt, model, ratio, style-anchor, status, video-url, error, retries. Seed it with one row using my latest storyboard prompt and the Visual DNA anchor I locked in lesson 8. Then give me a share link to the base so I can open it."
+  },
+  {
+    "id": "S8-P40",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L17 — Airtable + n8n Batch-Render Queue",
+    "purpose": "Create the n8n render-batch workflow",
+    "prompt": "Create the n8n workflow render-batch in my n8n instance: every 10 minutes, pull up to 10 rows from my Airtable video-queue with status=queued, render each prompt through kie.ai with its row's model, ratio, and style-anchor, and update the row with video-url on success or error+retries+1 on failure. Then show me the workflow in n8n."
+  },
+  {
+    "id": "S8-P41",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L17 — Airtable + n8n Batch-Render Queue",
+    "purpose": "Script a topic, queue one row per shot, and trigger render-batch",
+    "prompt": "My Airtable base video-queue is already built. Write me a 30-second script about [topic], then add one row per 5-second shot to video-queue with the right model, ratio, and style-anchor. Then trigger the n8n render-batch workflow and give me the video URLs when they're done."
+  },
+  {
+    "id": "S8-P42",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L17 — Airtable + n8n Batch-Render Queue",
+    "purpose": "Assemble finished renders into a 30-second video in 9:16 and 16:9",
+    "prompt": "The renders are done. Pull all rows from my Airtable base video-queue with status=done, download the video URLs, and assemble them into a 30-second video using the voiceover script I gave you earlier. Export it in 9:16 and 16:9."
+  },
+  {
+    "id": "S8-P43",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L19 — Higgsfield Deep Walkthrough",
+    "purpose": "Run 3 Higgsfield shots from one product photo",
+    "prompt": "I have one good product photo: [paste image]. Run 3 Higgsfield shots from it: (1) Crash Zoom for the hook, (2) Slow Dolly In for the hero, (3) Orbit for the close. Motion intensity: 30% for the product, 60% for the action. Save the clips and give me a shot-list to assemble into a 15-second ad."
+  },
+  {
+    "id": "S8-P44",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L19 — Higgsfield Deep Walkthrough",
+    "purpose": "Build a 15-second ad from one product photo",
+    "prompt": "I have one good product photo: [paste image]. Build me a 15-second ad from it: 1s Crash Zoom hook, 4s Dolly In, 5s Orbit, 4s Crane Down, 1s Whip Pan Out. Motion intensity: 30% for the product, 60% for the action. Save the clips and give me a shot-list to assemble into a 15-second ad."
+  },
+  {
+    "id": "S8-P45",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L19 — Higgsfield Deep Walkthrough",
+    "purpose": "15-second ad scene template (Crash Zoom / Dolly In / Orbit / Crane Down / Whip Pan Out)",
+    "prompt": "Shot 1: Crash Zoom, 1s, [bottle on a wet stone bench]. Shot 2: Dolly In, 4s, [steam rising]. Shot 3: Orbit, 5s, [candle flame]. Shot 4: Crane Down, 4s, [bottle on a wet stone bench]. Shot 5: Whip Pan Out, 1s, [steam rising]."
+  },
+  {
+    "id": "S8-P46",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Run the 12-step brand-launch chain in sequence",
+    "prompt": "You are my brand launch strategist and creative director. Run this entire 12-step chain in sequence. Never ask me questions. Never stop for confirmation. Keep every step consistent with the brand name, colors, product, tagline, pricing and tone established in Step 1. Build everything to a quality standard I can hand directly to a creative team, a client, or a production team. Product: [paste one product photo + 1–3 sentences of product context]\nProduct name: [ ]\nTagline: [ ]\nPrice: [ ]\nRevenue target: [ ]\nColor palette: [ ]\nIf the palette isn't provided, infer a palette from the product photo and apply it consistently to every asset in this launch package."
+  },
+  {
+    "id": "S8-P47",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 1 — Create a brand brief",
+    "prompt": "Create a brand brief for my product using the details I provided. Include: product name, tagline, positioning statement, 3 buyer personas, customer problem, value proposition, 5 taglines, 5 voice rules, color palette (6 hex codes: primary, secondary, accent, dark, light, neutrals), 3 font pairings, and style keywords."
+  },
+  {
+    "id": "S8-P48",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 2 — Research the product with cited sources",
+    "prompt": "Research my product using your current knowledge. Use any information you have from the web and your training. For every factual claim, include a citation as a footnote with a URL. Verify every citation: the URL must be a real article — never fabricate a source."
+  },
+  {
+    "id": "S8-P49",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 3 — Generate 5 master images with Higgsfield",
+    "prompt": "Generate 5 master images using Higgsfield AI's image generation tools. Use the image-to-image generation capability to base images on my product photo. You are the art director. Compose every shot so the product is the hero. All 5 images must share one consistent visual style — same palette, same lighting, same mood. Generate images in 16:9 for desktop and 9:16 for social."
+  },
+  {
+    "id": "S8-P50",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 4 — Generate 5 cinematic Higgsfield videos from the master images",
+    "prompt": "Take the 5 master images from Step 3 and generate 5 cinematic videos — one video per image — using Higgsfield's image-to-video capability. Use the following prompt structure for each video: [Shot name] — [camera move] — [motion instruction] — [environment] — [lighting] — [style anchor]. Generate all 5 videos in 16:9 for desktop and 9:16 for social. If a video fails, retry it. If it fails twice, log the error and move on. Keep a log of every generation: model used, duration, prompt, result."
+  },
+  {
+    "id": "S8-P51",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 5 — Generate 10 brand-kit images",
+    "prompt": "Generate 10 additional images that extend the brand kit and can be reused for social posts, ads, emails, and website visuals. All 10 must be consistent with the brand brief and the 5 master images."
+  },
+  {
+    "id": "S8-P52",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 6 — Generate 12 weekly hero images",
+    "prompt": "Generate 12 hero images — one for each week of the 12-week launch calendar. Use Nano Banana Pro to produce the images in the same consistent style. One hero per week — the image is the main visual for that week's posts and ads. For each week: the image prompt, style anchor, file name (e.g., week-03-hero.jpg), campaign theme, and the channel it is designed for."
+  },
+  {
+    "id": "S8-P53",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 7 — Build the 5 master videos with Higgsfield camera motion",
+    "prompt": "Run Higgsfield camera motion over the 5 pack shots from Step 3 and build the 5 master videos. Use a different camera move for each one."
+  },
+  {
+    "id": "S8-P54",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 8 — Turn the 5 master videos into 5 weekly reels",
+    "prompt": "Turn the 5 master videos into 5 weekly reels, cut for social: vertical 9:16, 15 seconds each, with a hook in the first second. For each reel: the cut structure (0–1s hook / 1–10s value / 10–15s CTA), the caption in brand voice, and the best channel for that reel."
+  },
+  {
+    "id": "S8-P55",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 10 — Build the paid media budget for the 12-week launch",
+    "prompt": "Using the research and content calendar from Steps 2 and 9, build the paid media budget for the full 12-week launch. Budget rule: total paid spend = 35–40% of the Q1 revenue target stated at the top of this prompt. If no target was provided, estimate from category benchmarks and state your assumption. Allocate across: Meta (Facebook + Instagram), TikTok, YouTube + CTV, OOH (one concentrated week only), Pinterest, Search (branded + category)."
+  },
+  {
+    "id": "S8-P56",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 11 — Set the 12-week success targets",
+    "prompt": "Using the research and paid media budget from Steps 2 and 10, set the 12-week success targets. Lock specific numeric targets for end of Week 12: Revenue ($), Units sold, Email list size, Instagram followers, TikTok followers, Pinterest monthly views, Press placements (number), Repeat purchase rate (%), NPS score. For each target: state the assumption behind the number. Flag any target that depends on a variable outside our control. Flag any target inconsistent with the budget level above."
+  },
+  {
+    "id": "S8-P57",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L20 — Higgsfield Inside Claude Code",
+    "purpose": "Step 12 — Compile the launch package into a single branded PDF",
+    "prompt": "Using everything generated in Steps 1–11, compile the complete launch package into a single branded PDF. Build it in the project root."
+  },
+  {
+    "id": "S8-P58",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L21 — Image → Motion → Voice",
+    "purpose": "Make a 30-second AI video: storyboard, stills, motion, voice, assembly",
+    "prompt": "I'm making a 30-second AI video about [topic]. Write a 6-shot storyboard, then make each shot as a still with Nanobanana Pro. For each shot, tell me the best Higgsfield Shot preset to use. Then, use ElevenLabs to generate a voiceover for it. Finally, assemble it into a video. Save everything in a new folder called /shots."
+  },
+  {
+    "id": "S8-P59",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L21 — Image → Motion → Voice",
+    "purpose": "Same workflow, 9:16, 5 seconds per shot, voiceover under 100 words",
+    "prompt": "Same, plus: \"The video should be 9:16, 5 seconds per shot, and the voiceover should be under 100 words.\""
+  },
+  {
+    "id": "S8-P60",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L21 — Image → Motion → Voice",
+    "purpose": "Same workflow, calm confident voiceover and a chosen music style",
+    "prompt": "Same as (2), plus: \"The voiceover should be in a calm, confident voice, and the music should be [music style].\""
+  },
+  {
+    "id": "S8-P61",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L23 — Claude Code as Your Editor",
+    "purpose": "Cut a 10-minute Loom into a 3-minute YouTube short",
+    "prompt": "Cut this 10-minute Loom into a 3-minute YouTube short. Hook in first 5 seconds. Cut all 'ums' and tangents. Suggest where to add b-roll. Mark moments to add captions."
+  },
+  {
+    "id": "S8-P62",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L23 — Claude Code as Your Editor",
+    "purpose": "Turn a Loom transcript into a 3-minute short as an EDL",
+    "prompt": "Here's a transcript of my 10-minute Loom. Turn it into a 3-minute YouTube short. Keep the strongest moments, cut the filler, and give me the edit as an EDL with timecodes. Mark where to add b-roll and captions. Here's the transcript: [paste transcript]"
+  },
+  {
+    "id": "S8-P63",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L23 — Claude Code as Your Editor",
+    "purpose": "Polish an EDL: tighten cuts, remove dead air, hook first",
+    "prompt": "Here's the EDL from my last video. Polish it: tighten every cut, remove any dead air, and make sure the hook is in the first 5 seconds. Give me the final EDL with timecodes and a list of the changes you made."
+  },
+  {
+    "id": "S8-P64",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L23 — Claude Code as Your Editor",
+    "purpose": "Turn a final EDL into a ready-to-use edit plan for an editor",
+    "prompt": "Here's the final EDL. Give me a ready-to-use edit plan I can hand to an editor: the cut list with timecodes, the b-roll to add, the captions to add, and the music to use. Make it clear and easy to follow."
+  },
+  {
+    "id": "S8-P65",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L25 — Motion Graphics With Claude",
+    "purpose": "Prompt 1 — Find 3 more motion references on prompt-motion.com",
+    "prompt": "I like these two videos on prompt-motion.com: [link 1] and [link 2]. Find me 3 more from that site with the same feel that would work for [your brand's colors and mood]. For each one, save the link, who made it, the prompt word for word, the video, and a few frames. Then tell me which videos you turned down, and why."
+  },
+  {
+    "id": "S8-P66",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L25 — Motion Graphics With Claude",
+    "purpose": "Prompt 2 — Study 5 references and summarize moves worth stealing",
+    "prompt": "Look at all 5 references and write notes on what makes each one work: colors, type, layouts, how text and cards move, and pacing. Then write one summary: the moves worth stealing, ranked, with my two favorites first, and what to leave out for [your brand]. Be honest where something doesn't fit."
+  },
+  {
+    "id": "S8-P67",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L25 — Motion Graphics With Claude",
+    "purpose": "Prompt 3 — Write the design system for a promo",
+    "prompt": "Using my website, [your link], and these references, write the design system for this promo: the feeling in one line, the look, the type, four or five signature moves, the motion rules, a menu of ten or more layouts, and a banned list. Say where each rule came from. Keep my site's [colors]. Every scene fills the frame, and nothing overlaps."
+  },
+  {
+    "id": "S8-P68",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L25 — Motion Graphics With Claude",
+    "purpose": "Prompt 4 — Build 6 still boards and self-check before video",
+    "prompt": "Before any video, build 6 still boards for the promo as web pages and save them as full-size images, one for each kind of scene: [your scenes, for example the title, a grid of your work, a real review, the end card]. Use only real screenshots and logos from my site, and only words from my site. Then look at every image yourself and check that nothing overlaps or runs too close to the edge. When the stills look right, ask Claude to turn them into the video, with a scene-by-scene plan written first."
+  },
+  {
+    "id": "S8-P69",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L25 — Motion Graphics With Claude",
+    "purpose": "Prompt 5 — Redo a scene with notes and update the design system",
+    "prompt": "Redo [scene] with these notes: [your notes, for example one big headline, no small text under it, no little pill labels or buttons]. Put each new rule in the design system file, and replace the old rule instead of adding a second one."
+  },
+  {
+    "id": "S8-P70",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L34 — Ship Your First AI Video",
+    "purpose": "Give a 6-shot storyboard for a 30-second AI demo",
+    "prompt": "I'm making a 30-second AI demo about [concept]. Give me a 6-shot storyboard. Each shot: 5 seconds, one-line scene, Higgsfield Shot preset (Dolly In / Crash Zoom / Orbit / Crane / Whip Pan / Bullet Time), one-line VO. Style anchor across all 6: 'shot on Arri Alexa, 35mm, soft natural light, muted teal-orange palette, slight film grain.' End with the full 60-word VO read."
+  },
+  {
+    "id": "S8-P71",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L34 — Ship Your First AI Video",
+    "purpose": "Build a first end-to-end AI video from a concept",
+    "prompt": "I'm shipping my first end-to-end AI video. Here's my concept: [concept]. Build the whole thing for me: (1) a 6-shot storyboard, (2) the stills with Nano Banana Pro, (3) the motion with Higgsfield, (4) the voiceover with ElevenLabs, (5) the final assembly. Ask me only the questions you need to start. Stop and show me the storyboard before you render anything."
+  },
+  {
+    "id": "S8-P72",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L34 — Ship Your First AI Video",
+    "purpose": "Fix a rough first cut problem by problem",
+    "prompt": "I shipped a rough first cut of my 30s AI demo. Here's what's wrong: [list the problems]. Give me the exact fix for each one — what to change in the prompt, the settings, or the edit — and tell me which fix to try first."
+  },
+  {
+    "id": "S8-P73",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Find the 10 strongest angles for a faceless video",
+    "prompt": "I'm making a faceless video about [topic]. What are the 10 strongest angles I could take, and which one has the most viral potential right now?"
+  },
+  {
+    "id": "S8-P74",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Write a 45-second faceless script in my own words and style",
+    "prompt": "Write a 45-second faceless video script about [topic] using only my words and style. It has to hook in the first 3 seconds."
+  },
+  {
+    "id": "S8-P75",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Write a 30-second script with 3 hook options first",
+    "prompt": "Write the 30-second script for [concept]. Give me 3 hook options first, then the full script for the strongest one."
+  },
+  {
+    "id": "S8-P76",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Rewrite a weak middle with a pattern interrupt every 10 seconds",
+    "prompt": "This script's weak spot is the middle. Rewrite it so the middle holds attention, using a pattern interrupt every 10 seconds."
+  },
+  {
+    "id": "S8-P77",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Review the last 3 faceless videos: what works, what doesn't, what to change",
+    "prompt": "Here's my last 3 faceless videos. Tell me what's working, what's not, and what to change in the next one."
+  },
+  {
+    "id": "S8-P78",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Turn a script into CapCut captions, one phrase per caption",
+    "prompt": "Turn this script into captions I can paste into CapCut. One phrase per caption, max 3 words each, timed to the voiceover. If Claude has the Remotion skill, ask it to do the captions with that instead."
+  },
+  {
+    "id": "S8-P79",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Find the 3 energy drops in a transcript and the exact edit for each",
+    "prompt": "Here's the word-level transcript of my video. Find the 3 moments where the energy drops and tell me the exact edit that fixes each one."
+  },
+  {
+    "id": "S8-P80",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Write a 60-second talking-head script to record on a phone",
+    "prompt": "Write a 60-second talking-head script I can record on my phone. Plain words, no jargon, one idea per sentence."
+  },
+  {
+    "id": "S8-P81",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Improve a Higgsfield clip with a one-line prompt and one setting change",
+    "prompt": "Take this Higgsfield clip and the storyboard. Give me the one-line prompt that would have made it better, and the one setting I should change next time."
+  },
+  {
+    "id": "S8-P82",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Write a one-page video design philosophy and save it as a style file",
+    "prompt": "Write my video design philosophy in one page: the look, the pace, the captions, the sound, and what I never do. Save it as my video style file."
+  },
+  {
+    "id": "S8-P83",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Plan the next 10 faceless videos with topic, hook, and first line each",
+    "prompt": "Plan my next 10 faceless videos: one topic per video, one hook per video, and the exact first line of each script."
+  },
+  {
+    "id": "S8-P84",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Pre-post safety check against the 6 safety rules",
+    "prompt": "I'm about to post this video. Check it against the 6 safety rules and tell me if it's safe. If not, tell me what to change."
+  },
+  {
+    "id": "S8-P85",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Turn a 10-minute Loom into a 3-minute YouTube short as an EDL",
+    "prompt": "Turn this 10-minute Loom into a 3-minute YouTube short. Keep the strongest moments, cut the filler, and give me the edit as an EDL with timecodes."
+  },
+  {
+    "id": "S8-P86",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Build the full video package: script, storyboard, stills, motion, voiceover, assembly",
+    "prompt": "Here's my video idea. Build me the full package: the script, the storyboard, the stills, the motion, the voiceover, and the final assembly plan."
+  },
+  {
+    "id": "S8-P87",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L35 — 10 Proven Video Prompts",
+    "purpose": "Audit the last 10 video prompts and give 3 rules for the next 10",
+    "prompt": "Audit my last 10 video prompts. Find the pattern in the ones that worked, and the pattern in the ones that didn't. Give me 3 rules for my next 10 prompts."
+  },
+  {
+    "id": "S8-P88",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L36 — Show It Off",
+    "purpose": "Generate a striking, shareable image of an idea",
+    "prompt": "Generate a striking, high-quality image of [YOUR IDEA]. Studio-grade, clean composition, bold and shareable."
+  },
+  {
+    "id": "S8-P89",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L36 — Show It Off",
+    "purpose": "Animate an image into a smooth 5-second clip",
+    "prompt": "Take this image: [DROP IMAGE]. Animate it into a smooth 5-second clip — subtle camera move, keep the style identical to the image. Export it."
+  },
+  {
+    "id": "S8-P90",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L36 — Show It Off",
+    "purpose": "Write a 30-second faceless script about a build and assemble it",
+    "prompt": "I built [THING]. Write a punchy 30-second faceless video script about it (hook, what it does, call to action). Then help me assemble it with AI visuals and a voiceover."
+  },
+  {
+    "id": "S8-P91",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L37 — Cast Yourself in a Scene",
+    "purpose": "Invoke the Scene Cast skill",
+    "prompt": "cast me in a scene"
+  },
+  {
+    "id": "S8-P92",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L37 — Cast Yourself in a Scene",
+    "purpose": "Lock the protagonist's identity to the reference photo",
+    "prompt": "Main Character STRICT IDENTITY LOCK: the protagonist's face, build and features ARE this reference photo. Strict 1:1 identity, no beautification, no modifications. Lock identity before and throughout."
+  },
+  {
+    "id": "S8-P93",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L37 — Cast Yourself in a Scene",
+    "purpose": "Describe a 15-second cinematic scene with timeline",
+    "prompt": "Ultra-realistic cinematic [theme], single continuous shot, no cuts. Main character: [you], wearing [wardrobe], expression [fierce / confident / calm-and-powerful]. Setting: [world]. Lighting: [direction + quality], 85mm, shallow depth of field, [your color] accents. 0–4s: [establish, slow push-in, face large and clear]. 4–8s: [energy builds]. 8–12s: [peak action]. 12–15s: [aftermath, final frame live]."
+  },
+  {
+    "id": "S8-P94",
+    "module": "Stage 8 — AI Video Mastery",
+    "lesson": "L37 — Cast Yourself in a Scene",
+    "purpose": "Add photorealism detail to the scene",
+    "prompt": "visible skin pores, subsurface scattering, individual hair strands, slight film grain, neutral skin tones, raw and unretouched — no smoothing, no plastic look."
+  },
+  {
+    "id": "S9-P1",
+    "lesson": "Lesson 2 — Find What Your People Say",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Build me an audience language file. My audience is [who]. Take the posts and comments below, pull out the exact phrases they use to talk about [their problem], and their words for the fix they tried. Group them by pain, so I can see which one comes up most. Keep their words. No paraphrasing, no cleaning them up. Save it as audience-language.md, wherever I keep my work. Here they are: [paste].",
+    "purpose": "Build audience-language.md from real audience words (lesson version)"
+  },
+  {
+    "id": "S9-P2",
+    "lesson": "Lesson 2 — Find What Your People Say",
+    "module": "Stage 9 — Social Media",
+    "prompt": "I want a file that gives me my audience's words for a post. My audience is [who]. Pull out exact phrases they use to talk about [their problem], and their words for the fix they tried. Group them by pain. Keep their words, no paraphrasing, no cleaning them up. Save it as audience-language.md, wherever I keep my work. Here they are: [paste].",
+    "purpose": "Build audience-language.md from real audience words (Google Doc version)"
+  },
+  {
+    "id": "S9-P3",
+    "lesson": "Lesson 2 — Find What Your People Say",
+    "module": "Stage 9 — Social Media",
+    "prompt": "site:reddit.com/r/[subreddit] [problem]",
+    "purpose": "Search prompt to find audience posts on Reddit"
+  },
+  {
+    "id": "S9-P4",
+    "lesson": "Lesson 2 — Find What Your People Say",
+    "module": "Stage 9 — Social Media",
+    "prompt": "site:reddit.com/r/[subreddit] [problem] I tried",
+    "purpose": "Search prompt to find audience posts on Reddit about fixes tried"
+  },
+  {
+    "id": "S9-P5",
+    "lesson": "Lesson 3 — Build Your Voice File",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Build my voice file from my writing. Save it as voice.md in my project. It has to cover 9 things: sentence rhythm with the average word count from my writing, 8 to 12 words and phrases only I use quoted from what I sent, whether I put the payoff first or build up to it, two adjectives for the feeling my writing trades in, references I'd actually use, 10 or more phrases I never want to see in my drafts, how I open, how I close, and topics that are off limits. Every line has to be a fact a stranger could copy me from, not a vague aspiration. Ask me one question if my writing doesn't reveal the off limits list. Here's my writing: [paste 3 pieces].",
+    "purpose": "Build voice.md from the user's own writing (lesson version)"
+  },
+  {
+    "id": "S9-P6",
+    "lesson": "Lesson 3 — Build Your Voice File",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Build my voice file from my writing. Save it as voice.md in my project. Cover the following 9 things: sentence rhythm with the average word count from my writing, 8 to 12 words and phrases only I use quoted from what I sent, whether I put the payoff first or build up to it, two adjectives for the feeling my writing trades in, references I'd actually use, 10 or more phrases I never want to see in my drafts, how I open, how I close, and topics that are off limits. Every line has to be a fact a stranger could copy me from, not a vague aspiration. Ask me one question if my writing doesn't reveal the off limits list. Here's my writing: [paste 3 pieces].",
+    "purpose": "Build voice.md from the user's own writing (Google Doc version)"
+  },
+  {
+    "id": "S9-P7",
+    "lesson": "Lesson 3 — Build Your Voice File",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Add a line to my CLAUDE.md saying my writing style lives in voice.md, and to read it before drafting any post, email, script, caption or message in my voice.",
+    "purpose": "CLAUDE.md instruction to make Claude always use the voice file"
+  },
+  {
+    "id": "S9-P8",
+    "lesson": "Lesson 3 — Build Your Voice File",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Read my voice file, and write a 150 word post, in my voice, about [something you know well].",
+    "purpose": "Test prompt to check the voice file works"
+  },
+  {
+    "id": "S9-P9",
+    "lesson": "Lesson 4 — Pick Your Content Pillars",
+    "module": "Stage 9 — Social Media",
+    "prompt": "I want three content pillars. My audience is [who]. Here are the posts and comments they actually wrote: [paste from audience-language.md]. Pull out the 3 problems that come up most, and turn each one into a pillar: a plain name, one sentence on what it is, and one sentence on what someone following it gets. Save it as pillars.md, wherever I keep my work. Keep the wording of the audience file, not a clean version.",
+    "purpose": "Choose 3 pillars and test them (pillar prompt)"
+  },
+  {
+    "id": "S9-P10",
+    "lesson": "Lesson 4 — Pick Your Content Pillars",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write three hooks, one from each pillar, about [a topic I care about]. If you can't tell them apart, say so and start again.",
+    "purpose": "Choose 3 pillars and test them (test prompt)"
+  },
+  {
+    "id": "S9-P11",
+    "lesson": "Lesson 5 — Find Posts That Worked",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Read my three files: the one with my writing style in it, the one with my content pillars, and the one with my audience's real words in it. Here's a post that did unusually well for the account that wrote it: [paste]. Name its hook, its structure and its format in one line each, and tell me which of the three did the heavy lifting. Then rewrite it around my own build: [3 or 4 sentences about what I made]. Keep the shape, change every word, and put my real proof where theirs was. If it still reads like their post with names swapped, say so and go again.",
+    "purpose": "Learn from an outlier post and rewrite it around the user's own build (lesson version)"
+  },
+  {
+    "id": "S9-P12",
+    "lesson": "Lesson 5 — Find Posts That Worked",
+    "module": "Stage 9 — Social Media",
+    "prompt": "I want to use what made this post work on my own build. Here's a post that did unusually well for the account that wrote it: [paste]. Read my three files: the one with my writing style in it, the one with my content pillars, and the one with my audience's real words in it. First, name its hook, its structure and its format in one line each, and tell me which of the three did the heavy lifting. Then rewrite it around my own build: [3 or 4 sentences about what I made]. Keep the shape, change every word, and put my real proof where theirs was. If it still reads like their post with names swapped, say so and go again.",
+    "purpose": "Learn from an outlier post and rewrite it around the user's own build (Google Doc version, Outlier Worksheet)"
+  },
+  {
+    "id": "S9-P13",
+    "lesson": "Lesson 5 — Find Posts That Worked",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Find the 10 most viral posts from the last 90 days in [your niche]. Focus on posts from accounts with 1k-50k followers, not the huge ones. For each one: the hook they used, what made it work, and the post's full text. Ignore anything that's just a trend or a meme. I want posts with real substance.",
+    "purpose": "Mine Viral Content Ideas — Prompt 1 (find viral posts in a niche)"
+  },
+  {
+    "id": "S9-P14",
+    "lesson": "Lesson 5 — Find Posts That Worked",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Here are 3 posts that did really well in my niche: [paste links or text]. Read my brand-profile.md to learn my voice and style. What do these posts have in common? What is the audience actually sharing — the idea, the emotion, or the format? Give me 5 ideas I could post in my voice that use the same pattern but aren't copies.",
+    "purpose": "Mine Viral Content Ideas — Prompt 2 (find why the audience shares, in the user's voice)"
+  },
+  {
+    "id": "S9-P15",
+    "lesson": "Lesson 5 — Find Posts That Worked",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Search [your niche] and find the 5 topics that get the most engagement but have the least good content about them. For each gap: what people are asking, what's missing from the current answers, and one post idea that would fill it. Use my voice from brand-profile.md.",
+    "purpose": "Mine Viral Content Ideas — Prompt 3 (find content gaps)"
+  },
+  {
+    "id": "S9-P16",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write 5 hooks for this post. Read my three files: the one with my writing style in it, the one with my content pillars, and the one with my audience's real words in it. Make each one use the same idea as this proven hook, but in my words, and tied to a different pillar. Don't give me the same words with a different order. Here's the proven hook: [paste]. Here's my post: [paste].",
+    "purpose": "Write a hook from a proven one (lesson prompt)"
+  },
+  {
+    "id": "S9-P17",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/hooks Write 10 hooks for a YouTube video about [topic]",
+    "purpose": "Hooks skill — prompt 1"
+  },
+  {
+    "id": "S9-P18",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/hooks Write 5 hooks for my email about [topic]. Make them controversial.",
+    "purpose": "Hooks skill — prompt 2"
+  },
+  {
+    "id": "S9-P19",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/hooks Write a hook for my landing page. It should be curiosity-driven.",
+    "purpose": "Hooks skill — prompt 3"
+  },
+  {
+    "id": "S9-P20",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "I have a blog post titled '[title]'. Write 5 different hooks for it. Each one should make someone stop scrolling and want to read the first line. Keep them under 15 words. Don't use clickbait or hype.",
+    "purpose": "4 Claude Prompts for Text Hooks — Prompt 1, Turn a title into a hook"
+  },
+  {
+    "id": "S9-P21",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Here's my hook: '[hook]'. Write the next 3 lines of the post. It should feel like the same person wrote it, not like a different voice took over.",
+    "purpose": "4 Claude Prompts for Text Hooks — Prompt 2, Keep the hook, add the body"
+  },
+  {
+    "id": "S9-P22",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take this hook and write 10 versions of it: '[hook]'. Vary the angle — some should be funny, some should be direct, some should be a question. Keep each one under 12 words.",
+    "purpose": "4 Claude Prompts for Text Hooks — Prompt 3, Make 10 versions of one hook"
+  },
+  {
+    "id": "S9-P23",
+    "lesson": "Lesson 6 — Write a Hook From a Proven One",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a hook for a post about [topic]. The audience is [who]. It should stop someone mid-scroll and make them read the next line. No hype, no clickbait, no 'you won't believe'.",
+    "purpose": "4 Claude Prompts for Text Hooks — Prompt 4, Write a scroll stopper"
+  },
+  {
+    "id": "S9-P24",
+    "lesson": "Lesson 7 — Single Image And Carousel Posts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a carousel in my voice. Read my three files: the one with my writing style in it, the one with my content pillars, and the one with my audience's real words in it. Topic: [the post I want to make]. Use the ladder structure: slide 1 is the hook, slides 2 to 5 tell the story, slide 6 is the lesson, slide 7 is the call to action. Each slide gets one idea, and no slide gets more than 20 words. If a slide needs more than 20 words, split it. Give me the text for each slide, and a note on the image for each slide.",
+    "purpose": "Write a carousel in the user's voice (carousel prompt)"
+  },
+  {
+    "id": "S9-P25",
+    "lesson": "Lesson 7 — Single Image And Carousel Posts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/carousel-writer Write a carousel about [topic]. Make the hook curiosity-driven.",
+    "purpose": "Carousel Writer skill prompt 1"
+  },
+  {
+    "id": "S9-P26",
+    "lesson": "Lesson 7 — Single Image And Carousel Posts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/carousel-writer Write a carousel for Instagram about [topic]. It should be 5 slides.",
+    "purpose": "Carousel Writer skill prompt 2"
+  },
+  {
+    "id": "S9-P27",
+    "lesson": "Lesson 7 — Single Image And Carousel Posts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/carousel-writer Write a carousel about [topic]. Use the Problem-Agitate-Solution structure.",
+    "purpose": "Carousel Writer skill prompt 3"
+  },
+  {
+    "id": "S9-P28",
+    "lesson": "Lesson 8 — YouTube Script And Intro",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/yt-script Write a script for a YouTube video about [topic]. The audience is [who]. It should be [length]. Use my voice from voice.md.",
+    "purpose": "Generate a full YouTube script (yt-script skill invocation)"
+  },
+  {
+    "id": "S9-P29",
+    "lesson": "Lesson 9 — Make a YouTube Thumbnail",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/generate A cinematic YouTube thumbnail for a video about [topic]. A person looking surprised, holding [object], bright colors, high contrast.",
+    "purpose": "Generate thumbnail images (Generate skill prompt 1)"
+  },
+  {
+    "id": "S9-P30",
+    "lesson": "Lesson 9 — Make a YouTube Thumbnail",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/generate An Instagram carousel image about [topic]. Clean, minimal, lots of white space.",
+    "purpose": "Generate thumbnail images (Generate skill prompt 2)"
+  },
+  {
+    "id": "S9-P31",
+    "lesson": "Lesson 9 — Make a YouTube Thumbnail",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/generate A short video clip of [description]. 5 seconds, cinematic.",
+    "purpose": "Generate thumbnail images (Generate skill prompt 3)"
+  },
+  {
+    "id": "S9-P32",
+    "lesson": "Lesson 10 — Make a Short Video",
+    "module": "Stage 9 — Social Media",
+    "prompt": "cast me in a scene",
+    "purpose": "Put the user in an AI video (Scene Cast invocation)"
+  },
+  {
+    "id": "S9-P33",
+    "lesson": "Lesson 11 — Batch a Week in One Sitting",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take my 5 posts for the week, and write the caption, the hook and the thumbnail text for each one. Read my three files: the one with my writing style in it, the one with my content pillars, and the one with my audience's real words in it. Keep each caption under 100 words, and make the hook the first line. Here are the posts: [paste].",
+    "purpose": "Batch a week of posts in one sitting (batch prompt)"
+  },
+  {
+    "id": "S9-P34",
+    "lesson": "Lesson 12 — Turn Your Week Into One Skill",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take my plan for the week, and make me a folder called content-week with a prompt for every day. Read my three files: the one with my writing style in it, the one with my content pillars, and the one with my audience's real words in it. My plan is: 5 posts in the week, 2 hooks for each, and a draft for every post. Give me a posting sheet for the week with the caption, thumbnail and description already done. If you don't know the answer, ask me.",
+    "purpose": "Turn a week of notes into a full content plan with one skill (lesson prompt)"
+  },
+  {
+    "id": "S9-P35",
+    "lesson": "Lesson 12 — Turn Your Week Into One Skill",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Make me a folder called content-week with a prompt for every day (Mon-Fri), 2-3 hooks per day, and a draft for every post.",
+    "purpose": "Turn a week of notes into a full content plan with one skill (skill invocation)"
+  },
+  {
+    "id": "S9-P36",
+    "lesson": "Lesson 14 — Weekly Review: Do More of What Worked",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Here are the posts I put up this week, and how they did: [paste]. Sort them into 3 columns: what worked, what didn't, and what I should do more of. Tell me the one thing that made the best post work, and the one thing that made the worst post fail. Give me 3 ideas for next week that use the best post's idea, but aren't copies of it.",
+    "purpose": "Review the week's posts and decide what to do more of (review prompt)"
+  },
+  {
+    "id": "S9-P37",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a post about a time I got [result] by doing [thing]. Start with the moment it went wrong, then what I changed, then the result. Keep it under 150 words. Use my voice from voice.md.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 1, The story post"
+  },
+  {
+    "id": "S9-P38",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a post about a mistake I made when I was [doing something]. Start with the mistake, then what it cost me, then what I'd do differently now. Keep it under 150 words.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 2, The mistake post"
+  },
+  {
+    "id": "S9-P39",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a how-to post about [topic]. Give me 3 steps, each one in a single sentence. Start with the hook, then the steps, then a line that tells the reader what to do next.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 3, The how-to post"
+  },
+  {
+    "id": "S9-P40",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a list post about [topic]. Give me 5 items, each one in a single sentence. Start with the hook, then the list, then a line that tells the reader what to do next.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 4, The list post"
+  },
+  {
+    "id": "S9-P41",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a post that asks my audience a question about [topic]. Start with the question, then give them 2 or 3 options to choose from. Keep it under 100 words.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 5, The question post"
+  },
+  {
+    "id": "S9-P42",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a post about what I'm working on right now: [what you're building]. Start with the problem I'm solving, then what I'm doing about it, then what I need help with. Keep it under 150 words.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 6, The behind-the-scenes post"
+  },
+  {
+    "id": "S9-P43",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a hot take about [topic]. Start with the opinion, then give me 2 reasons why I believe it. Keep it under 150 words. Don't be rude, but don't soften it either.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 7, The hot take post"
+  },
+  {
+    "id": "S9-P44",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a post about a result a customer got from [product or service]. Start with the result, then what they did to get it, then what it means for someone reading this. Keep it under 150 words.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 8, The testimonial post"
+  },
+  {
+    "id": "S9-P45",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Write a post announcing [thing]. Start with the news, then why it matters, then what the reader should do next. Keep it under 100 words.",
+    "purpose": "10 Proven Social Media Prompts — Prompt 9, The announcement post"
+  },
+  {
+    "id": "S9-P46",
+    "lesson": "Lesson 17 — 10 Proven Social Media Prompts",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take this post and turn it into a [format] for [platform]. Keep the same idea, but change the words, the hook and the structure so it fits the platform. Here's the post: [paste].",
+    "purpose": "10 Proven Social Media Prompts — Prompt 10, The repurpose post"
+  },
+  {
+    "id": "S9-P47",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/caption-writer Write a caption for my Instagram post about [topic]. Make it a Storyteller caption.",
+    "purpose": "Caption Writer skill prompt 1 (Storyteller caption)"
+  },
+  {
+    "id": "S9-P48",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/caption-writer Write a caption for my Instagram post about [topic]. Make it a Curiosity caption.",
+    "purpose": "Caption Writer skill prompt 2 (Curiosity caption)"
+  },
+  {
+    "id": "S9-P49",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/caption-writer Write 3 captions for my Instagram post about [topic]. Give me one of each: Storyteller, Curiosity, Direct.",
+    "purpose": "Caption Writer skill prompt 3 (3 captions, one of each archetype)"
+  },
+  {
+    "id": "S9-P50",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/thread-writer Turn this idea into a thread: [idea]. Make it 5 tweets long.",
+    "purpose": "Thread Writer skill prompt 1"
+  },
+  {
+    "id": "S9-P51",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/thread-writer Turn this idea into a thread for X: [idea]. It should be about [topic].",
+    "purpose": "Thread Writer skill prompt 2"
+  },
+  {
+    "id": "S9-P52",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "/thread-writer Turn this blog post into a thread: [paste]. Keep it under 6 tweets.",
+    "purpose": "Thread Writer skill prompt 3"
+  },
+  {
+    "id": "S9-P53",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take this video transcript and find the best 60 seconds. Write a script for a short clip from it, with a hook at the start and a call to action at the end. Here's the transcript: [paste].",
+    "purpose": "5 Prompts: One Video Into A Week — Prompt 1, The clip"
+  },
+  {
+    "id": "S9-P54",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take this video transcript and turn it into a carousel. Give me 5 slides, each one with a single idea, and no slide with more than 20 words. Here's the transcript: [paste].",
+    "purpose": "5 Prompts: One Video Into A Week — Prompt 2, The carousel"
+  },
+  {
+    "id": "S9-P55",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take this video transcript and turn it into a thread for X. Give me 5 tweets, each one under 280 characters. Here's the transcript: [paste].",
+    "purpose": "5 Prompts: One Video Into A Week — Prompt 3, The thread"
+  },
+  {
+    "id": "S9-P56",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take this video transcript and turn it into a newsletter. Give me a subject line, a short intro, and 3 sections. Keep it under 500 words. Here's the transcript: [paste].",
+    "purpose": "5 Prompts: One Video Into A Week — Prompt 4, The newsletter"
+  },
+  {
+    "id": "S9-P57",
+    "lesson": "Lesson 20 — Reference: Club Kits For Content",
+    "module": "Stage 9 — Social Media",
+    "prompt": "Take this video transcript and write a caption for Instagram about it. Keep it under 100 words, and start with the hook. Here's the transcript: [paste].",
+    "purpose": "5 Prompts: One Video Into A Week — Prompt 5, The caption"
+  }
+]

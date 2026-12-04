@@ -1,8 +1,8 @@
 # Identity Prompting Process — all four schemas, one hub at a time
 
 **Date:** 2026-12-04 · **Status:** ready to run, one hub at a time
-**Built from:** the Claude Code Club sweep — skills table (297 rows), prompts JSON (329 verbatim course prompts), downloadables table (54 rows), six module extractions, install manifest. Backbone: Steps 3.1–3.6 (Stage 3) and Steps 1.1–1.5 (Stage 1) of the hub-refresh prompt sequence (`~/workspace/your_files/skool-sweep/hub-refresh-prompt-sequence-2026-12-04.md`).
-**Sources on file:** `~/workspace/your_files/skool-sweep/skills-table-2026-12-03.md`, `~/workspace/your_files/skool-sweep/prompts-2026-12-03.json`, `~/workspace/your_files/skool-sweep/downloadables-table-2026-12-03.md`, `~/workspace/your_files/skool-sweep/skills-install-manifest-2026-12-03.md`, `~/workspace/dash-repo/docs/schemas/{soul,design,voice,audience}.md`, `~/workspace/your_files/schema-build/hub-home-records-2026-12-03.json`.
+**Built from:** the Claude Code Club sweep — skills table (297 rows), prompts JSON (329 verbatim course prompts), downloadables table (54 rows), six module extractions, install manifest. Backbone: Steps 3.1–3.6 (Stage 3) and Steps 1.1–1.5 (Stage 1) of the hub-refresh prompt sequence (`docs/skool-sweep/hub-refresh-prompt-sequence-2026-12-04.md`).
+**Sources on file:** `docs/skool-sweep/skills-table-2026-12-03.md`, `docs/skool-sweep/prompts-2026-12-03.json`, `docs/skool-sweep/downloadables-table-2026-12-03.md`, `docs/skool-sweep/skills-install-manifest-2026-12-03.md`, `docs/schemas/{soul,design,voice,audience}.md`, `docs/schema-build/hub-home-records-2026-12-03.json`.
 
 ## What this process does
 
@@ -36,12 +36,12 @@ A way of using prompts and skills to **completely fill the schema of all four id
 | `CAMPAIGN_ID` | `3b51f7d3-a4bb-811e-8086-fa1f5f7d3597` | The hub's campaign page in the Campaigns DB |
 | `RESEARCH_DB_ID` | `557e6b7b8c434a578d45ecb0a8329f63` | Research DB — the kit lives on one record here |
 | `RESEARCH_RECORD` | Fetch first (Step 0) | Expected Name: "Sm business software tools". See the collision note in Step 0 — confirm by fetch, do not trust a pasted ID |
-| `SCHEMA_DIR` | `~/workspace/dash-repo/docs/schemas/` | soul.md, design.md, voice.md, audience.md |
+| `SCHEMA_DIR` | `docs/schemas/` | soul.md, design.md, voice.md, audience.md |
 | `KIT_FILLED` | 13 filled (Dec 3 build) | 69 properties on the Research record after the Dec 3 build; 12/12 hubs have one kit record each, 177 properties total |
 
 ### The other 11 hubs — starting values (verify by fetch in Step 0)
 
-Campaign IDs from `HUB_SITES` in the worker (10 of 12 hubs; Construction PM and Medicare are not listed there). Research-record page IDs from `~/workspace/your_files/schema-build/hub-home-records-2026-12-03.json` (the kit's home record per hub — the Care Gap home/dup swap found Dec 3 was corrected in that file). Kit-filled counts from the Dec 3 build.
+Campaign IDs from `HUB_SITES` in the worker (10 of 12 hubs; Construction PM and Medicare are not listed there). Research-record page IDs from `docs/schema-build/hub-home-records-2026-12-03.json` (the kit's home record per hub — the Care Gap home/dup swap found Dec 3 was corrected in that file). Kit-filled counts from the Dec 3 build.
 
 | Hub | Slug | Live site | Campaign ID | Research record (kit home) | Kit filled |
 |---|---|---|---|---|---|
@@ -61,21 +61,24 @@ Campaign IDs from `HUB_SITES` in the worker (10 of 12 hubs; Construction PM and 
 ## Prerequisites — Gate 0: install the skills first
 
 **Skill invoked:** none yet — this is the install step.
-**Inputs:** `~/workspace/your_files/skool-sweep/skills-install-manifest-2026-12-03.md` (18 GitHub repos, 20 skill folders, 10 pending Skool files, 19 MCPs).
+**Inputs:** `docs/skool-sweep/skills-install-manifest-2026-12-03.md` (18 GitHub repos, 20 skill folders, 10 pending Skool files, 19 MCPs).
 **Prompt (AUTHORED — not course-provided):**
 
 ```
-Install every skill in the manifest, in both spots, by copying the skill folders:
-repo level into dash-repo/.claude/skills/ and the global pack into
-~/workspace/your_files/claude-skills-pack-2026-12-03/ for my desktop.
-Vet each repo first (the design process's vet prompt). Do not duplicate what is already
-in the repo. MCPs go in dash-repo/.mcp.json with keys as ${ENV_VAR} only.
-Report back: what installed, what was already there, what is pending me.
+Install ONLY the skills this process's coverage table calls, at repo level
+in dash-repo/.claude/skills/ — taste-skill, impeccable, vercel agent-skills, brand-voice, copywriter, content-creator, blog-writing, seo-content-writer, higgsfield skills, Generate skill, carousel-writer. Use the skills table's
+Install/source cell for each (npx registry where that's the source — do not
+clone a repo for a skill the registry serves). Vet each repo first (the design process's vet prompt).
+Do not duplicate what is already in the repo (ui-ux-pro-max, frontend-design,
+site-build, the 19 single-file skills). .mcp.json holds playwright + firecrawl
+only, keys as ${ENV_VAR} only. Everything else in the manifest is parked, not
+installed. Report back: what installed, what was already there, what is pending
+me (mograph-skill, video-editor, bio-writer — Skool zips, no public URL).
 ```
 
-**Outputs:** skills invocable as `/name` in Claude Code and in code sessions; `.mcp.json` in the repo; the desktop pack folder.
+**Outputs:** skills invocable as `/name` in Claude Code and in code sessions; `.mcp.json` in the repo (playwright + firecrawl).
 **Already in the repo (confirmed by the install agent's repo check on origin/main — repo state, not course-table rows):** `ui-ux-pro-max/`, `frontend-design/`, `site-build/`, plus 19 single-file skills. These can be invoked now; everything else waits on the install.
-**Install status (Dec 4, ~07:40 AM):** halted a THIRD time — a new flag of the same kind (execution-risk on the clone-loop output). 10 repos sit as inert scratch in `~/workspace/.skills-clones-scratch/` (~775M); nothing copied, installed, or pushed; vetting not started; 8 skill repos + 5 MCP repos still uncloned. Evan's 07:37 yes does NOT cover this flag — it needs a fresh explicit approval. **The route that sidesteps the flag:** Evan installs on his desktop via Claude Code itself — paste the repo link, say "install it" (the course's own install method, Stage 5 Lesson 17). That runs on his machine, not through the agent's clone loop. **Do not start Step 1 until the install report is in hand** — every `/name` below assumes the skill is installed. Skills that can only come from Skool attachments (Bio Writer, video-transcript is npx-installable; video-editor, Seedance film skills, ladder-carousel, yt-script, content-week, mograph-skill, HeyGen "yap - CCCC", $10k Masterclass Resources zip) must be downloaded from Skool on the desktop first; they have no public URL.
+**Install status (Dec 4, ~12:05 PM):** the install runs in Claude Code on the desktop via the master prompt's Stage 1 (`docs/members-console-master-prompt-2026-12-04.md`) — that is the route that sidesteps the agent clone-loop flags (four halts: Dec 3 22:47, Dec 4 ~07:36, ~07:40, 11:55). The install is trimmed to the skills this process's coverage table calls (Gate 0 prompt above); the rest of the manifest is parked in the repo. 10 repos sit as inert scratch on Buzz's VM (`~/workspace/.skills-clones-scratch/`, ~775M) from the halted agent runs — scratch only, nothing installed from them. **Do not start Step 1 until the Stage 1 install report is in hand** — every `/name` below assumes the skill is installed. Skills that can only come from Skool attachments (mograph-skill, video-editor, bio-writer) must be downloaded from Skool on the desktop first; they have no public URL.
 **Gate 0:** the install report is in hand; every skill this process invokes is confirmed installed or flagged pending in the gaps section at the end.
 
 ### Existing kit state — what this process starts from
@@ -230,7 +233,7 @@ If there is no source for either, leave it blank and say so.
 ## Step 4 — Design: one fourth of identity
 
 **Fields filled:** all 12 design schema fields — `design.palette`, `design.typography`, `design.spacing`, `design.components`, `design.image_direction`, `design.format_recipes`, `design.avoid`, `design.register`, `design.logo`, `design.motion`, `design.text_overlay`, `design.risk`.
-**Source:** the **design-system prompting process** (`~/workspace/your_files/design-system-prompting-process-2026-12-04.md`) — run it first, and this step is its mapping step. If it has not run yet for this hub, map from what exists: the measured live styles (Step 0b), the drift list, and the current kit values. Do not run the design prompts twice — one process owns design, this step receives its outputs.
+**Source:** the **design-system prompting process** (`docs/design-system-prompting-process-2026-12-04.md`) — run it first, and this step is its mapping step. If it has not run yet for this hub, map from what exists: the measured live styles (Step 0b), the drift list, and the current kit values. Do not run the design prompts twice — one process owns design, this step receives its outputs.
 **Prompt (AUTHORED — not course-provided):**
 
 ```
@@ -257,7 +260,7 @@ Write my video design philosophy in one page: the look, the pace, the captions, 
 
 Its look/pace/captions/sound feed `design.motion` and `design.text_overlay`; its "what I never do" feeds `design.avoid`.
 **Palette typing note:** the schema file declares all 19 palette tokens `"value_type": "hex"`, but that is wrong for four of them — the Dec 3 audit found the worker's DS_SCHEMA defines `contrast` (e.g. WCAG AA 4.5:1 body, 3:1 large text), `ratio` (e.g. 60 bg / 30 primary family / 10 accent), `dark_sections` (which sections), and `gradients` (none, or exactly where) as **written rules**. Write them as rules. (A schema fix is on the list; this step works around it, it does not fix the schema file.)
-**Property-name note for Step 6:** the schema keys do not match the Notion property names exactly — `image_direction` = Notion "Photography Direction", `typography` = "Fonts", `avoid` = "Visual Avoid". The key→property mapping lives only in `~/workspace/your_files/schema-build/assemble-migration.py` today. Use it when writing.
+**Property-name note for Step 6:** the schema keys do not match the Notion property names exactly — `image_direction` = Notion "Photography Direction", `typography` = "Fonts", `avoid` = "Visual Avoid". The key→property mapping lives in `docs/schema-build/assemble-migration.py`. Use it when writing.
 **Outputs:** `identity/<HUB_SLUG>/design-draft.md` — the full 12-field table, with blanks marked blank.
 **Gate:** every filled field traces to a design-process or Step 0b source; the four written-rule palette tokens are rules, not hex.
 **Gaps inside this step (carried from the design process):** `design.logo` and `design.risk` have **no course prompt, skill, or downloadable** — logo comes only from the live site / existing kit values, risk only from the impeccable critique loop naming it. `design.spacing`, `design.components`, `design.format_recipes`, `design.register`, and `design.text_overlay` are **partial** — the course prompts contribute to them but never address them field-by-field; the mapping above is AUTHORED. See the coverage table below.
@@ -293,15 +296,15 @@ full list of approved rows when done. Nothing is written in this step.
 
 ## Step 6 — Write the approved values into the kit, verify by read-back
 
-**Skill invoked:** Notion MCP (write — only now, only the approved rows).
-**Inputs:** `approved-values.md`; `RESEARCH_RECORD` (from Step 0); the key→property mapping in `~/workspace/your_files/schema-build/assemble-migration.py`.
+**Write path:** the worker (the dash save path — one door into Notion). Only now, only the approved rows.
+**Inputs:** `approved-values.md`; `RESEARCH_RECORD` (from Step 0); the key→property mapping in `docs/schema-build/assemble-migration.py`.
 **Prompt (AUTHORED — not course-provided):**
 
 ```
-Write ONLY the approved rows from approved-values.md into the hub's
-Research record kit. Use the key→property mapping — image_direction goes
+Send ONLY the approved rows from approved-values.md to the worker's save
+action, into the hub's Research record kit. Use the key→property mapping — image_direction goes
 to "Photography Direction", typography to "Fonts", avoid to "Visual Avoid".
-Write one property at a time, a few seconds apart. Do not write any row
+Send one property at a time, a few seconds apart. Do not send any row
 that is not on the approved list. Do not rename or repurpose any property.
 When done, fetch the record back and compare every written value against
 the approved list, value by value, and report any mismatch before
@@ -430,7 +433,7 @@ This process doc is the **SPEC for a members-area UI**, not the end deliverable 
   - the **downloadable** for that field, linked (where a public URL exists; Skool attachments link to the Skool lesson page, since they have no public URL);
   - **run-state tracking per field:** not started → draft → approved. The state is stored per member and survives between visits.
   - a **paste-back box** where the run's output goes as a draft. Pasting sets the field to "draft". Nothing is written anywhere from the paste-back alone.
-- **The reconciliation gate, in the UI:** a field moves from "draft" to "approved" only when Evan approves that row — one row at a time, yes / no / change. A row with no yes is never written. A row that extends the schema also needs the change recorded in the Contract before it is written. Only approved rows go to Notion, and only through Step 6's write (Notion MCP, one property at a time, verified by read-back).
+- **The reconciliation gate, in the UI:** a field moves from "draft" to "approved" only when Evan approves that row — one row at a time, yes / no / change. A row with no yes is never written. A row that extends the schema also needs the change recorded in the Contract before it is written. Only approved rows go to Notion, and only through the worker's governed write path (Step 6, one property at a time, verified by read-back).
 - **The acceptance test, in the UI:** the 50-post test prompt with its topic slot, the 50 drafts listed numbered and sequenced, and the cohesion check result per draft. Same rule: drafts only, nothing posts from the UI.
 
 ### Data the UI needs
@@ -470,6 +473,8 @@ This process doc is the **SPEC for a members-area UI**, not the end deliverable 
 ### Build notes for the later UI job
 
 - One page per hub, or one page with the hub picker — either is fine; the picker is the requirement, the layout is not.
-- The UI must not write to Notion. The only write path is Step 6 (Notion MCP in Claude Code, approved rows only, verified by read-back).
+- The UI must not write to Notion directly. The only write path is Step 6 through the worker (approved rows only, one property at a time, verified by read-back) — one door into Notion, with a read-back check.
 - The UI must show the gate state honestly: a field with no approved row shows "not approved", never a green tick.
 - Keep the doc as the source of truth: if a prompt changes in the doc, the UI shows the new text. Do not fork prompt text into the page.
+- The page reads the doc through a small build step that turns the doc into JSON and the page loads that JSON — the doc stays the source; never paste prompt text into the page.
+- Build the console as a second tab next to the existing 📝 Prompts tab in web/hub/ai-implementation/members/index.html, reusing its server-side per-member state pattern (worker prompts op).
