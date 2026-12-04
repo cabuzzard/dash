@@ -1,8 +1,4 @@
 {
- "about": "Problems that shared/information-flow.js validate() reports for worker/spec/asset-flow.json at the cutover (2026-12-04). The graph moved unchanged, so they were recorded, not fixed. Check 1 in scripts/spec/check-spec.cjs fails on any problem not in this list. Remove a line once it is fixed.",
- "problems": [
-  "A role name (up to 80 characters) and a valid interview rule are required: Lead List",
-  "A role name (up to 80 characters) and a valid interview rule are required: External Intake",
-  "Circular dependency: use a Syncs with relationship for two-way updates, or remove a dependency connection."
- ]
+ "about": "Problems that shared/information-flow.js validate() reported for worker/spec/asset-flow.json at the cutover (2026-12-04). Fixed 2026-12-04: Lead List interview set to From parent, External Intake interview set to None, and the Offer<->Lead List feeds cycle replaced by one syncs-with edge. Check 1 in scripts/spec/check-spec.cjs fails on any problem not in this list. Add a line here only if a new known problem is recorded.",
+ "problems": []
 }

@@ -936,7 +936,7 @@ Hub page. A hub page is built from the assets in its Hub cohort; each section as
 
 ### The authority
 
-1. <b>The Graph</b> — the Information Flow graph (Information Flow tab; worker KV <code>infoflow:table:informationflowgraph</code>). The governing graph of how information is created and saved; authority over the whole system. It is not a worksheet.
+1. <b>The Graph</b> — the Information Flow graph (Information Flow tab; <code>worker/spec/flow.json</code> in the dash repo, bundled into the worker at deploy). The governing graph of how information is created and saved; authority over the whole system. It is not a worksheet.
 2. <b>The Contract</b> — this page, the Information Flow Contract: the prose constitution — definitions, this entity layout, the lifecycle, and the rules.
 3. <b>Method contracts</b> — the contract / inputs / mapped cells of the Current Methods table: the writing registry of record. One row per asset type, with its method, parent, hub section, and interview tier. The writer (writeAsset) reads the contract and inputs from the row; a method whose mapped is not yes is refused. The Content Hubs 2 checklist syncs to this table both ways.
 4. <b>The Methods DB</b> — the recipes: each method's procedure, descriptive and instructive. The authority for how a method executes.
