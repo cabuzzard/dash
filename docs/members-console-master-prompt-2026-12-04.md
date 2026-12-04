@@ -1,6 +1,6 @@
-ONE PROMPT — INSTALL THE SKILLS, BUILD THE WORKER OP, THEN BUILD THE MEMBERS CONSOLE
+ONE PROMPT — INSTALL THE SKILLS, BUILD THE WORKER OP, BUILD THE CONSOLE, THEN THE WRITER
 
-You are working in the dash repo (cabuzzard/dash) on my desktop. Pull main first — everything you need is in the repo. Do the work in four stages, in order. Finish a stage and verify it before you start the next one. Do not skip ahead.
+You are working in the dash repo (cabuzzard/dash) on my desktop. Pull main first — everything you need is in the repo. Do the work in five stages, in order. Finish a stage and verify it before you start the next one. Do not skip ahead.
 
 READ FIRST — THE SPEC (process docs are already built; read them, do not rebuild them)
 - docs/identity-prompting-process-2026-12-04.md — the full identity process (soul, design, voice, audience): every prompt, skill, downloadable, field, and gate. If it is missing or incomplete, stop and say so.
@@ -9,6 +9,7 @@ READ FIRST — THE SPEC (process docs are already built; read them, do not rebui
 - docs/skool-sweep/skills-table-2026-12-03.md — 297 rows, every skill with its Install/source cell. Use it to find each skill's source.
 - Schema field definitions: docs/schemas/{soul,design,voice,audience}.md
 - The kit's governing schema, including the writer column: worker/spec/schema/research.md
+- The schema lives in Notion (the kit on the hub's Research record). The MD files in docs/schemas/ define the shape only — never read values from them. Every step that reads the schema reads it from Notion; every step that writes the schema writes it to Notion through the worker op in Stage 2.
 - Key→property mapping for Notion: docs/schema-build/assemble-migration.py
 
 STAGE 1 — INSTALL THE 5 SKILLS THAT INSTALL CLEANLY
@@ -85,18 +86,31 @@ What to build:
 4. Paste-back box: the run's output from Claude Code goes in as a draft, per field.
 5. Run state per field: not started / draft / approved.
 6. Reconciliation gate: Evan approves each row (yes / no / change). Only approved rows write to Notion, through the worker op from Stage 2, one property at a time — then read back and compare value by value. A write is not done until the read-back matches.
-7. Design proof: the 10-background test (one prompt, 10 social media backgrounds, all cohesive with the system). Identity proof: the 50-post acceptance test.
+7. Run state per field is visible — the writer in Stage 4 reads only approved values.
 8. Look: match the existing members page and the AI Implementation design system (Inter, green #0f7a3a, clean editorial). No new design language.
 9. The page reads the process docs through a small build step that turns the doc into JSON and the page loads that JSON — the doc stays the source; never paste prompt text into the page.
 
 Stage 3 does not block on Stage 1: the console displays skill names and downloadables; it does not execute skills, so it can be built before the install is done. The prompts cannot be RUN until Stage 1 is done.
 
-STAGE 4 — VERIFY, PREVIEW, SHIP
+STAGE 4 — BUILD THE WRITER THAT WRITES FROM THE SCHEMA
+The console fills the schema. The writer uses it. The writer reads the four identity zones — soul, design, voice, audience — from the hub's Notion Research record and writes content that adheres to all four. It never reads the MD files for values (the MD files define the shape; Notion holds the values). It never invents voice, audience, or design values — if a zone is blank, the writer says so and stops; it does not fill the gap.
+
+The process is Stage 4 of the hub-refresh sequence (docs/skool-sweep/hub-refresh-prompt-sequence-2026-12-04.md, steps 4.1–4.19). Read it and build the writer from it — do not rebuild the process. The steps: point the working files at the kit and prove it (the proof paragraph — "Using this hub's soul, design, voice, and audience, answer: who does this hub serve, what does it stand for, and how does it sound? Give me a short paragraph in the hub's voice, using the hub's design style." — if it sounds wrong, the kit is wrong; stop and fix the kit, do not proceed); three content pillars; hooks; carousels; ladder carousels; captions; threads; single posts in the 10 proven formats; outlier rewrite; YouTube script; thumbnails; short video; video script + storyboard; motion + assembly; one video into a week; batch a week; pre-flight safety check; weekly review; the 50-post acceptance test.
+
+Gate: the writer cannot run until the kit is populated and approved (Gate 3 in the sequence: Evan approved the values, every value verified by read-back, the proof paragraph reads true). Stage 4 reads only this kit.
+
+Where it lives: a Write view in the members console, next to the schema console tab. Evan picks a hub and a content type; the console shows the writer prompt with the four zones filled from the kit; copy → paste into Claude Code → the writer writes → paste the draft back → approve → the asset is created as a draft in Notion (through the worker op from Stage 2; nothing publishes). The writer never runs in the browser — copy-paste is the flow, same as the schema console.
+
+Adherence: every draft must adhere to all four zones. Soul: what the hub stands for. Design: the look (palette, fonts, photography direction, visual avoid). Voice: how it sounds (tone, word rules, sentence patterns, writing guide). Audience: who it serves, in their language (buyer language, day in the life, yes triggers). A draft that violates a zone fails the step and is rewritten, not shipped. The pre-flight safety check runs before anything goes out.
+
+Stage 4 done means: the Write view shows the writer prompt for every content type with the four zones filled from the kit; the proof paragraph reads true for AI Implementation; the 50-post acceptance test runs and its posts adhere to all four zones; the 10-background test runs and the backgrounds are cohesive with the design zone.
+
+STAGE 5 — VERIFY, PREVIEW, SHIP
 - Every one of the 26 fields has its prompt, skill, and downloadable on screen for every hub.
 - Copy produces a finished prompt with every placeholder filled from the sheet — verify the filled output with curl against the JSON for three different fields and paste the results back. The real clipboard test happens in Evan's browser on the preview, not from here.
 - A paste-back draft saves per field and survives a reload.
 - Approving a row writes it to Notion and the read-back matches; an unapproved row writes nothing. The write check uses ONE real row: test field is design.palette on AI Implementation — rewrite its current value identically (Inter + green #0f7a3a), so the write exercises the full path with zero content change. Verify the read-back matches before calling it done.
-- The 10-background test and the 50-post test are reachable from the console.
+- The 10-background test and the 50-post test (Stage 4) are reachable from the console and pass.
 - The existing members sign-in, member apps, and 📝 Prompts tab still work.
 - Show me the console running on a preview URL before anything is pushed to main — preview via `wrangler pages deploy --branch preview` (Pages only deploys on a push to main, so a preview needs that run). The preview page calls the live production worker (Stage 2 is already live) — "nothing pushed before the preview" holds for the page only, not the worker. Then commit and push to main, and report: what installed, what built, what is missing, what is pending me.
 
@@ -106,5 +120,6 @@ RULES — DO NOT BREAK THESE (all stages)
 - Blank stays blank. If a field has no source, it stays blank — never invent a value.
 - Nothing posts, publishes, or sends.
 - Skills execute in Claude Code. The UI never claims to run a skill in the browser. Copy-paste is the flow.
+- The writer reads the four zones from Notion, never from the MD files. The MD files define the shape; Notion holds the values.
 - Do not rename or repurpose any Notion property. Use the key→property mapping (image_direction = "Photography Direction", typography = "Fonts", avoid = "Visual Avoid"; full mapping in docs/schema-build/assemble-migration.py).
 - Build one piece at a time and check each piece as you go. Do not write the whole console in one pass and hope.
