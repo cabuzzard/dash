@@ -11,7 +11,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Don't create a parallel governing store** (a new "charter", schema file, KV key or .md) for something the Contract already places. Find where the Contract puts it and make code read that.
 - **Never change the Contract without the operator's yes, every time.** Draft the exact wording in chat, wait for the yes, then edit (add, don't rewrite) and fetch back to verify. A yes covers that one change only.
 - In the worker, prompts that need the flow use `getInformationFlowContext(env)`; writers go through `writeAsset` and the Current Methods row.
-- Hub specs: see @HUB-SPECS.md — the four schemas (soul, design, voice, audience) and the rules for working from them.
 
 > **Deep history / incident write-ups live in `docs/`** to keep this file small (it's injected every turn):
 > `docs/flyout-addresses.md` (**an outside AI rewriting one flyout field — addresses + the worker `flyout` action**) · > `docs/page-versioning.md` (version bar + `?v=` rules — read before shipping any page/shared-JS change) · `docs/visual-brief.md` · `docs/hub-hosting-history.md` · `docs/notion-incidents.md` · `docs/strategy-changelog.md` · `docs/methods-titles-assets.md` · `docs/strategy-sequence-next.md` · `docs/lead-sourcing.md`
