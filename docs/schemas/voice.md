@@ -4,10 +4,12 @@ The blank form for a hub's voice. One governing schema; every hub gets a blank c
 
 Schemas are additive: new fields are appended with new keys; existing keys are never renamed or repurposed.
 
+Extended Dec 3, 2026 (E1, operator-approved): writing guide added — the Contract's Stage 1 Sets line names it; no field existed anywhere.
+
 ```json
 {
   "schema": "voice",
-  "version": 1,
+  "version": 2,
   "fields": {
     "tone": {
       "type": "string",
@@ -27,6 +29,11 @@ Schemas are additive: new fields are appended with new keys; existing keys are n
     "structure": {
       "type": "string",
       "description": "How a piece is structured."
+    },
+    "writing_guide": {
+      "type": "object",
+      "description": "Writing guide: stated tone, point of view, words to use and words to avoid.",
+      "keys": ["tone", "pov", "use", "avoid"]
     }
   }
 }
