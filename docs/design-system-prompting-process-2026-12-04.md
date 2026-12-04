@@ -67,20 +67,28 @@ Campaign IDs from `HUB_SITES` in the worker (10 of 12 hubs; Construction PM and 
 **Prompt (AUTHORED — not course-provided):**
 
 ```
-Install ONLY the skills this process's coverage table calls, at repo level
-in dash-repo/.claude/skills/ — taste-skill, impeccable, vercel agent-skills, brand-voice, copywriter, content-creator, blog-writing, seo-content-writer, higgsfield skills, Generate skill, carousel-writer. Use the skills table's
-Install/source cell for each (npx registry where that's the source — do not
-clone a repo for a skill the registry serves). Vet each repo first (Step 1's vet prompt).
+Install ONLY the skills that install cleanly, at repo level
+in dash-repo/.claude/skills/ — taste-skill, impeccable, vercel agent-skills, seo-content-writer, carousel-writer. Run npx without -g in the repo root so
+each skill lands in the repo's .claude/skills/ (not ~/.claude/skills/) — verify
+every folder landed there; if one lands elsewhere, copy it in by hand. Use the
+skills table's Install/source cell for each. Vet each repo first (Step 1's vet prompt).
 Do not duplicate what is already in the repo (ui-ux-pro-max, frontend-design,
 site-build, the 19 single-file skills). .mcp.json holds playwright + firecrawl
-only, keys as ${ENV_VAR} only. Everything else in the manifest is parked, not
-installed. Report back: what installed, what was already there, what is pending
-me (mograph-skill, video-editor, bio-writer — Skool zips, no public URL).
+only, keys as ${ENV_VAR} only.
+Record the other six as missing or parked, with reasons: Generate skill —
+missing, no verified source (the freeskills repo does not contain it);
+blog-writing — missing, its only source is a repo that does not contain it;
+brand-voice, copywriter, content-creator — missing, generic names with many
+listings from different authors and no exact owner/repo in the table;
+higgsfield skills — parked, needs a paid Higgsfield account and Higgsfield is
+already connected as a claude.ai connector. Report back: what installed, what was already there, what is missing or
+parked and why, what is pending me (mograph-skill, video-editor, bio-writer —
+Skool zips, no public URL).
 ```
 
 **Outputs:** skills invocable as `/name` in Claude Code and in code sessions; `.mcp.json` in the repo (playwright + firecrawl).
 **Already in the repo (confirmed by the install agent's repo check on origin/main — repo state, not course-table rows):** `ui-ux-pro-max/`, `frontend-design/`, `site-build/`, plus 19 single-file skills. These can be invoked now; everything else waits on the install.
-**Install status (Dec 4, ~12:05 PM):** the install runs in Claude Code on the desktop via the master prompt's Stage 1 (`docs/members-console-master-prompt-2026-12-04.md`) — that is the route that sidesteps the agent clone-loop flags (four halts: Dec 3 22:47, Dec 4 ~07:36, ~07:40, 11:55). The install is trimmed to the skills this process's coverage table calls (Gate 0 prompt above); the rest of the manifest is parked in the repo. 10 repos sit as inert scratch on Buzz's VM (`~/workspace/.skills-clones-scratch/`, ~775M) from the halted agent runs — scratch only, nothing installed from them. **Do not start Step 1 until the Stage 1 install report is in hand** — every `/name` below assumes the skill is installed. Skills that can only come from Skool attachments (mograph-skill, video-editor, bio-writer) must be downloaded from Skool on the desktop first; they have no public URL.
+**Install status (Dec 4, ~12:05 PM):** the install runs in Claude Code on the desktop via the master prompt's Stage 1 (`docs/members-console-master-prompt-2026-12-04.md`) — that is the route that sidesteps the agent clone-loop flags (four halts: Dec 3 22:47, Dec 4 ~07:36, ~07:40, 11:55). The install is trimmed to the 5 skills that install cleanly (Gate 0 prompt above); 6 are recorded missing or parked with reasons; the rest of the manifest is parked in the repo. 10 repos sit as inert scratch on Buzz's VM (`~/workspace/.skills-clones-scratch/`, ~775M) from the halted agent runs — scratch only, nothing installed from them. **Do not start Step 1 until the Stage 1 install report is in hand** — every `/name` below assumes the skill is installed. Skills that can only come from Skool attachments (mograph-skill, video-editor, bio-writer) must be downloaded from Skool on the desktop first; they have no public URL.
 **Gate 0:** the install report is in hand; every skill this process invokes is confirmed installed or flagged pending in the gaps section at the end.
 
 ### Existing kit state — what this process starts from
@@ -587,6 +595,8 @@ Coverage means: **Full** = a course prompt directly fills the field. **Partial**
 4. **No course prompt generates 10 backgrounds in one prompt against a locked system.** Acceptance test 1 is AUTHORED on top of the course prompt S8-P51 (10 brand-kit images).
 5. **Not yet installable — do not invoke until cleared:** short-form skill (no install source recorded); VidIQ MCP (no install source recorded); hyperframes (unverified whether it is a skill folder, a frame library, or both); excalidraw-diagram (spelling conflict in the extractions); find-skills (unclear what it is). Bio Writer, Video Editor Starter Kit, mograph-skill, HeyGen "yap - CCCC", and the $10k Masterclass Resources zip are Skool attachments with no public URL — download on the desktop.
 6. **frontend-design has no row in the 297-row skills table** — it is installed in the repo (`.claude/skills/frontend-design/`, invocable now) and arrived via anthropics/skills, but the sweep table never lists it as its own skill. It is cited nowhere in this doc as a table skill; use `/ui-ux-pro-max` for the picker job.
+
+7. **Skills that do not install as written (Dec 4 review):** Generate skill — missing, no verified source (the freeskills repo does not contain it). blog-writing — missing, its only recorded source is a repo that does not contain it. brand-voice, copywriter, content-creator — missing, generic names with many listings from different authors and no exact owner/repo in the table (the course page's bare-name install command leaves the pick to the registry). higgsfield skills — parked, needs a paid Higgsfield account and Higgsfield is already connected as a claude.ai connector. Consequence: voice.tone, voice.word_rules, voice.sentence_patterns and voice.structure lose their invocable skills — the verbatim prompts still carry those fields; the skill-invocation step for them has nothing to invoke until a verified source is named.
 
 ## Members-area UI — what a builder needs (the UI is built from this doc alone)
 
