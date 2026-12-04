@@ -4383,7 +4383,7 @@
 <script src="worker/flyout-map.mjs?v=2026111901"></script>
 <script src="shared/hub-rerun.js?v=202610091300"></script>
 <script src="shared/governance.js?v=2026102202"></script>
-<script src="shared/information-flow.js?v=2026111601"></script>
+<script src="shared/information-flow.js?v=2026120401"></script>
 <script>
 const WORKER_URL = "https://jolly-darkness-5dcc.trailnotes2026.workers.dev";
 
@@ -9818,7 +9818,7 @@ function hiPill() {
   pill.textContent = txt; pill.style.cssText = `position:fixed;right:16px;bottom:16px;z-index:1500;font-size:13px;font-weight:700;padding:10px 16px;border-radius:22px;border:1px solid ${bad ? '#f59e0b' : H.busy ? '#c084fc' : '#4ade80'};background:var(--surface);color:${bad ? '#f59e0b' : H.busy ? '#c084fc' : '#4ade80'};box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;max-width:calc(100vw - 32px);`;
 }
 // Asset Flow groups (operator 2026-11-09: "would be nice if the AF parent -> child asset relationships were presented for selection groups in that
-// modal") — each "Parent Asset" node of the Asset Flow graph (KV infoflow:table:assetflowgraph, read only) with the asset nodes it leads to (through
+// modal") — each "Parent Asset" node of the Asset Flow graph (worker/spec/asset-flow.json via getInfoFlowTable, read only) with the asset nodes it leads to (through
 // research steps such as "run" / "Clipping", never into another parent). Picking one fills the counts: the parent made a new Pillar, 1 of each child;
 // you change the numbers after. A graph name the Asset Types don't have yet is listed, not built.
 const HI_AF_LEGACY = { 'topical seo post': 'Topical - SEO Post', 'news seo · blog': 'Blog - SEO - News', 'newsletter premium': 'Newsletter paid', 'offer blog post': 'Offer – Content Hub',
@@ -14409,7 +14409,7 @@ function loadTabContentNow(name) {
   if (name === 'dev2') { restoreAllOutputTables(); }   // the review / interview flag strips were removed (2026-10-22) — interview flagging moves into the hub assets table
   if (name === 'dev2'      && !dev2Loaded)    { dev2Loaded    = true; ocApply(); loadDev2(); loadFlowTable('methods'); }
   if (name === 'informationFlow') loadInformationFlowTables();
-  if (name === 'assetFlow') window.AssetFlow.load();   // authority graph (operator 2026-11-11) — KV infoflow:table:assetflowgraph; read by the Hub asset modal + hub asset rows
+  if (name === 'assetFlow') window.AssetFlow.load();   // authority graph (operator 2026-11-11) — worker/spec/asset-flow.json since Dec 3, 2026 (save commits to the repo); read by the Hub asset modal + hub asset rows
   if (name === 'trades') {
     if (!tradesLoaded) { tradesLoaded = true; loadTrades(); loadWatchlist(); loadOrbPanel(); }
     startTradesAutoRefresh();

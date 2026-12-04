@@ -22,6 +22,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # worker/spec/ is the governing source (Dec 3, 2026 cutover) and ships inside this worker, so the deploy is
+      # blocked unless the spec passes (see worker/spec/README.md):
+      #   1. flow.json passes the Information Flow tab's own validator (shared/information-flow.js) with no problems,
+      #      and asset-flow.json has no problem beyond those recorded at the cutover;
+      #   2. every Notion property the worker names is listed in a worker/spec/schema/*.md file (or the cutover list);
+      #   3. the 12 hub Research records round-trip losslessly in the text formats schema/research.md declares
+      #      (the 2026-12-04 fixture; live from Notion when the optional SPEC_CHECK_NOTION_TOKEN secret is set).
+      - name: Spec checks
+        run: node scripts/spec/check-spec.cjs
+        env:
+          NOTION_TOKEN: ${{ secrets.SPEC_CHECK_NOTION_TOKEN }}
+
+      - name: Spec and governance tests
+        run: node --test tests/information-flow.test.cjs tests/spec-worker.test.cjs tests/governance-gate.test.cjs tests/governance-watcher.test.cjs
+
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

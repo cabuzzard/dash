@@ -1,0 +1,6 @@
+# worker/spec/ is the governing source. Keep its bytes exactly as committed on every checkout (no CRLF
+# conversion), so the sha256 the live worker reports (GET /spec) matches the file in the repo.
+worker/spec/flow.md -text
+worker/spec/flow.json -text
+worker/spec/asset-flow.json -text
+tests/fixtures/spec/*.json -text

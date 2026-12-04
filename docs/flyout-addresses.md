@@ -62,7 +62,7 @@ Every position in `map` carries `rules: [{ rule, limits?, source }]` and `contra
 
 | step | what it decides | where it lives |
 |---|---|---|
-| Asset Flow | the asset type, its parents and children (the authority) | KV `infoflow:table:assetflowgraph` (dash Asset Flow tab) |
+| Asset Flow | the asset type, its parents and children (the authority) | `worker/spec/asset-flow.json` in this repo (dash Asset Flow tab; its save commits the file) |
 | Method | the method the asset is written with | the asset's `Method` relation, else its type's method |
 | Current Methods row | the **contract** — one `Field — rule` line per field the writer fills | KV `infoflow:table:currentmethods` |
 | Writing Spec | the type's own field rules (+ limits) and the Base rules every type shares (committed rows only) | Notion 🧭 Writing Specs |

@@ -1,0 +1,8 @@
+{
+ "about": "Keys in the 12 hub Research records that docs/schemas does not declare, recorded at the cutover (2026-12-04), not fixed. Check 3 in scripts/spec/check-spec.cjs fails on any other undeclared key. See worker/spec/schema/research.md, Known gaps.",
+ "undeclaredKeys": {
+  "Visual Avoid": [
+   "rejected looks (hubs.design.json design.avoided)"
+  ]
+ }
+}

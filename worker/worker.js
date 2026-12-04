@@ -9,6 +9,10 @@ import {viewOf as hubStructureView} from './hub-structure-sync.mjs';
 import { NEWSLETTER_FIELDS, NEWSLETTER_DEPTHS, newsletterIssueType, newsletterDepth, newsletterSetting, newsletterSteering, newsletterSchema, newsletterBody, newsletterInPeriod, newsletterVerifyUrl } from './newsletter-methodology.mjs';
 import { MARKET_FORMS, memoryUrl, memoryKey, memoryPlan, marketFresh, marketGaps, marketStaleAfter, weeklySlot } from './digest-memory.mjs';
 import { DIGEST_MADE_STATES, DIGEST_DEPTHS, DIGEST_TARGET, DIGEST_THIN, DIGEST_CARRY_RUNS, DIGEST_PERIOD_DAYS, digestPeriod, refreshPeriodFlags, usedIds, recordState, advanceCarry, scopeTokens, relevantToScope, phraseHit, coreQueries, focusQueries, byTier } from './digest-records.mjs';
+// worker/spec/ — the governing source (Dec 3, 2026 cutover), bundled at deploy as wrangler Text modules (wrangler.toml rules).
+import SPEC_FLOW_JSON from './spec/flow.json';
+import SPEC_ASSET_FLOW_JSON from './spec/asset-flow.json';
+import SPEC_FLOW_MD from './spec/flow.md';
 const hubWriteScope = new AsyncLocalStorage();
 // Every Notion status mutation, including legacy generators and cron jobs, crosses this boundary.
 // The binding environment is immutable for a deployed isolate; hierarchy data is always read fresh.
@@ -1744,7 +1748,7 @@ async function briefStackAddOp(env, b, body) {
   const job = await stackJob(env, b); if (!job) throw new Error("This brief has no deploy stack (rebuild it from the report's deploy)");
   const K = "offerdeploy:job:" + job.id, sub = String(body.sub || "options");
   const rows = writingRows(await writingMethodsTable(env).catch(() => ({ columns: [], rows: [] })));
-  const af = (await env.TRADES.get("infoflow:table:assetflowgraph", "json").catch(() => null)) || { rows: [] };
+  const af = specTable("assetflowgraph") || { rows: [] };   // worker/spec/asset-flow.json, the deployed copy
   const have = new Set([...job.steps.filter(s => s.op === "create").map(s => ivNorm(s.type)), ...(job.addTypes || []).map(a => ivNorm(a.type))]);
   const opts = af.rows.filter(r => r.cells && r.cells.kind === "node").map(r => String(r.cells.label || "")).filter(l => l && !have.has(ivNorm(l)) && (ivNorm(l) === ivNorm("Single Post Video Short") || cmRowFor(rows, l)))
     .filter((l, i, A) => A.indexOf(l) === i).sort();
@@ -1798,7 +1802,7 @@ async function impSaveFields(invoke, id, f) { const r = await invoke({ action: "
   if (!r || r.error) throw new Error("fields not saved: " + ((r && r.error) || "no response")); return r; }
 async function impTypes(env) {   // AF types that have a writing contract (name → contract)
   const rows = writingRows(await writingMethodsTable(env).catch(() => ({ columns: [], rows: [] })));
-  const af = (await env.TRADES.get("infoflow:table:assetflowgraph", "json").catch(() => null)) || { rows: [] };
+  const af = specTable("assetflowgraph") || { rows: [] };   // worker/spec/asset-flow.json, the deployed copy
   return af.rows.filter(r => r.cells && r.cells.kind === "node").map(r => String(r.cells.label || "")).filter((l, i, A) => l && A.indexOf(l) === i)
     .map(l => { const row = cmRowFor(rows, l); return row ? { type: l, row: row.name, contract: parseWritingContract(row.contractText).map(f => ({ name: f.name, rule: f.rule })) } : null; }).filter(Boolean);
 }
@@ -1850,18 +1854,28 @@ TYPES (name → contract fields):\n${T.map(t => `- ${t.type}: ${t.contract.map(f
 }
 const impView = P => ({ id: P.id, at: P.at, decision: P.decision, type: P.type, kind: P.kind, group: P.group || "", label: P.label || "", confidence: P.confidence, reason: P.reason, map: P.map, contract: P.contract,
   newType: P.newType, n: P.items.length, made: Object.keys(P.made || {}).length, warnings: P.warnings, status: P.status, name: P.name, direction: P.direction, hint: P.hint, missing: (P.map || []).filter(m => m.transform === "missing").map(m => m.field), failed: P.failed || [] });
-// approve a NEW type: Asset Flow node (backup first, additive) + a Current Methods row with its contract
+// approve a NEW type: Asset Flow node (additive) + a Current Methods row with its contract. The Asset Flow is spec
+// (worker/spec/asset-flow.json): the node and its edge are committed to the repo, where git history is the backup, and the
+// commit redeploys the worker — so it waits while a design build runs. Until the redeploy lands, the type checks at create
+// time (assetFlowTypes) find it in the repo's latest copy.
 async function impCreateType(env, P) {
   const nt = P.newType || {}, label = String(nt.label || P.type).trim().slice(0, 80); if (!label) throw new Error("The new type has no name");
-  const AFK = "infoflow:table:assetflowgraph", af = await env.TRADES.get(AFK, "json"); if (!af || !Array.isArray(af.rows)) throw new Error("Asset Flow unavailable");
-  if (!af.rows.some(r => r.cells && r.cells.kind === "node" && ivNorm(r.cells.label) === ivNorm(label))) {
-    await env.TRADES.put(AFK + ":backup:" + Date.now().toString(36), JSON.stringify(af), { expirationTtl: 180 * 86400 });
-    const par = af.rows.find(r => r.cells && r.cells.kind === "node" && ivNorm(r.cells.label) === ivNorm(nt.parentType || "")), wb = af.rows.find(r => r.cells && r.cells.kind === "node" && r.cells.label === "Writer Brief");
-    const nid = "n" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), x = Number((par && par.cells.x) || 1100) + 220, y = Number((par && par.cells.y) || 1700) + 80;
-    af.rows.push({ id: nid, cells: { kind: "node", label, role: (par && par.cells.role) || "Free Published Asset", interview: "None", x: String(x), y: String(y),
-      notes: `Created by the writer brief importer (${new Date().toISOString().slice(0, 10)}, operator-approved): ${String(nt.purpose || "").slice(0, 600)}${nt.parentType ? "\nNearest type: " + nt.parentType : ""}` } });
-    if (wb) af.rows.push({ id: "e-brief-imp-" + nid.slice(1, 9), cells: { kind: "edge", source: wb.id, target: nid, relation: "routes", condition: "a writer brief paste-back the importer mapped to this type", description: "Writer brief importer (operator-approved new type)" } });
-    af.at = Date.now(); await env.TRADES.put(AFK, JSON.stringify(af)); }
+  const hasType = af => af.rows.some(r => r.cells && r.cells.kind === "node" && ivNorm(r.cells.label) === ivNorm(label));
+  const latest = await specLatest(env, "assetflowgraph");
+  if (latest.error) throw new Error("Asset Flow unavailable: " + latest.error);
+  if (!hasType(latest.table)) {
+    const busy = await designBuildRunning(env);
+    if (busy) throw new Error(`A design build is running (campaign ${busy}). Approving a new type commits the Asset Flow and redeploys the worker, which would stop that build — approve again once it finishes.`);
+    await specRepoCommit(env, "assetflowgraph", af => {
+      if (!af || !Array.isArray(af.rows)) throw new Error("Asset Flow unavailable");
+      if (hasType(af)) return null;   // added in the meantime
+      const par = af.rows.find(r => r.cells && r.cells.kind === "node" && ivNorm(r.cells.label) === ivNorm(nt.parentType || "")), wb = af.rows.find(r => r.cells && r.cells.kind === "node" && r.cells.label === "Writer Brief");
+      const nid = "n" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), x = Number((par && par.cells.x) || 1100) + 220, y = Number((par && par.cells.y) || 1700) + 80;
+      af.rows.push({ id: nid, cells: { kind: "node", label, role: (par && par.cells.role) || "Free Published Asset", interview: "None", x: String(x), y: String(y),
+        notes: `Created by the writer brief importer (${new Date().toISOString().slice(0, 10)}, operator-approved): ${String(nt.purpose || "").slice(0, 600)}${nt.parentType ? "\nNearest type: " + nt.parentType : ""}` } });
+      if (wb) af.rows.push({ id: "e-brief-imp-" + nid.slice(1, 9), cells: { kind: "edge", source: wb.id, target: nid, relation: "routes", condition: "a writer brief paste-back the importer mapped to this type", description: "Writer brief importer (operator-approved new type)" } });
+      af.at = Date.now(); return af;
+    }, `Asset Flow: add type "${label}" (writer brief importer, operator-approved)`); }
   const CMK = "infoflow:table:currentmethods", cm = await env.TRADES.get(CMK, "json"); if (!cm || !Array.isArray(cm.rows)) throw new Error("Current Methods unavailable");
   const cc = (cm.columns.find(c => ivNorm(c.name) === "contract") || {}).id || "cwcontract01";
   if (!cm.rows.some(r => ivNorm(r.cells.cname01 || "") === ivNorm(label))) {
@@ -4183,7 +4197,7 @@ async function flyoutRules(env, kind, pageId) {
   const m = await writingMethod(env, page).catch(e => ({ reason: e.message || String(e), contract: [] }));
   let af = null;
   try {
-    const flow = await env.TRADES.get("infoflow:table:assetflowgraph", "json"), rows = (flow && flow.rows) || [];
+    const flow = specTable("assetflowgraph"), rows = (flow && flow.rows) || [];   // worker/spec/asset-flow.json, the deployed copy
     const nodes = new Map(rows.filter(r => r.cells?.kind === "node").map(r => [r.id, r.cells])), edges = rows.filter(r => r.cells?.kind === "edge");
     const names = [type, ASSET_TYPE_RENAMES[type] || "", (typeof ASSET_TYPE_KEYS !== "undefined" && ASSET_TYPE_KEYS[type]) || ""].filter(Boolean).map(ivNorm);
     const hit = [...nodes].find(([, c]) => names.includes(ivNorm(c.label)));
@@ -6504,7 +6518,8 @@ function json(data, status = 200) {
 
 // ── Governing information flow ─────────────────────────────────────────────
 // The accepted Information Flow graph (edited in the dash's Information Flow
-// tab, stored as a packed table in KV) is the tool's governing document.
+// tab, stored as a packed table in worker/spec/flow.json — see the Spec block
+// below) is the tool's governing document.
 // These helpers let the worker READ it: unpack the packed table into a graph
 // and compile a structural digest (forms, relations, requirements) that any
 // modal, script, or agent session can consult via the getGoverningFlow
@@ -6523,10 +6538,109 @@ function unpackInfoFlow(t) {
   return g;
 }
 
+// ── Spec (worker/spec/) — the one top since the Dec 3, 2026 cutover ─────────
+// flow.md is the Information Flow Contract (prose), flow.json the Information Flow graph, asset-flow.json the Asset
+// Flow graph; worker/spec/schema/*.md say how each Notion database is read and written. The three files ship inside
+// this worker (bundled at deploy), so every read here is of the deployed copy: never KV, never the frozen Notion page.
+// On conflict the graph (flow.json) wins, then the Contract (flow.md), then method writing specs, the Methods DB and
+// the Registry. Consult in this order: the Contract, then the graph, then the writing spec.
+// Changes go through the repo. The tabs' save commits worker/spec/<file> (dash PIN login; the Information Flow graph
+// also needs the governance unlock), and that commit redeploys this worker (.github/workflows/deploy-worker.yml).
+const SPEC = {
+  informationflowgraph: { path: "worker/spec/flow.json", text: SPEC_FLOW_JSON, label: "Information Flow" },
+  assetflowgraph: { path: "worker/spec/asset-flow.json", text: SPEC_ASSET_FLOW_JSON, label: "Asset Flow" },
+};
+const SPEC_REPO = "cabuzzard/dash", SPEC_BRANCH = "main";
+function specTable(name) { const s = SPEC[name]; return s ? JSON.parse(s.text) : null; }   // the deployed copy; a fresh object per call
+function specGh(env) { const GT = (env.GITHUB_TOKEN || "").trim(); return GT ? { Authorization: "Bearer " + GT, Accept: "application/vnd.github+json", "User-Agent": "dash-worker" } : null; }
+async function specRepoRead(env, name) {   // the repo's latest commit of a spec file → { text, sha }
+  const s = SPEC[name], gh = specGh(env); if (!s || !gh) throw new Error("GITHUB_TOKEN not set — the repo copy of the spec can't be read");
+  const r = await fetch(`https://api.github.com/repos/${SPEC_REPO}/contents/${s.path}?ref=${SPEC_BRANCH}`, { headers: gh });
+  if (!r.ok) throw new Error(`could not read ${s.path} from the repo (${r.status})`);
+  const j = await r.json();
+  return { text: new TextDecoder().decode(Uint8Array.from(atob(String(j.content || "").replace(/\n/g, "")), c => c.charCodeAt(0))), sha: j.sha };
+}
+let SPEC_LATEST = {};   // name → { at, value }: this isolate's newest repo read or commit
+// What the tab shows and saves against: the repo's latest copy, which runs ahead of the deployed one for the minutes
+// between a save and its redeploy. Falls back to the deployed copy when the repo can't be read.
+async function specLatest(env, name) {
+  const s = SPEC[name]; if (!s) return null;
+  let value = { table: JSON.parse(s.text), source: "deployed" };
+  try { const r = await specRepoRead(env, name); value = { table: JSON.parse(r.text), source: r.text === s.text ? "repo = deployed" : "repo (redeploy pending)" }; } catch (e) { value.error = e.message; }
+  const mine = SPEC_LATEST[name], ms = t => typeof t === "number" ? t : Date.parse(t || 0) || 0;   // `at` is ms in flow.json, an ISO string in asset-flow.json
+  if (mine && ms(mine.value.table.at) > ms(value.table.at)) return mine.value;   // a commit from this isolate that the repo read may not show yet
+  SPEC_LATEST[name] = { at: Date.now(), value };
+  return value;
+}
+// Commit a spec table: change(the repo's latest table) → the next table, written with the sha it was read at, so a
+// commit made in between fails instead of being overwritten. The commit redeploys the worker.
+async function specRepoCommit(env, name, change, message) {
+  const s = SPEC[name]; if (!s) throw new Error("not a spec table: " + name);
+  const gh = specGh(env); if (!gh) throw new Error("GITHUB_TOKEN not set — the spec can't be saved to the repo");
+  const cur = await specRepoRead(env, name), next = change(JSON.parse(cur.text));
+  if (next == null) return { commit: "", path: s.path, unchanged: true };   // change() found nothing to do
+  const bytes = new TextEncoder().encode(JSON.stringify(next));
+  let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  const r = await fetch(`https://api.github.com/repos/${SPEC_REPO}/contents/${s.path}`, { method: "PUT", headers: { ...gh, "Content-Type": "application/json" },
+    body: JSON.stringify({ message, content: btoa(bin), sha: cur.sha, branch: SPEC_BRANCH }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(r.status === 409 || r.status === 422 ? "the repo copy changed while saving — reload the tab and save again" : (j.message || "commit failed (" + r.status + ")"));
+  SPEC_LATEST[name] = { at: Date.now(), value: { table: next, source: "repo (redeploy pending)" } };
+  return { commit: (j.commit && j.commit.sha) || "", path: s.path };
+}
+// Same rule as the ⏱ Cron flyout (cronRunningNow): a design:job:<cid> marked running in the last 30 minutes. A spec
+// save redeploys the worker, which would kill that build, so saves wait for it.
+async function designBuildRunning(env) {
+  const l = await env.TRADES.list({ prefix: "design:job:" }).catch(() => ({ keys: [] }));
+  for (const k of (l.keys || []).slice(0, 80)) {
+    const v = await env.TRADES.get(k.name, "json").catch(() => null), t = v && (typeof v.at === "number" ? v.at : Date.parse(v.at || 0));
+    if (v && v.status === "running" && t && Date.now() - t < 30 * 60000) return k.name.slice(11);
+  }
+  return null;
+}
+// Asset node labels of the Asset Flow (role mentions "asset"). When none of `want` is in the deployed copy, the repo's
+// latest is consulted too: a type approved in the writer brief importer is usable before its redeploy finishes.
+async function assetFlowTypes(env, want = []) {
+  const labels = t => ((t && t.rows) || []).filter(r => r.cells?.kind === "node" && /asset/i.test(r.cells?.role || "")).map(r => String(r.cells.label || "").trim()).filter(Boolean);
+  const out = labels(specTable("assetflowgraph")), w = want.filter(Boolean).map(cpcNorm);
+  if (!w.length || out.some(x => w.includes(cpcNorm(x)))) return out;
+  const latest = await specLatest(env, "assetflowgraph").catch(() => null);
+  return latest ? [...new Set([...out, ...labels(latest.table)])] : out;
+}
+// The Contract for prompts that need to know where a piece of information sits in the pipeline (link-mining usefulness
+// scoring, the hub design brief prompt, link knowledge integration). Not an authority read: a fixed verbatim excerpt of the
+// deployed flow.md — the precedence rule, then each stage's heading, opening paragraph and "Sets:" line — tags stripped.
+let SPEC_FLOW_EXCERPT = null;
+function specFlowExcerpt() {
+  if (SPEC_FLOW_EXCERPT) return SPEC_FLOW_EXCERPT;
+  const md = SPEC_FLOW_MD, strip = t => t.replace(/<[^>]+>/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  const parts = [], prec = md.indexOf("<b>Precedence Rule</b>");
+  if (prec >= 0) parts.push(strip(md.slice(prec, md.indexOf("</callout>", prec))));
+  const heads = [...md.matchAll(/^Stage \d[^\n]*$/gm)];
+  heads.forEach((m, i) => {
+    const next = i + 1 < heads.length ? heads[i + 1].index : md.indexOf("\n## ", m.index), block = md.slice(m.index, next < 0 ? md.length : next);
+    const first = (block.split(/\n\s*\n/)[1] || "").trim(), sets = (block.match(/^<b>Sets:<\/b>[^\n]*/m) || [""])[0];
+    parts.push(strip([m[0], first, sets].filter(Boolean).join("\n")));
+  });
+  SPEC_FLOW_EXCERPT = "INFORMATION FLOW CONTRACT — excerpt of worker/spec/flow.md (the precedence rule; each stage's opening and what it sets). On conflict the graph, worker/spec/flow.json, wins.\n\n" + parts.join("\n\n");
+  return SPEC_FLOW_EXCERPT;
+}
+// Public and read-only (GET /spec): which spec this worker runs — sha256 of each bundled file, to compare with the repo.
+async function specManifest() {
+  const enc = t => new TextEncoder().encode(t), hex = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", enc(t)))].map(x => x.toString(16).padStart(2, "0")).join("");
+  const at = t => { try { return new Date(JSON.parse(t).at).toISOString(); } catch (e) { return null; } };
+  return { spec: "worker/spec", files: {
+    "flow.md": { sha256: await hex(SPEC_FLOW_MD), bytes: enc(SPEC_FLOW_MD).length },
+    "flow.json": { sha256: await hex(SPEC_FLOW_JSON), bytes: enc(SPEC_FLOW_JSON).length, savedAt: at(SPEC_FLOW_JSON) },
+    "asset-flow.json": { sha256: await hex(SPEC_ASSET_FLOW_JSON), bytes: enc(SPEC_ASSET_FLOW_JSON).length, savedAt: at(SPEC_ASSET_FLOW_JSON) } } };
+}
+
 // Governance unlocks are purpose-bound and never accepted as ordinary dashboard sessions.
 // Only the governing graph is code-locked. Current Methods (the method → asset worksheet) is operator-unlocked for good
 // (2026-10-22: "unlock the worksheet permanently" — Claude maintains it).
-const GOVERNANCE_TABLES = new Set(['infoflow:table:informationflowgraph']);
+// Table NAMES as saveInfoFlowTable receives them. The Information Flow graph is worker/spec/flow.json since the Dec 3, 2026
+// cutover: its save commits to the repo (SPEC, specRepoCommit) behind this unlock.
+const GOVERNANCE_TABLES = new Set(['informationflowgraph']);
 const GOVERNANCE_TTL = 15 * 60 * 1000;
 let governanceLogQueue = Promise.resolve();
 async function governanceHash(value) {
@@ -6567,16 +6681,18 @@ async function governanceHold(env, tableKey, payload, reason='governance_locked'
 }
 
 // Daily governance detection uses zero model calls and never mutates the observed stores.
+// Observed: the Graph and the Contract as this worker runs them (worker/spec/flow.json and flow.md, bundled at deploy — the
+// same bytes the KV graph held before the Dec 3, 2026 cutover, so the hash carries over), the Current Methods worksheet (KV),
+// and the edit times of the frozen Notion Contract page (any edit there is worth seeing) and the Methods database.
 async function governanceSnapshot(env) {
-  const keys=['infoflow:table:informationflowgraph','infoflow:table:currentmethods'];
-  const raw=await Promise.all(keys.map(k=>env.TRADES.get(k)));
+  const raw=[SPEC_FLOW_JSON,await env.TRADES.get('infoflow:table:currentmethods')];
   if(raw.some(x=>!x))throw new Error('Governance table unavailable');
   const graph=unpackInfoFlow(JSON.parse(raw[0])),table=JSON.parse(raw[1]);
   if(!graph||!Array.isArray(table.rows))throw new Error('Governance table malformed');
   const hdr={Authorization:'Bearer '+String(env.NOTION_TOKEN||'').trim(),'Notion-Version':NOTION_VERSION};
   const urls=['https://api.notion.com/v1/pages/3c21f7d3-a4bb-8111-9dff-ef23153e97d7','https://api.notion.com/v1/databases/'+METHODS_DB];
   const records=await Promise.all(urls.map(async url=>{const r=await fetch(url,{headers:hdr});const d=await r.json();if(!r.ok||!d.last_edited_time)throw new Error(d.message||'Governance Notion metadata unavailable');return d;}));
-  return {at:new Date().toISOString(),graph:{hash:await governanceHash(raw[0]),nodes:graph.nodes.length,edges:graph.edges.length},
+  return {at:new Date().toISOString(),graph:{hash:await governanceHash(raw[0]),nodes:graph.nodes.length,edges:graph.edges.length},contract:{hash:await governanceHash(SPEC_FLOW_MD)},
     currentMethods:{hash:await governanceHash(raw[1]),rows:table.rows.length,methods:Object.fromEntries(writingRows(table).map(r=>[r.name,{hasContract:!!r.contractText.trim(),hasInputs:!!r.inputs.trim(),mapped:r.mapped}]))},
     contractPageEditedAt:records[0].last_edited_time,methodsDataSourceEditedAt:records[1].last_edited_time};
 }
@@ -6584,6 +6700,7 @@ function governanceDiff(baseline,snapshot) {
   const changes=[];
   for(const [key,label] of [['nodes','nodes'],['edges','edges']])if(baseline.graph[key]!==snapshot.graph[key])changes.push('Graph: '+baseline.graph[key]+' -> '+snapshot.graph[key]+' '+label);
   if(baseline.graph.hash!==snapshot.graph.hash&&!changes.length)changes.push('Graph content changed (node and edge counts unchanged)');
+  if(baseline.contract&&snapshot.contract&&baseline.contract.hash!==snapshot.contract.hash)changes.push('Contract changed (worker/spec/flow.md)');   // baselines approved before the cutover carry no Contract hash
   const b=baseline.currentMethods,n=snapshot.currentMethods,start=changes.length;
   if(b.rows!==n.rows)changes.push('Current Methods: '+b.rows+' -> '+n.rows+' rows');
   for(const name of new Set([...Object.keys(b.methods),...Object.keys(n.methods)])){
@@ -6592,7 +6709,7 @@ function governanceDiff(baseline,snapshot) {
     for(const k of ['hasContract','hasInputs','mapped'])if(old[k]!==now[k])changes.push('Current Methods: '+name+' '+k+' '+String(old[k]||'(empty)')+' -> '+String(now[k]||'(empty)'));
   }
   if(b.hash!==n.hash&&changes.length===start)changes.push('Current Methods content changed (row count and mapping summary unchanged)');
-  for(const [key,label] of [['contractPageEditedAt','Contract page edited'],['methodsDataSourceEditedAt','Methods data source edited']])if(baseline[key]!==snapshot[key])changes.push(label+' '+baseline[key]+' -> '+snapshot[key]);
+  for(const [key,label] of [['contractPageEditedAt','Contract page edited (frozen Notion copy)'],['methodsDataSourceEditedAt','Methods data source edited']])if(baseline[key]!==snapshot[key])changes.push(label+' '+baseline[key]+' -> '+snapshot[key]);
   return {status:changes.length?'changed':'match',changes,at:snapshot.at};
 }
 async function runGovernanceWatcher(env,seedIfMissing=false) {
@@ -6616,8 +6733,7 @@ let GOVERNING_FLOW_CACHE = null; // { at, data } — isolate-lifetime, 60s TTL
 async function governingFlow(env) {
   const now = Date.now();
   if (GOVERNING_FLOW_CACHE && now - GOVERNING_FLOW_CACHE.at < 60000) return GOVERNING_FLOW_CACHE.data;
-  let table = null;
-  try { table = await env.TRADES.get("infoflow:table:informationflowgraph", "json"); } catch (e) {}
+  const table = specTable("informationflowgraph");   // worker/spec/flow.json, the deployed copy
   const graph = unpackInfoFlow(table);
   if (!graph) throw new Error("Governing flow graph is not available.");
   const labels = {}; graph.nodes.forEach(n => { labels[n.id] = n.label; });
@@ -6628,7 +6744,7 @@ async function governingFlow(env) {
     requirements: graph.edges.filter(e => ["requires written parent", "requires interview", "requires completion"].includes(e.kind))
       .map(e => ({ target: labels[e.target] || e.target, requires: e.kind, source: labels[e.source] || e.source })),
   };
-  const data = { version: graph.version || 1, savedAt: (table && table.at) || null, graph, digest };
+  const data = { version: graph.version || 1, savedAt: (table && table.at) || null, source: SPEC.informationflowgraph.path, graph, digest };
   GOVERNING_FLOW_CACHE = { at: now, data };
   return data;
 }
@@ -16847,60 +16963,14 @@ async function getLinkMiningCaps(hdr) {
 }
 
 // ═══ Information Flow contract (shared pipeline context) ════════════════
-// "🗺️ Pipeline — Information Flow Contract" (Notion page under 🏠 Home) is
-// the single source of truth for how anything moves through this app: the
-// Stage cascade Idea → Campaign Research → Product Research → Strategy →
-// Title → Method → Asset → Publish, and the precedence rule (each stage
-// inherits everything upstream, then stays concurrent or diverges on
-// purpose to fit a tighter niche). Any cron/script that has to reason
-// about "where does this fit, how useful is it" grounds itself here via
-// getInformationFlowContext(env). The page is large and rarely changes, so
-// a distilled copy is cached in KV (env.TRADES) for ~7 days; a hand-written
-// fallback covers a cold cache with no API key / Notion reachability.
-const INFO_FLOW_PAGE_ID = "3c21f7d3a4bb81119dffef23153e97d7";
-const INFO_FLOW_KV_KEY  = "infoflow:context:v1";
-const INFO_FLOW_TTL_MS  = 7 * 24 * 60 * 60 * 1000;
-const INFO_FLOW_FALLBACK = `PIPELINE STAGE CASCADE — each stage inherits everything upstream, then either stays concurrent with it or diverges ON PURPOSE to fit a tighter niche (divergence is deliberate, never an accident of not knowing what came before):
-0. Idea — a raw campaign / product / content seed, not yet researched.
-1. Campaign Research — the campaign's Statement / Unique Opportunity / Key Message / Target Audience / Pain Points / Keywords. Governs everything downstream.
-2. Product Research — one positioning record per product: Customer / Niche / Pain Points / Emotions / Solution / Benefits / Unique Opportunity / Transformation / Offer Structure / Proof Points / Objections.
-3. Strategy — packages Campaign + Product research into a sequenced grouping of Titles aimed at ONE product (Growth Strategy + Strategy Slots; each slot carries a Platform and a Post Type). A product can hold several parallel Growth Strategies. The fixed viewing/organizing hierarchy is: Product Stack → Product → Strategy (name) → Platform → Arc/Group → Slot. Platform comes BEFORE Arc: an arc (a theme / "grouping") whose slots span platforms appears under each of those platform headers with its slice of slots — the arc is the cross-platform relator, sequence orders the slots within it.
-4. Title — one publishable piece, with a Pillar Content body composed from Research + Strategy.
-5. Method — the repeatable platform / format mechanics a Title is produced through (chosen at title / asset time, never baked into a slot).
-6. Asset — the finished, method-shaped deliverable (carousel, text video, SEO post, offer, listing…), produced through the ONE information flow and cleared against the ONE quality bar: it must still speak in the customer's own voice.
-7. Publish — the asset goes live on a platform via a Login; tracking / outreach / onboarding follow.
-Reference libraries that feed the cascade without being a stage: Tools (software stack), Post Types (content descriptors), Method Ideas, Podcast Ideas, Trading Strategies, Creators.`;
-
+// Prompts that need to know where a piece of information sits in the pipeline (link-mining usefulness scoring, the hub
+// design brief prompt, link knowledge integration) get the Contract through getInformationFlowContext(env). Since the
+// Dec 3, 2026 cutover the Contract is worker/spec/flow.md, bundled with this worker: this returns a fixed verbatim excerpt
+// of it (specFlowExcerpt — the precedence rule, the opening of each stage, the entities' rules and authority). No Notion
+// read, no KV cache, no model distillation. It is context for those prompts, not an authority read: rules come from the
+// graph (governingFlow) and the method writing specs.
 async function getInformationFlowContext(env) {
-  try {
-    const cached = await env.TRADES.get(INFO_FLOW_KV_KEY, "json");
-    if (cached?.text && (Date.now() - (cached.fetchedAt || 0)) < INFO_FLOW_TTL_MS) return cached.text;
-  } catch { /* fall through and rebuild */ }
-
-  let text = "";
-  try {
-    NOTION_TOKEN = (env.NOTION_TOKEN || "").trim();
-    const hdr = { "Authorization": `Bearer ${NOTION_TOKEN}`, "Notion-Version": NOTION_VERSION };
-    const raw = await extractBlocksTextRecursive(hdr, INFO_FLOW_PAGE_ID).catch(() => "");
-    if (raw && raw.trim().length > 500) {
-      if (env.ANTHROPIC_API_KEY) {
-        const prompt = `Distill the following "Information Flow Contract" for a content-ops app into a tight reference (max ~600 words) that another script will use to judge where a piece of information fits in the pipeline and how useful it is. KEEP: the ordered Stage cascade (0-7) and what each stage owns / sets / inherits, the precedence-and-divergence rule, and the named reference libraries that feed the cascade. DROP: process notes, meeting / dialogue callouts, modal inventories, open questions, anything about rebuild-vs-refactor. Output only the distilled reference, no preamble.\n\n"""\n${raw.slice(0, 60000)}\n"""`;
-        const r = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-          body: JSON.stringify({ model: "claude-haiku-4-5-20251001", max_tokens: 1400, messages: [{ role: "user", content: prompt }] }),
-        });
-        const d = await r.json().catch(() => ({}));
-        if (r.ok) text = (d.content?.[0]?.text || "").trim();
-        else console.error("infoflow distill:", d.error?.message);
-      }
-      if (!text) text = raw.slice(0, 6000); // undistilled slice if no API key / distill failed
-    }
-  } catch (e) { console.error("infoflow fetch:", e.message); }
-
-  if (!text) text = INFO_FLOW_FALLBACK;
-  try { await env.TRADES.put(INFO_FLOW_KV_KEY, JSON.stringify({ text, fetchedAt: Date.now() }), { expirationTtl: 60 * 60 * 24 * 14 }); } catch { /* cache write best-effort */ }
-  return text;
+  return specFlowExcerpt();
 }
 
 // ═══ Nightly link-mining pipeline ═════════════════════════════════════
@@ -21670,6 +21740,8 @@ export default {
           },
         });
       }
+      // GET /spec — public, read-only: the sha256 of each worker/spec/ file this deployment runs, to compare with the repo
+      if (url.pathname === "/spec") return new Response(JSON.stringify(await specManifest()), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" } });
       if (url.pathname === "/ping-claude") {
         const testResp = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST",
@@ -23148,9 +23220,8 @@ export default {
           if (!/^[0-9a-f]{32}$/i.test(tid) || !/^[0-9a-f]{32}$/i.test(cid)) return json({ error: "titleId and campaignId required" }, 400);
           const bad = initiativeNameBad(init); if (bad) return json({ error: bad }, 400);
           if (dir.length > WRITER_DIRECTIONS_MAX) return json({ error: "Writer directions are at most " + WRITER_DIRECTIONS_MAX + " characters" }, 400);
-          const types = await cpcTypeOptions(), flowIB = await env.TRADES.get("infoflow:table:assetflowgraph", "json").catch(() => null);
-          const flowTypesIB = ((flowIB && flowIB.rows) || []).filter(r => r.cells?.kind === "node" && /asset/i.test(r.cells?.role || "")).map(r => String(r.cells.label || "").trim()).filter(Boolean);
-          const type = types.find(x => cpcNorm(x) === cpcNorm(body.assetType || "")) || flowTypesIB.find(x => cpcNorm(x) === cpcNorm(body.assetType || ""));   // an Asset Flow type not yet in Notion (2026-11-24)
+          const types = await cpcTypeOptions();
+          const type = types.find(x => cpcNorm(x) === cpcNorm(body.assetType || "")) || (await assetFlowTypes(env, [body.assetType || ""])).find(x => cpcNorm(x) === cpcNorm(body.assetType || ""));   // an Asset Flow type not yet in Notion (2026-11-24); worker/spec/asset-flow.json
           if (!type) return json({ error: `"${body.assetType || "(blank)"}" is neither an Asset Type option in Notion nor an Asset Flow type` }, 400);
           await initiativeEnsureProp(env); await writerDirectionsEnsureProp(env);
           const assetTitle = String(body.assetTitle || "").trim().slice(0, 300) || type;
@@ -23176,9 +23247,8 @@ export default {
           if (!key) return json({ error: "every post needs a key" }, 400);
           // the type is a Notion Asset Type option OR a node of the Asset Flow graph (the authority, 2026-11-11) — a graph type not yet in
           // Notion becomes an option on its first create (Notion adds a select option when a page uses it)
-          const types = await cpcTypeOptions(), flow = await env.TRADES.get("infoflow:table:assetflowgraph", "json").catch(() => null);
-          const flowTypes = ((flow && flow.rows) || []).filter(r => r.cells?.kind === "node" && /asset/i.test(r.cells?.role || "")).map(r => String(r.cells.label || "").trim()).filter(Boolean);
-          const tw = [body.assetType || "", ASSET_TYPE_RENAMES[body.assetType] || "", ASSET_TYPE_KEYS[body.assetType] || ""].filter(Boolean).map(cpcNorm), type = types.find(x => tw.includes(cpcNorm(x))) || flowTypes.find(x => tw.includes(cpcNorm(x)));
+          const types = await cpcTypeOptions(), want = [body.assetType || "", ASSET_TYPE_RENAMES[body.assetType] || "", ASSET_TYPE_KEYS[body.assetType] || ""].filter(Boolean), tw = want.map(cpcNorm);
+          const type = types.find(x => tw.includes(cpcNorm(x))) || (await assetFlowTypes(env, want)).find(x => tw.includes(cpcNorm(x)));   // worker/spec/asset-flow.json
           if (!type) return json({ error: `"${body.assetType || "(blank)"}" is neither an Asset Type option in Notion nor an asset node of the Asset Flow` }, 400);
           const kk = "import:key:" + tid + ":" + key, had = await env.TRADES.get(kk);
           if (had) { const pg = await getPage(had).catch(() => null); if (pg && !pg.archived && !pg.in_trash) return json({ ok: true, existing: true, assetId: had, images: (pg.properties?.Images?.files || []).length }); }   // images: a re-import adds a missing thumbnail (2026-11-11)
@@ -31599,7 +31669,11 @@ End with: "No people, no text, no letters, no logos, no watermarks."`;
       if (body.action === "getInfoFlowTable") {
         if (!await verifyToken(body.token, HMAC_SECRET)) return json({ error: "Unauthorized" }, 401);
         // body.name picks a separate table (e.g. "newflow"); no name = the original Flow table
-        const fkey = body.name ? "infoflow:table:" + String(body.name).replace(/[^a-z0-9-]/gi, "").slice(0, 40) : "infoflow:table:v1";
+        const tname = body.name ? String(body.name).replace(/[^a-z0-9-]/gi, "").slice(0, 40) : "";
+        // worker/spec/ tables (Information Flow, Asset Flow): the repo's latest commit, so the tab edits and saves against
+        // what is in the repo even while a save's redeploy is pending; the worker itself runs the deployed copy (specTable)
+        if (SPEC[tname]) { const L = await specLatest(env, tname); return json({ success: true, table: L.table, spec: { path: SPEC[tname].path, source: L.source, ...(L.error ? { readError: L.error } : {}) } }); }
+        const fkey = tname ? "infoflow:table:" + tname : "infoflow:table:v1";
         let t = null; try { t = body.name === "currentmethods" ? await writingMethodsTable(env) : await env.TRADES.get(fkey, "json"); } catch (e) { if(body.name === "currentmethods")throw e; }
         return json({ success: true, table: t || { columns: [{ id: "c1", name: "Stage" }, { id: "c2", name: "Input" }, { id: "c3", name: "Output" }], rows: [{ id: "r1", cells: {} }] } });
       }
@@ -31640,10 +31714,11 @@ End with: "No people, no text, no letters, no logos, no watermarks."`;
       }
       if (body.action === "saveInfoFlowTable") {
         if (!await verifyToken(body.token, HMAC_SECRET)) return json({ error: "Unauthorized" }, 401);
-        const governanceKey = body.name ? "infoflow:table:" + String(body.name).replace(/[^a-z0-9-]/gi, "").slice(0, 40) : "infoflow:table:v1";
+        const tname = body.name ? String(body.name).replace(/[^a-z0-9-]/gi, "").slice(0, 40) : "";
+        const governanceKey = tname ? "infoflow:table:" + tname : "infoflow:table:v1";
         if (governanceKey === CPLAN_KEY) return json({ error: "Content Plan — All Assets saves cell by cell now (updateContentPlan) — reload the dash tab", reason: "use_updateContentPlan" }, 409);
-        if (GOVERNANCE_TABLES.has(governanceKey) && !await governanceValid(env, body.governanceUnlock)) {
-          await governanceHold(env,governanceKey,body.table);
+        if (GOVERNANCE_TABLES.has(tname) && !await governanceValid(env, body.governanceUnlock)) {
+          await governanceHold(env,SPEC[tname]?SPEC[tname].path:governanceKey,body.table);
           return json({error:'Unlock governance before saving this table.',reason:'governance_locked'},403);
         }
         const t = body.table || {};
@@ -31653,9 +31728,20 @@ End with: "No people, no text, no letters, no logos, no watermarks."`;
           const cells = {}; Object.entries(r?.cells || {}).forEach(([k, v]) => { if (colIds.has(k)) { const x = String(v || "").slice(0, 4000); if (x) cells[k] = x; } });
           return { id: String(r?.id || "").slice(0, 40), cells };
         }).filter(r => r.id);
-        const fkey = body.name ? "infoflow:table:" + String(body.name).replace(/[^a-z0-9-]/gi, "").slice(0, 40) : "infoflow:table:v1";
+        // worker/spec/ tables are committed to the repo, never written to KV (Dec 3, 2026 cutover). The commit redeploys the
+        // worker (the deploy runs the spec checks first), so a save waits while a design build runs.
+        if (SPEC[tname]) {
+          if (!unpackInfoFlow({ columns, rows })) return json({ error: "Not saved: that table is not a flow graph (no node rows)", reason: "spec_invalid" }, 400);
+          const busy = await designBuildRunning(env);
+          if (busy) return json({ error: `Not saved: a design build is running (campaign ${busy}). Saving commits ${SPEC[tname].path} and redeploys the worker, which would stop that build — save again once it finishes.`, reason: "design_build_running" }, 409);
+          const at = Date.now();
+          try {
+            const c = await specRepoCommit(env, tname, () => ({ columns, rows, at }), `${SPEC[tname].label} tab: save (${rows.length} rows)`);
+            return json({ success: true, saved: rows.length, at, path: c.path, commit: c.commit, live: "when the worker redeploys from this commit (about 2 minutes; the deploy checks the spec first)" });
+          } catch (e) { return json({ error: "Not saved: " + e.message, reason: "spec_commit_failed" }, 409); }
+        }
+        const fkey = governanceKey;
         await env.TRADES.put(fkey, JSON.stringify({ columns, rows, at: Date.now() }));
-        if (GOVERNANCE_TABLES.has(fkey)) GOVERNING_FLOW_CACHE = null;
         return json({ success: true, saved: rows.length });
       }
 

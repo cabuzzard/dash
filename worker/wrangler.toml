@@ -4,7 +4,13 @@ compatibility_date = "2024-01-01"
 compatibility_flags = ["nodejs_als"]
 no_bundle = true
 find_additional_modules = true   # uploads kw-hub-ops.mjs (hub keyword rules, also loaded by the dash page)
-rules = [{ type = "ESModule", globs = ["kw-hub-ops.mjs", "flyout-map.mjs", "hub-structure-*.mjs", "newsletter-methodology.mjs", "digest-memory.mjs", "digest-records.mjs"] }]
+rules = [
+  { type = "ESModule", globs = ["kw-hub-ops.mjs", "flyout-map.mjs", "hub-structure-*.mjs", "newsletter-methodology.mjs", "digest-memory.mjs", "digest-records.mjs"] },
+  # worker/spec/ — the governing source (Dec 3, 2026 cutover). Bundled at deploy as Text modules: worker.js imports each file
+  # as a string (SPEC_FLOW_JSON, SPEC_ASSET_FLOW_JSON, SPEC_FLOW_MD). The schema/*.md files are docs, not uploaded.
+  # fallthrough keeps wrangler's default Text rule (*.txt/*.html/*.sql, e.g. kw-schema.sql) applying as before.
+  { type = "Text", globs = ["spec/flow.json", "spec/asset-flow.json", "spec/flow.md"], fallthrough = true },
+]
 
 [vars]
 # Secrets: NOTION_TOKEN, SESSION_TOKEN, ANTHROPIC_API_KEY (set via: npx wrangler secret put ANTHROPIC_API_KEY)

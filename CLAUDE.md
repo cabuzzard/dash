@@ -2,24 +2,25 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Governing source: the Information Flow Contract (read first)
+## Governing source: `worker/spec/` (read first)
 
-**Everything points to the Contract** (operator, 2026-12-03). Before any dash work that touches how information moves (research, keywords, titles, methods, assets, voice, design, publishing), read the **🗺️ Pipeline — Information Flow Contract** in Notion: https://app.notion.com/p/3c21f7d3a4bb81119dffef23153e97d7 (fetch with the Notion connector; it is ~95 KB, start with "The Entities — Authority and Development" at the end, then the stage you're touching).
+**Everything points to the spec in this repo** (cutover Dec 3, 2026, approved by the operator). The governing source is `worker/spec/`: `flow.json` (the Information Flow graph — the top authority, wins on conflict) and `flow.md` (the Contract prose). `worker/spec/README.md` says how the worker reads it, how it changes and what checks guard it. The Notion Contract page (https://app.notion.com/p/3c21f7d3a4bb81119dffef23153e97d7) is frozen history as of Dec 3, 2026: don't consult it as authority, don't edit it. Before any dash work that touches how information moves (research, keywords, titles, methods, assets, voice, design, publishing), read `worker/spec/flow.md` (~95 KB; start with "The Entities — Authority and Development" near the end, then the stage you're touching) and the graph.
 
-- **Authority order** (from the Contract): the Contract → the Graph (KV `infoflow:table:informationflowgraph`) → method writing specs (Current Methods contract / inputs / mapped) → Methods DB recipes → the Registry (Content Hubs 2 Keywords). Records (titles, products, assets, research) are inputs, not authority.
-- **This file, memory and docs/ restate or implement the Contract; they never override it.** On any conflict, the Contract wins — flag the conflict, don't silently pick.
-- **Don't create a parallel governing store** (a new "charter", schema file, KV key or .md) for something the Contract already places. Find where the Contract puts it and make code read that.
-- **Never change the Contract without the operator's yes, every time.** Draft the exact wording in chat, wait for the yes, then edit (add, don't rewrite) and fetch back to verify. A yes covers that one change only.
-- In the worker, prompts that need the flow use `getInformationFlowContext(env)`; writers go through `writeAsset` and the Current Methods row.
+- **Authority order** (on conflict): the Graph (`worker/spec/flow.json`) → the Contract (`worker/spec/flow.md`) → method writing specs (Current Methods contract / inputs / mapped, KV `infoflow:table:currentmethods`) → Methods DB recipes → the Registry (Content Hubs 2 Keywords). **Consultation order:** read the Contract first, then the Graph, then the writing spec. Records (titles, products, assets, research) are inputs, not authority.
+- **This file, memory and docs/ restate or implement the spec; they never override it.** On any conflict, the spec wins — flag the conflict, don't silently pick.
+- **Don't create a parallel governing store** (a new "charter", schema file, KV key or .md) for something the spec already places. Find where the spec puts it and make code read that.
+- **Never change the Contract (`worker/spec/flow.md`) without the operator's yes, every time.** Draft the exact wording in chat, wait for the yes, then edit (add, don't rewrite), commit and read it back. A yes covers that one change only. Graph changes are the operator's save in the Information Flow tab (PIN + governance unlock), which commits `flow.json`.
+- How each core Notion database is read and written (key → Notion property → type → text format → who writes → who reads): `worker/spec/schema/<database>.md`.
+- In the worker, the spec is bundled at deploy (`specTable`; `GET /spec` shows which version is live). Prompts that need the flow use `getInformationFlowContext(env)` (a fixed excerpt of `flow.md`); writers go through `writeAsset` and the Current Methods row.
 
 > **Deep history / incident write-ups live in `docs/`** to keep this file small (it's injected every turn):
 > `docs/flyout-addresses.md` (**an outside AI rewriting one flyout field — addresses + the worker `flyout` action**) · > `docs/page-versioning.md` (version bar + `?v=` rules — read before shipping any page/shared-JS change) · `docs/visual-brief.md` · `docs/hub-hosting-history.md` · `docs/notion-incidents.md` · `docs/strategy-changelog.md` · `docs/methods-titles-assets.md` · `docs/strategy-sequence-next.md` · `docs/lead-sourcing.md`
 
 ## Hub specs — the Contract governs
 
-The **Information Flow Contract** governs this repo: https://app.notion.com/p/3c21f7d3a4bb81119dffef23153e97d7
+The **Information Flow Contract** governs this repo: `worker/spec/flow.md`, under the graph `worker/spec/flow.json`, which wins on conflict. (The Notion page is frozen history since Dec 3, 2026.)
 
-Nothing in this repo overrides it. If anything here disagrees with the Contract, the Contract wins. Do not edit the Contract from here — changes to it go through the operator: draft wording in chat, operator says yes, then the Contract is edited and read back.
+Nothing in this repo overrides it. If anything here disagrees with the Contract, the Contract wins. Do not edit the Contract on your own — changes to it go through the operator: draft wording in chat, operator says yes, then `flow.md` is edited, committed and read back.
 
 ### The four schemas
 
@@ -30,9 +31,9 @@ A hub's spec is four schemas, not prose files:
 - **voice** — how it talks (tone, word rules, sentence patterns, structure)
 - **audience** — who it serves (the person, wants, pains, day, what they tried, what makes them say yes, never say)
 
-Schemas are additive: new fields are appended with new keys; existing keys are never renamed or repurposed. The worker reads the live field list, so it absorbs new fields without a code change.
+Schemas are additive: new fields are appended with new keys; existing keys are never renamed or repurposed. The worker MUST read the live field list; until the hardcoded lists are replaced, a new field type or rule kind it cannot handle generically needs a code change and fails closed.
 
-Each schema is defined in `docs/schemas/<name>.md` as JSON fields — the blank form. The filled values live in the hub's Notion Research record, fields matching that JSON exactly. One governing schema each; every hub gets a blank copy of the same schema, filled from that hub's information flow. These schema definitions are the proposed field list for the Contract's Research record — they become authority only when the Contract adopts them, through the operator's yes. Until then they are the draft, not a second governing store.
+Each schema is defined in `docs/schemas/<name>.md` as JSON fields — the blank form. The filled values live in the hub's Notion Research record, fields matching that JSON exactly. One governing schema each; every hub gets a blank copy of the same schema, filled from that hub's information flow. These schema definitions are the proposed field list for the Contract's Research record — they become authority only when the Contract adopts them, through the operator's yes. Until then they are the draft, not a second governing store. How the filled values sit in Notion (which property holds each key, in which text format) is `worker/spec/schema/research.md` — the database side, not these blank forms.
 
 ### Reconciling new discoveries
 
@@ -43,7 +44,7 @@ When writing, designing, or creating content for any hub asset or other hub reco
 1. Do all work from the hub's filled-in schema. Read the Research record; do not work from memory. New discoveries are reconciled against the Research record — see "Reconciling new discoveries".
 2. Never invent a value. A blank field stays blank.
 3. If a field is missing from the Research record, say so. Do not fill it. If research shows the missing field is a real gap the schema itself lacks, that is a schema extension — it goes through the reconcile-and-discuss route in "Reconciling new discoveries", not a silent fill.
-4. Never paste spec text into repo files. Repo files reference the schema; they do not copy it.
+4. Never paste spec text into repo files. Repo files reference the schema; they do not copy it. (Operator-approved exception, Dec 3, 2026: `tests/fixtures/spec/research-kits.json` is a dated snapshot of the 12 hub kits that the deploy check round-trips; nothing reads it as a source.)
 5. Reconcile, never silently overwrite — contradictions are surfaced as conflicts, and no value change or schema extension happens until the operator says yes in chat.
 
 ### Enforcement
@@ -536,12 +537,12 @@ Notion Asset Type options are being renamed to the Asset Flow graph's names, one
 
 ## Governing information flow (ratified Oct 20, 2026)
 
-The graph in the dash's **Information Flow tab** is the governing document for how information is created and saved in this tool. Its storage is the worker KV table `infoflow:table:informationflowgraph` — what the operator sees and edits in the tab is the authority.
+The graph in the dash's **Information Flow tab** is the governing document for how information is created and saved in this tool. Since the Dec 3, 2026 cutover it is stored in this repo as `worker/spec/flow.json`, with the Contract prose in `worker/spec/flow.md` (how it is read, changed and checked: `worker/spec/README.md`). The tab's save (PIN + governance unlock) commits `flow.json`; the worker runs the copy bundled at its last deploy. The old KV table `infoflow:table:informationflowgraph` is frozen history that no code reads.
 
 - The worker reads that graph and compiles it: the `getGoverningFlow` action returns the graph plus a structural digest. `buzz/information-flow.digest.md` is the compiled, human-readable rendering — it is generated from the graph, never edit it as a source.
 - AI (Claude, ChatGPT, Grok, Buzz) is a **filter, not a source**: present opinions as options to edit the source; never originate changes to the flow. Flow changes are made by the operator editing the graph in the tab.
 - New modals and save paths must consult the flow (via `getGoverningFlow`) and must not bypass the worker's flow guard or its refusal-and-repair holding (`flow:held:v1`). Enforcement stays advisory until the operator sets `flow:enforce:v1` in KV.
-- The `buzz/*.json` files are frozen audit snapshots. If they and the tab ever disagree, the tab wins.
+- The `buzz/*.json` files are frozen audit snapshots. If they and the spec ever disagree, the spec wins.
 
 
 ## Governing writing process (Oct 21, 2026)
@@ -576,13 +577,13 @@ Failures are active per-asset records at `hub:republish:held:<id>`, containing s
 
 ## Governance write gate (Oct 22, 2026)
 
-The table save handler protects exactly `infoflow:table:informationflowgraph`. Current Methods is the unlocked development Worksheet; its mapped writing checks are independent of this gate. Reads and ordinary tables are unchanged. Every governance save needs a purpose-bound HMAC unlock token, valid for 15 minutes, issued by `unlockGovernance` after verifying the operator code against secret `GOVERNANCE_CODE_HASH`. Unset or malformed secrets fail closed. Tokens exist only in page memory; code rotation invalidates existing unlocks. The normal dashboard session does not unlock governance.
+The table save handler protects exactly the Information Flow graph (`informationflowgraph`, committed to `worker/spec/flow.json` since Dec 3, 2026). Current Methods is the unlocked development Worksheet; its mapped writing checks are independent of this gate. Reads and ordinary tables are unchanged. Every governance save needs a purpose-bound HMAC unlock token, valid for 15 minutes, issued by `unlockGovernance` after verifying the operator code against secret `GOVERNANCE_CODE_HASH`. Unset or malformed secrets fail closed. Tokens exist only in page memory; code rotation invalidates existing unlocks. The normal dashboard session does not unlock governance.
 
 Locked attempts return HTTP 403 with `reason: governance_locked` and append timestamp, table key, SHA-256 payload hash, UTF-8 byte size and reason to `governance:attempts`. Payload contents, codes and tokens are never logged. `getGovernanceAttempts` returns the last 50 and total count. Dashboard controls appear beside the Information Flow graph only. The gate does not authorize contract changes: the operator approval lifecycle on the Notion Contract page still applies. See `docs/governance-operations.md` for private secret setup and recovery.
 
 ## Governance watcher (Oct 22, 2026)
 
-Daily at 00:30 UTC (sixth cron), `runGovernanceWatcher` snapshots raw Graph and Worksheet hashes, structural/mapping summaries, and Notion Contract/Methods metadata. It makes zero model calls and writes no observed authority or Notion content. Daily `governance:snapshots:YYYY-MM-DD` keys expire after 30 days. The legacy Methods database API id resolves the Methods data source metadata through existing Notion access. Failures produce a visible changed/error report; they never replace the baseline.
+Daily at 00:30 UTC (sixth cron), `runGovernanceWatcher` snapshots raw Graph and Worksheet hashes, structural/mapping summaries, and Notion Contract/Methods metadata. Since Dec 3, 2026 the Graph and Contract hashes are of the bundled `worker/spec/flow.json` and `flow.md`; the frozen Notion page's edit time is still watched. It makes zero model calls and writes no observed authority or Notion content. Daily `governance:snapshots:YYYY-MM-DD` keys expire after 30 days. The legacy Methods database API id resolves the Methods data source metadata through existing Notion access. Failures produce a visible changed/error report; they never replace the baseline.
 
 Build initialization calls `runGovernanceWatcher {seedIfMissing:true}` once; it seeds only a missing baseline, marked seeded:true with no operator approvedAt. Later snapshots never advance it. The Graph controls expose explicit baseline approval, protected by the same 15-minute unlock. Approval captures fresh server state, sets approvedAt, and clears the seeded marker. Locked approvals are refused and hash-logged. `getGovernanceReport` reads the report without model calls; every hash difference is reported, including content-only changes with identical structural counts. Nothing auto-reverts.
 
