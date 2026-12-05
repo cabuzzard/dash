@@ -4,12 +4,12 @@ The blank form for a hub's design. One governing schema; every hub gets a blank 
 
 Schemas are additive: new fields are appended with new keys; existing keys are never renamed or repurposed.
 
-Palette tokens and typography slots match `web/hub/hubs.design.json` (`tokens` and `fonts` per hub); spacing and components have no current source and stay blank until filled from a hub's information flow. Extended Dec 3, 2026 (E2–E11, operator-approved): the additional palette tokens and the typography scale come from the KV image spec (`color.*` and `type.*` remainders); image direction, format recipes, avoid, register, logo, motion, text overlay, and risk come from the KV image spec, the Research record, and `hubs.design.json` as mapped in the schema field inventory.
+Palette tokens and typography slots match `web/hub/hubs.design.json` (`tokens` and `fonts` per hub); spacing and components have no current source and stay blank until filled from a hub's information flow. Extended Dec 3, 2026 (E2–E11, operator-approved): the additional palette tokens and the typography scale come from the KV image spec (`color.*` and `type.*` remainders); image direction, format recipes, avoid, register, logo, motion, text overlay, and risk come from the KV image spec, the Research record, and `hubs.design.json` as mapped in the schema field inventory. Expanded Dec 4, 2026 (from the design scheme checklist): website layout and breakpoints, website motion, accessibility (focus states and alt text rules), the locked camera seed in image direction, and the visual-direction fields that translate the system to social surfaces — Instagram single posts and short video backgrounds. New fields start blank, filled from research.
 
 ```json
 {
   "schema": "design",
-  "version": 2,
+  "version": 3,
   "fields": {
     "palette": {
       "type": "object",
@@ -45,7 +45,7 @@ Palette tokens and typography slots match `web/hub/hubs.design.json` (`tokens` a
     "image_direction": {
       "type": "object",
       "description": "Image direction: how generated images should look.",
-      "fields": ["accents", "background", "camera", "cast", "composition", "expressions", "fill", "framing", "light", "line", "medium", "mood", "negative_space", "palette_use", "people", "poses", "props", "representation", "settings", "shading", "texture", "wardrobe"],
+      "fields": ["accents", "background", "camera", "cast", "composition", "expressions", "fill", "framing", "light", "line", "medium", "mood", "negative_space", "palette_use", "people", "poses", "props", "representation", "settings", "shading", "texture", "wardrobe", "seed"],
       "value_type": "string"
     },
     "format_recipes": {
@@ -85,6 +85,36 @@ Palette tokens and typography slots match `web/hub/hubs.design.json` (`tokens` a
     "risk": {
       "type": "string",
       "description": "The one aesthetic risk for this hub."
+    },
+    "layout": {
+      "type": "object",
+      "description": "Website layout: nav, hero, sections, footer, and responsive breakpoints.",
+      "keys": ["nav", "hero", "sections", "footer", "breakpoints"],
+      "value_type": "string"
+    },
+    "web_motion": {
+      "type": "object",
+      "description": "Website motion: transitions, hover states, scroll behavior — what moves and what stays still.",
+      "keys": ["transitions", "hover", "scroll"],
+      "value_type": "string"
+    },
+    "accessibility": {
+      "type": "object",
+      "description": "Accessibility rules: focus states and alt text rules. Contrast ratios live in the palette rule tokens.",
+      "keys": ["focus", "alt_text"],
+      "value_type": "string"
+    },
+    "instagram_single": {
+      "type": "object",
+      "description": "Visual direction for an Instagram single post (1:1 square): layout grid, type on the image, safe zones, thumbnail readability, and the look.",
+      "keys": ["layout_grid", "type", "safe_zones", "thumbnail", "look"],
+      "value_type": "string"
+    },
+    "short_video_bg": {
+      "type": "object",
+      "description": "Visual direction for a short video background (16:9): framing, light, color treatment, props, motion, and no people in the background itself.",
+      "keys": ["framing", "light", "color", "props", "motion", "people"],
+      "value_type": "string"
     }
   }
 }
