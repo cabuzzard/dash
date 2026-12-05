@@ -13,9 +13,13 @@ Palette tokens and typography slots match `web/hub/hubs.design.json` (`tokens` a
   "fields": {
     "palette": {
       "type": "object",
-      "description": "Palette in hex, one value per token.",
+      "description": "Palette: hex values per token for the hex tokens; the four rule tokens are written verbal rules, not hex. Both are kept — hex values are defined and the verbal rules stay.",
       "tokens": ["bg", "surface", "ink", "ink-head", "ink-soft", "line", "sea", "deep", "deep-ink", "accent", "paper", "primary", "highlight", "hero_tint", "image_bg", "contrast", "ratio", "dark_sections", "gradients"],
-      "value_type": "hex"
+      "value_type": "hex",
+      "hex_tokens": ["bg", "surface", "ink", "ink-head", "ink-soft", "line", "sea", "deep", "deep-ink", "accent", "paper", "primary", "highlight", "hero_tint", "image_bg"],
+      "rule_tokens": ["contrast", "ratio", "dark_sections", "gradients"],
+      "rule_value_type": "string",
+      "rule_tokens_description": "Written verbal rules: contrast is the WCAG ratio (e.g. AA 4.5:1 body, 3:1 large text); ratio is the palette split (e.g. 60 bg / 30 primary family / 10 accent); dark_sections names which sections are dark; gradients is none, or exactly where a gradient is used."
     },
     "typography": {
       "type": "object",
