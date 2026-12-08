@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home Services — one person for repairs, the yard, the pets, and the house while you're away (Northern California)</title>
-<meta name="description" content="Small repairs a contractor won't come for, seasonal yard work, pet and property care, and house-sitting while you travel — from one reliable person. Paid, work-trade, or a mix. Northern California.">
-<meta property="og:title" content="Home Services">
-<meta property="og:description" content="One person for the house stuff — small repairs, the yard, the pets, and watching the place while you're away. Northern California.">
+<title>Handyman in Concord &amp; the East Bay — Home Services | TV Hanging, Art Hanging, Furniture Assembly &amp; Small Repairs</title>
+<meta name="description" content="Handyman services in Concord &amp; the East Bay — TV hanging, art hanging, furniture assembly, drywall, doors, gutters and 50 small jobs, flat-quoted, every job under $1,000. Plus property caretaking and house watch.">
+<meta property="og:title" content="Home Services — Handyman, Concord &amp; the East Bay">
+<meta property="og:description" content="One handyman for the small jobs — TV hanging, art hanging, furniture assembly and 47 more, flat-quoted under $1,000. Concord &amp; the East Bay.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,13 +45,7 @@
    SHARED LAYOUT — do not edit per hub
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:84px} /* web-interface-guidelines 2026-11-20: anchors + focus land below the sticky header */
-a,button{touch-action:manipulation}
-h1,h2,h3{text-wrap:balance}
-.skip{position:absolute;left:1rem;top:-3rem;z-index:50;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-family:var(--font-mono);font-size:.8rem}
-.skip:focus{top:.75rem}
-.dispatch .d-date{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){a.card:hover,.btn:hover{transform:none}}
+html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);color:var(--ink);
   font-family:var(--font-body);font-size:1.0625rem;line-height:1.62;
@@ -213,18 +207,17 @@ a.card:hover{border-color:var(--sea);transform:translateY(-3px)}
   .hub-aside { order:2; }
   .hub-aside img, .hub-aside.ph { width:100%; max-width:340px; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:center; margin-inline:auto; }
 }
-.card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 12px;}
+.card-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 12px;}
 </style>
 </head>
 <body>
-<a class="skip" href="#top">Skip to content</a>
 
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="#top" id="brand"></a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" id="navToggle">☰</button>
     <nav class="nav" id="nav"></nav>
-    <a class="nav-cta" href="#report">Get in touch</a>
+    <a class="nav-cta" href="tel:+19259400014">Give me a call</a>
   </div>
 </header>
 
@@ -371,11 +364,11 @@ const HUB = {
   ],
 
   hero: {
-    eyebrow: "One person for the house stuff · Northern California",
-    headline: "Hand over the keys and stop thinking about it.",
-    sub: "Small repairs the contractor won't come for, the yard, the pets, and watching the place while you're away — from one reliable person. Paid, work-trade, or a mix.",
-    ctaPrimary:   { label: "Get the newsletter", href: "#report" },
-    ctaSecondary: { label: "Talk to us", href: "#talk" },
+    eyebrow: "Handyman · Concord & the East Bay",
+    headline: "Handyman work, done right the first time.",
+    sub: "TV hanging, art hanging, furniture assembly, drywall, doors, gutters — 50 small jobs, flat-quoted, every one under $1,000, across Concord and the East Bay. And when the house needs watching instead — caretaking, house checks, and work-trade stays — that's here too. Paid, work-trade, or a mix.",
+    ctaPrimary:   { label: "Give me a call", href: "tel:+19259400014" },
+    ctaSecondary: { label: "See all 50 jobs", href: "./handyman-services/" },
   },
 
   projectExperience: {
@@ -395,7 +388,7 @@ const HUB = {
   trips: {
     label: "Services",
     title: "What I do",
-    note: "Everything local, everything under the licensing threshold — bigger jobs I'll point you to a licensed contractor for.",
+    note: "Handyman work first — 50 small jobs, flat-quoted under $1,000 — plus caretaking and house watch for when you're away. Bigger jobs I'll point you to a licensed contractor for.",
     items: [],
     empty: {
       heading: "Services are being listed.",
@@ -459,7 +452,7 @@ const HUB = {
   },
 
   footer: {
-    tagline: "One reliable person for repairs, the yard, the pets, and the house while you're away. Northern California. Paid or work-trade.",
+    tagline: "Handyman services and property caretaking from one reliable person. Concord & the East Bay. Paid or work-trade.",
     legal: "© 2026 Home Services · Northern California",
     disclosure: "As an Amazon Associate, we earn from qualifying purchases. This site may also contain other affiliate links, and we may earn a commission at no additional cost to you.",
   },
@@ -512,7 +505,7 @@ function renderHero() {
 }
 function paintAside(id, url) {
   const el = document.getElementById(id); if (!el) return;
-  if (url) { el.innerHTML = id === "heroAside" ? `<img src="${esc(url)}" alt="" width="900" height="1200" fetchpriority="high">` : `<img src="${esc(url)}" alt="" width="900" height="1200" loading="lazy">`; el.className = "hub-aside"; }
+  if (url) { el.innerHTML = `<img src="${esc(url)}" alt="" loading="lazy">`; el.className = "hub-aside"; }
   else { el.innerHTML = ""; el.className = "hub-aside ph"; }
   el.hidden = false;
 }
@@ -555,7 +548,7 @@ async function renderHubJournal() {
     if (!items || !items.length) { if (sec) sec.style.display = 'none'; return; }
     if (sec) sec.style.display = '';
     body.innerHTML = `<div class="grid cols-3">` + items.map((it) => `
-      <a class="card" href="${esc(it.url)}">${it.image ? `<img class="card-img" src="${esc(it.image)}" alt="" width="1600" height="900" loading="lazy">` : ""}
+      <a class="card" href="${esc(it.url)}">${it.image ? `<img class="card-img" src="${esc(it.image)}" alt="" loading="lazy">` : ""}
         ${it.kicker ? `<span class="kicker">${esc(it.kicker)}</span>` : ""}
         <h3>${esc(it.title)}</h3>
         ${it.excerpt ? `<p>${esc(it.excerpt)}</p>` : ""}
@@ -590,7 +583,7 @@ async function renderHubArticles() {
     if (!items || !items.length) { if (sec) sec.style.display = 'none'; return; }
     if (sec) sec.style.display = '';
     body.innerHTML = `<div class="grid cols-3">` + items.map((it) => `
-      <a class="card" href="${esc(it.url)}">${it.image ? `<img class="card-img" src="${esc(it.image)}" alt="" width="1600" height="900" loading="lazy">` : ""}
+      <a class="card" href="${esc(it.url)}">${it.image ? `<img class="card-img" src="${esc(it.image)}" alt="" loading="lazy">` : ""}
         ${it.kicker ? `<span class="kicker">${esc(it.kicker)}</span>` : ""}
         <h3>${esc(it.title)}</h3>
         ${it.excerpt ? `<p>${esc(it.excerpt)}</p>` : ""}
@@ -768,7 +761,7 @@ async function renderHubOffers() {
     if (!items || !items.length) { if (sec) sec.style.display = 'none'; return; }
     if (sec) sec.style.display = '';
     body.innerHTML = `<div class="grid cols-3">` + items.map((it) => `
-      <a class="card" href="${esc(it.url)}">${it.image ? `<img class="card-img" src="${esc(it.image)}" alt="" width="1600" height="900" loading="lazy">` : ""}
+      <a class="card" href="${esc(it.url)}">${it.image ? `<img class="card-img" src="${esc(it.image)}" alt="" loading="lazy">` : ""}
         ${it.kicker ? `<span class="kicker">${esc(it.kicker)}</span>` : ""}
         <h3>${esc(it.title)}</h3>
         ${it.excerpt ? `<p>${esc(it.excerpt)}</p>` : ""}
@@ -889,28 +882,6 @@ async function renderHubOffers() {
     } catch (err) { msg.textContent = err.message; msg.className = "tk-msg err"; }
     finally { go.disabled = false; go.textContent = label; tok = ""; if (window.turnstile && wid !== null) window.turnstile.reset(wid); }
   });
-})();
-</script>
-<script>
-/* hub designer preview (2026-11-20): #preview=<base64 JSON {tokens,fonts}> restyles this page in place for Hub Dash 2 → 🎨 Design.
-   Only hex colors and plain font names are accepted; a normal visit has no #preview and nothing runs. */
-(function(){
-  function ap(){
-    var m=/#preview=([^&]+)/.exec(location.hash); if(!m) return;
-    try{
-      var d=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))), r=document.documentElement.style, t=d.tokens||{}, f=d.fonts||{};
-      Object.keys(t).forEach(function(k){ if(/^[a-z-]{2,12}$/.test(k) && /^#[0-9a-f]{3,8}$/i.test(t[k])) r.setProperty('--'+k,t[k]); });
-      var ok=function(x){ return typeof x==='string' && /^[A-Za-z0-9 ]{2,40}$/.test(x); }, fam=[f.display,f.body,f.mono].filter(ok);
-      if(fam.length){
-        var l=document.getElementById('dsPrevFonts'); if(!l){ l=document.createElement('link'); l.id='dsPrevFonts'; l.rel='stylesheet'; document.head.appendChild(l); }
-        l.href='https://fonts.googleapis.com/css2?'+fam.map(function(x){ return 'family='+x.replace(/ /g,'+')+':wght@400;500;600;700'; }).join('&')+'&display=swap';
-        if(ok(f.display)) r.setProperty('--font-display','"'+f.display+'", system-ui, sans-serif');
-        if(ok(f.body)) r.setProperty('--font-body','"'+f.body+'", system-ui, sans-serif');
-        if(ok(f.mono)) r.setProperty('--font-mono','"'+f.mono+'", ui-monospace, monospace');
-      }
-    }catch(e){}
-  }
-  ap(); addEventListener('hashchange',ap);
 })();
 </script>
 </body>
