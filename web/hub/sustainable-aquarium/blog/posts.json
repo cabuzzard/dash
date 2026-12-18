@@ -1,103 +1,109 @@
 [
-  {
-    "slug": "plan-access-first-power-pipework-and-filter-maintenance",
-    "title": "Plan Access First: Power, Pipework, and Filter Maintenance",
-    "intro": "Design every service point in from the start: reachable filters, unions, valves, labelled circuits, and pipework laid before the build.",
-    "date": "2026-12-18"
-  },
-  {
-    "slug": "how-long-does-a-regenerative-aquatic-system-take-to-establish",
-    "title": "How Long Does a Regenerative Aquatic System Take to Establish?",
-    "intro": "A larger regenerative aquatic system needs about 6 to 12 months to become productive, and longer to mature.",
-    "date": "2026-12-14"
-  },
-  {
-    "slug": "the-regenerative-aquatic-backyard",
-    "title": "The Regenerative Aquatic Backyard: It's a Pool, It's a Garden, It's a Farm, It's an Ecosystem",
-    "intro": "It's a pool. It's a garden. It's a farm. It's an ecosystem. A natural swimming pool, glass-separated Walstad gardens, gravel bogs, trout, catfish, prawns, chickens, and orchard in one Northern California backyard — separate loops, controlled connections, habitat as the filter.",
-    "date": "2026-12-14"
-  },
-  {
-    "slug": "chicken-duckweed-rain-fed-horse-trough",
-    "title": "Chicken Duckweed in a Rain-Fed Horse Trough",
-    "intro": "One wide horse trough, converted to store roof rain and grow duckweed for the hens. Rainwater alone has almost no nutrients, duckweed is a supplement not a complete ration, and overflow, mosquito, and escape control get built in from the start.",
-    "date": "2026-12-14"
-  },
-  {
-    "slug": "lighting-duration-is-not-the-whole-story-how-to-read-a-struggling-natu",
-    "title": "Lighting Duration Is Not the Whole Story: How to Read a Struggling Natural Tank as a System",
-    "intro": "When a young natural tank starts struggling, the instinct is to chase individual symptoms — trim the light timer, dose something for the ammonia, wait and watch. That instinct makes sense in a conventional filtered setup, where problems tend to be discrete and isolated. It doesn't work in a Walstad-",
-    "date": "2026-10-26",
-    "assetId": "4051f7d3a4bb811088c5d21961a5b858",
-    "contentHash": "bc3cc9087a018645f82bbb0399512f32bd8f8f743765a1775fec12eeb26755f2",
-    "contentEditedAt": "2026-10-26T18:36:00.000Z",
-    "refreshedAt": "2026-10-26T18:36:50.083Z"
-  },
-  {
-    "slug": "unwanted-aquarium-plants-and-fish-responsible-disposal-for-natural-tan",
-    "title": "Unwanted Aquarium Plants and Fish: Responsible Disposal for Natural Tank Keepers",
-    "intro": "If you're running a Walstad-method or natural planted tank, generic aquarium disposal guides don't cover your situation. You're not dealing with plastic decor or a bored goldfish — you're managing a living system that produces real surplus by design. Here's what to do with it, legally and responsibl",
-    "date": "2026-10-24",
-    "assetId": "4031f7d3a4bb8154be74ef01ca680558",
-    "contentHash": "b76927aa83001ed5868d80830aae63cbb0b780f2ef907416f18a89b28c0e7e72",
-    "contentEditedAt": "2026-10-24T03:14:00.000Z",
-    "refreshedAt": "2026-10-24T03:14:56.124Z"
-  },
-  {
-    "slug": "how-to-build-a-low-maintenance-natural-aquarium-at-home",
-    "title": "How to Build a Low-Maintenance Natural Aquarium at Home",
-    "intro": "You've probably watched a conventional tank long enough to recognise the pattern: weekly water changes, ammonia spikes, a filter full of media you half-understand, and a low-grade suspicion that something is always quietly dying. The Walstad method promises a way out of that loop — soil substrate, d",
-    "date": "2026-10-23",
-    "assetId": "4021f7d3a4bb813f8d0cd13e13b04221",
-    "contentHash": "ac88d2ae709e108df6ba816f4eb7803ba9149dfefad383c210e5e802f702e228",
-    "contentEditedAt": "2026-10-23T18:41:00.000Z",
-    "refreshedAt": "2026-10-23T18:41:31.578Z"
-  },
-  {
-    "slug": "walstad-method-build-a-self-sustaining-planted-aquarium",
-    "title": "Walstad Method: Build a Self-Sustaining Planted Aquarium",
-    "intro": "You have probably kept a conventional tank before — or you are researching one now — and the maintenance picture does not add up. Weekly water changes, liquid fertilisers, a canister filter full of media you half-understand, and a low-grade dread that something is quietly dying. The Walstad method i",
-    "date": "2026-10-23",
-    "assetId": "4021f7d3a4bb8137a582cec43e9e9943",
-    "contentHash": "367b83f48dec23284e3070ae8f32e2fc46f4d50620067bfbbad2bcce208bd8b9",
-    "contentEditedAt": "2026-10-23T18:39:00.000Z",
-    "refreshedAt": "2026-10-23T18:39:51.132Z"
-  },
-  {
-    "slug": "walstad-dirted-tank-problems-you-can-fix-at-home",
-    "title": "Walstad & Dirted Tank Problems You Can Fix at Home",
-    "intro": "You followed the method — soil down, capped with gravel, planted densely, lights on a timer — and something still went sideways. The water turned the wrong colour, algae crept across every surface, or a fish that looked fine yesterday is now gasping at the surface. The frustration is specific: you d",
-    "date": "2026-10-23",
-    "assetId": "4021f7d3a4bb8178b512f9fd69142c26"
-  },
-  {
-    "slug": "tank-diagnosis",
-    "title": "Start Your Natural Aquarium",
-    "intro": "You've read the forums. You've watched the videos. And you still aren't sure whether a Walstad tank will actually work in your living room, with your tap water, in the container you already have. That gap between method and your specific setup is exactly what this consultation closes — a written pla",
-    "date": "2026-10-22",
-    "assetId": "4001f7d3a4bb81b88485dbb4814c1114",
-    "contentHash": "2cb8c4f0e49f3687324c61ed1bacbc6c876f6dc24256e1ed04a4b206f8adfd14",
-    "contentEditedAt": "2026-10-22T22:38:00.000Z",
-    "refreshedAt": "2026-10-22T22:38:19.093Z"
-  },
-  {
-    "slug": "biogenerative-installation-feasibility-design",
-    "title": "Know If Your Living Water System Is Buildable Before You Break Ground",
-    "intro": "You can picture the system. A constructed wetland on the back of the property. A living filtration installation integrated with building drainage. An ecological water landscape that runs on biology rather than machinery. The concept is solid — you understand biological cycles, substrate chemistry, a",
-    "date": "2026-10-22",
-    "assetId": "4011f7d3a4bb81cd8315d42d42e1d4db",
-    "contentHash": "4fbef7205237566ecd70e5c9523f1b1fd303fc2dbaef3a22aa9430c2b61f68a2",
-    "contentEditedAt": "2026-10-22T22:33:00.000Z",
-    "refreshedAt": "2026-10-22T22:33:38.154Z"
-  },
-  {
-    "slug": "corporate-aquarium-design-installation",
-    "title": "Corporate Aquarium Design & Installation",
-    "intro": "A living aquarium is one of the few design features that actively improves with time — but only if it was specified correctly from day one. This is a practitioner-led design, installation, and care-planning service for commercial interiors: offices, hotel lobbies, restaurant environments, reception ",
-    "date": "2026-10-22",
-    "assetId": "4011f7d3a4bb81ebba25f509074e6a3b",
-    "contentHash": "7a495480c24dbf6d38991d437e93abb805d6c24ecd13eb8e931c756bf3b107f8",
-    "contentEditedAt": "2026-10-22T22:31:00.000Z",
-    "refreshedAt": "2026-10-22T22:31:23.551Z"
-  }
+ {
+  "slug": "plan-access-first-at-landscape-scale",
+  "title": "Plan Access First, at Landscape Scale: Pipework, Power, and Filter Maintenance",
+  "intro": "Design every service point in from the start: reachable filters and pump vaults, labelled valves and circuits, pipework laid before planting.",
+  "date": "2026-12-18"
+ },
+ {
+  "slug": "plan-access-first-power-pipework-and-filter-maintenance",
+  "title": "Plan Access First: Power, Pipework, and Filter Maintenance",
+  "intro": "Design every service point in from the start: reachable filters, unions, valves, labelled circuits, and pipework laid before the build.",
+  "date": "2026-12-18"
+ },
+ {
+  "slug": "how-long-does-a-regenerative-aquatic-system-take-to-establish",
+  "title": "How Long Does a Regenerative Aquatic System Take to Establish?",
+  "intro": "A larger regenerative aquatic system needs about 6 to 12 months to become productive, and longer to mature.",
+  "date": "2026-12-14"
+ },
+ {
+  "slug": "the-regenerative-aquatic-backyard",
+  "title": "The Regenerative Aquatic Backyard: It's a Pool, It's a Garden, It's a Farm, It's an Ecosystem",
+  "intro": "It's a pool. It's a garden. It's a farm. It's an ecosystem. A natural swimming pool, glass-separated Walstad gardens, gravel bogs, trout, catfish, prawns, chickens, and orchard in one Northern California backyard \u2014 separate loops, controlled connections, habitat as the filter.",
+  "date": "2026-12-14"
+ },
+ {
+  "slug": "chicken-duckweed-rain-fed-horse-trough",
+  "title": "Chicken Duckweed in a Rain-Fed Horse Trough",
+  "intro": "One wide horse trough, converted to store roof rain and grow duckweed for the hens. Rainwater alone has almost no nutrients, duckweed is a supplement not a complete ration, and overflow, mosquito, and escape control get built in from the start.",
+  "date": "2026-12-14"
+ },
+ {
+  "slug": "lighting-duration-is-not-the-whole-story-how-to-read-a-struggling-natu",
+  "title": "Lighting Duration Is Not the Whole Story: How to Read a Struggling Natural Tank as a System",
+  "intro": "When a young natural tank starts struggling, the instinct is to chase individual symptoms \u2014 trim the light timer, dose something for the ammonia, wait and watch. That instinct makes sense in a conventional filtered setup, where problems tend to be discrete and isolated. It doesn't work in a Walstad-",
+  "date": "2026-10-26",
+  "assetId": "4051f7d3a4bb811088c5d21961a5b858",
+  "contentHash": "bc3cc9087a018645f82bbb0399512f32bd8f8f743765a1775fec12eeb26755f2",
+  "contentEditedAt": "2026-10-26T18:36:00.000Z",
+  "refreshedAt": "2026-10-26T18:36:50.083Z"
+ },
+ {
+  "slug": "unwanted-aquarium-plants-and-fish-responsible-disposal-for-natural-tan",
+  "title": "Unwanted Aquarium Plants and Fish: Responsible Disposal for Natural Tank Keepers",
+  "intro": "If you're running a Walstad-method or natural planted tank, generic aquarium disposal guides don't cover your situation. You're not dealing with plastic decor or a bored goldfish \u2014 you're managing a living system that produces real surplus by design. Here's what to do with it, legally and responsibl",
+  "date": "2026-10-24",
+  "assetId": "4031f7d3a4bb8154be74ef01ca680558",
+  "contentHash": "b76927aa83001ed5868d80830aae63cbb0b780f2ef907416f18a89b28c0e7e72",
+  "contentEditedAt": "2026-10-24T03:14:00.000Z",
+  "refreshedAt": "2026-10-24T03:14:56.124Z"
+ },
+ {
+  "slug": "how-to-build-a-low-maintenance-natural-aquarium-at-home",
+  "title": "How to Build a Low-Maintenance Natural Aquarium at Home",
+  "intro": "You've probably watched a conventional tank long enough to recognise the pattern: weekly water changes, ammonia spikes, a filter full of media you half-understand, and a low-grade suspicion that something is always quietly dying. The Walstad method promises a way out of that loop \u2014 soil substrate, d",
+  "date": "2026-10-23",
+  "assetId": "4021f7d3a4bb813f8d0cd13e13b04221",
+  "contentHash": "ac88d2ae709e108df6ba816f4eb7803ba9149dfefad383c210e5e802f702e228",
+  "contentEditedAt": "2026-10-23T18:41:00.000Z",
+  "refreshedAt": "2026-10-23T18:41:31.578Z"
+ },
+ {
+  "slug": "walstad-method-build-a-self-sustaining-planted-aquarium",
+  "title": "Walstad Method: Build a Self-Sustaining Planted Aquarium",
+  "intro": "You have probably kept a conventional tank before \u2014 or you are researching one now \u2014 and the maintenance picture does not add up. Weekly water changes, liquid fertilisers, a canister filter full of media you half-understand, and a low-grade dread that something is quietly dying. The Walstad method i",
+  "date": "2026-10-23",
+  "assetId": "4021f7d3a4bb8137a582cec43e9e9943",
+  "contentHash": "367b83f48dec23284e3070ae8f32e2fc46f4d50620067bfbbad2bcce208bd8b9",
+  "contentEditedAt": "2026-10-23T18:39:00.000Z",
+  "refreshedAt": "2026-10-23T18:39:51.132Z"
+ },
+ {
+  "slug": "walstad-dirted-tank-problems-you-can-fix-at-home",
+  "title": "Walstad & Dirted Tank Problems You Can Fix at Home",
+  "intro": "You followed the method \u2014 soil down, capped with gravel, planted densely, lights on a timer \u2014 and something still went sideways. The water turned the wrong colour, algae crept across every surface, or a fish that looked fine yesterday is now gasping at the surface. The frustration is specific: you d",
+  "date": "2026-10-23",
+  "assetId": "4021f7d3a4bb8178b512f9fd69142c26"
+ },
+ {
+  "slug": "tank-diagnosis",
+  "title": "Start Your Natural Aquarium",
+  "intro": "You've read the forums. You've watched the videos. And you still aren't sure whether a Walstad tank will actually work in your living room, with your tap water, in the container you already have. That gap between method and your specific setup is exactly what this consultation closes \u2014 a written pla",
+  "date": "2026-10-22",
+  "assetId": "4001f7d3a4bb81b88485dbb4814c1114",
+  "contentHash": "2cb8c4f0e49f3687324c61ed1bacbc6c876f6dc24256e1ed04a4b206f8adfd14",
+  "contentEditedAt": "2026-10-22T22:38:00.000Z",
+  "refreshedAt": "2026-10-22T22:38:19.093Z"
+ },
+ {
+  "slug": "biogenerative-installation-feasibility-design",
+  "title": "Know If Your Living Water System Is Buildable Before You Break Ground",
+  "intro": "You can picture the system. A constructed wetland on the back of the property. A living filtration installation integrated with building drainage. An ecological water landscape that runs on biology rather than machinery. The concept is solid \u2014 you understand biological cycles, substrate chemistry, a",
+  "date": "2026-10-22",
+  "assetId": "4011f7d3a4bb81cd8315d42d42e1d4db",
+  "contentHash": "4fbef7205237566ecd70e5c9523f1b1fd303fc2dbaef3a22aa9430c2b61f68a2",
+  "contentEditedAt": "2026-10-22T22:33:00.000Z",
+  "refreshedAt": "2026-10-22T22:33:38.154Z"
+ },
+ {
+  "slug": "corporate-aquarium-design-installation",
+  "title": "Corporate Aquarium Design & Installation",
+  "intro": "A living aquarium is one of the few design features that actively improves with time \u2014 but only if it was specified correctly from day one. This is a practitioner-led design, installation, and care-planning service for commercial interiors: offices, hotel lobbies, restaurant environments, reception ",
+  "date": "2026-10-22",
+  "assetId": "4011f7d3a4bb81ebba25f509074e6a3b",
+  "contentHash": "7a495480c24dbf6d38991d437e93abb805d6c24ecd13eb8e931c756bf3b107f8",
+  "contentEditedAt": "2026-10-22T22:31:00.000Z",
+  "refreshedAt": "2026-10-22T22:31:23.551Z"
+ }
 ]
