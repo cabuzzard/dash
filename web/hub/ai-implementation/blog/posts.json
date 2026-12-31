@@ -1,8 +1,18 @@
 [
   {
+    "slug": "the-integrated-business-tech-stack",
+    "title": "The Integrated Business Tech Stack",
+    "intro": "Most businesses do not have a marketing problem. They have a stack problem. The tools were bought one at a time, for one job at a time, and nobody ever connected them into a line. The integrated business tech stack is that line, in six stages \u2014 Content, Production, Distribution, Traffic, Conversion, Onboarding \u2014 and the weakest stage sets the return on all the others.",
+    "date": "2026-12-31",
+    "assetId": "4471f7d3a4bb810fa212c3a558dde91f",
+    "contentHash": "f9670201f5d94ef3c57a8f8b9599cb57b1b4aed173dbba2443d934a24d5754bb",
+    "contentEditedAt": "2026-12-31T09:37:00.000Z",
+    "refreshedAt": "2026-12-31T09:37:00.000Z"
+  },
+  {
     "slug": "fractional-ai-operations-get-an-ai-systems-partner-without-hiring",
     "title": "Fractional AI Operations: Get an AI Systems Partner Without Hiring",
-    "intro": "You've got AI tools running. A scheduler, ChatGPT open in a tab, maybe a contractor you brief manually every week. The content exists in pieces. What doesn't exist is a system — and you're the thing holding the pieces together. The moment your attention moves, output stalls. You already know this is",
+    "intro": "You've got AI tools running. A scheduler, ChatGPT open in a tab, maybe a contractor you brief manually every week. The content exists in pieces. What doesn't exist is a system \u2014 and you're the thing holding the pieces together. The moment your attention moves, output stalls. You already know this is",
     "date": "2026-11-21",
     "assetId": "4021f7d3a4bb817cafa6d460366c2a46",
     "contentHash": "af571a722321066b65d1cc0ad52890cf77ef057a327b10f6dcbbcf7d7fd9fac6",
@@ -12,7 +22,7 @@
   {
     "slug": "ai-content-partner",
     "title": "Fractional AI Operations: Your AI Systems Partner Without the Full-Time Hire",
-    "intro": "You have the tools. You have some content. What you do not have is a system — and right now, you are the system. Every brief, every approval, every manual handoff runs through you, and the whole operation stalls the moment your attention goes somewhere else.\n\nThat is not an AI problem. That is an op",
+    "intro": "You have the tools. You have some content. What you do not have is a system \u2014 and right now, you are the system. Every brief, every approval, every manual handoff runs through you, and the whole operation stalls the moment your attention goes somewhere else.\n\nThat is not an AI problem. That is an op",
     "date": "2026-11-21",
     "assetId": "4001f7d3a4bb8145bb6afa30c7bc35b6",
     "contentHash": "371c1590ee8289252a33cdf361e5b6c63985635a235dab175a74d1bab9f4f72e",
@@ -22,7 +32,7 @@
   {
     "slug": "ai-operations-partner",
     "title": "AI Automation Services for Small Businesses",
-    "intro": "You Googled \"done-for-you AI automation\" at 11pm because you already know the tools exist. You've seen what they can do. The gap isn't knowledge — it's that nobody has built the thing inside your actual business and left it running.\n\nThat's the difference between knowing automation works and having ",
+    "intro": "You Googled \"done-for-you AI automation\" at 11pm because you already know the tools exist. You've seen what they can do. The gap isn't knowledge \u2014 it's that nobody has built the thing inside your actual business and left it running.\n\nThat's the difference between knowing automation works and having ",
     "date": "2026-11-21",
     "assetId": "4001f7d3a4bb81b1bc52c0df8abced05",
     "contentHash": "5ebf15b1c0b3fe507598cd841ddf810a6411a8daeb55b7821da331e6159a7d1e",
@@ -42,7 +52,7 @@
   {
     "slug": "the-one-system-alternative-why-business-owners-are-replacing-multi-age",
     "title": "The One-System Alternative: Why Business Owners Are Replacing Multi-Agency Stacks With a Single AI-Powered Marketing Operation",
-    "intro": "If you're running three or four marketing agencies right now, the problem isn't which one to swap out. It's that the model itself is broken — and every vendor you add makes it worse, not better.",
+    "intro": "If you're running three or four marketing agencies right now, the problem isn't which one to swap out. It's that the model itself is broken \u2014 and every vendor you add makes it worse, not better.",
     "date": "2026-10-23",
     "assetId": "4021f7d3a4bb815cb027dd13da81bbfb",
     "contentHash": "55fc0028115587d958b399cec7131f2422c5777b4f28e3b396249880c9920373",
@@ -52,7 +62,7 @@
   {
     "slug": "the-ai-audit-you-haven-t-done-yet-how-to-find-the-revenue-leaks-hiding",
     "title": "The AI Audit You Haven't Done Yet: How to Find the Revenue Leaks Hiding Inside Your Existing Marketing Stack",
-    "intro": "You have a CRM. You run paid ads. You post on social. And you still cannot tell where your leads are going. The problem is almost never the tools — it is the gaps between them. This is the diagnostic that maps those gaps, names what they are costing you, and tells you what to fix first — without hir",
+    "intro": "You have a CRM. You run paid ads. You post on social. And you still cannot tell where your leads are going. The problem is almost never the tools \u2014 it is the gaps between them. This is the diagnostic that maps those gaps, names what they are costing you, and tells you what to fix first \u2014 without hir",
     "date": "2026-10-23",
     "assetId": "4021f7d3a4bb81d3a294de99ee7eb1d5",
     "contentHash": "48194e349c75463cd4a348652da0806bcb69428c6fe77f0dd893019db661d529",
@@ -61,8 +71,8 @@
   },
   {
     "slug": "your-ai-tools-are-running-so-why-is-your-content-operation-still-broke",
-    "title": "Your AI Tools Are Running — So Why Is Your Content Operation Still Broken?",
-    "intro": "You have AI tools running. The content is still inconsistent. The strategy still lives in your head. And every week, you sit down to figure out why the stack you paid for isn't compounding into anything. That is not a tool problem. That is an operations problem — and it is exactly what no AI tool ve",
+    "title": "Your AI Tools Are Running \u2014 So Why Is Your Content Operation Still Broken?",
+    "intro": "You have AI tools running. The content is still inconsistent. The strategy still lives in your head. And every week, you sit down to figure out why the stack you paid for isn't compounding into anything. That is not a tool problem. That is an operations problem \u2014 and it is exactly what no AI tool ve",
     "date": "2026-10-23",
     "assetId": "4021f7d3a4bb8153b356e88e06f247ca",
     "contentHash": "2084d716d61e27efdfcc75e116fee21bc79c10e9d652a82e33ed95d2c80b6136",
@@ -72,14 +82,14 @@
   {
     "slug": "ai-lead-generation-cost-vs-hiring-an-agency-what-to-expect",
     "title": "AI Lead Generation Cost vs. Hiring an Agency: What to Expect",
-    "intro": "You are already spending money on lead generation — or you are about to. Maybe you have an agency retainer, a few tool subscriptions, and a manual follow-up process that depends entirely on you being available. You have read enough about AI to suspect it could help, but every conversation about it e",
+    "intro": "You are already spending money on lead generation \u2014 or you are about to. Maybe you have an agency retainer, a few tool subscriptions, and a manual follow-up process that depends entirely on you being available. You have read enough about AI to suspect it could help, but every conversation about it e",
     "date": "2026-10-23",
     "assetId": "4021f7d3a4bb81b59ce6d88f4b5cd959"
   },
   {
     "slug": "ai-lead-generation-what-pays-off-vs-what-wastes-money",
     "title": "AI Lead Generation: What Pays Off vs. What Wastes Money",
-    "intro": "You are already spending money on lead generation — ads, an agency retainer, a handful of tools that each promised to fix a different problem. Now every vendor in the market is telling you AI is the answer. Some of them are right. A lot of them are selling you a feature disguised as a system. The di",
+    "intro": "You are already spending money on lead generation \u2014 ads, an agency retainer, a handful of tools that each promised to fix a different problem. Now every vendor in the market is telling you AI is the answer. Some of them are right. A lot of them are selling you a feature disguised as a system. The di",
     "date": "2026-10-23",
     "assetId": "4021f7d3a4bb8137838fd5495678b72c"
   }
