@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Sitting, Compared and Covered — Property Care &amp; House Sitting in Concord &amp; the East Bay</title>
+<meta name="description" content="House sitting, compared and covered — property care &amp; house sitting in Concord &amp; the East Bay. Pet care in your own home while you travel, pets kept on their routine.">
+<meta property="og:title" content="House Sitting, Compared and Covered — Property Care &amp; House Sitting in Concord &amp; the East Bay">
+<meta property="og:description" content="House sitting, compared and covered — property care &amp; house sitting in Concord &amp; the East Bay. Pet care in your own home while you travel, pets kept on their routine.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap');
+:root { --bg:#f4f2ec; --ink:#22201c; --accent:#35526b; --cta:#c9531f; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hanken Grotesk", system-ui, sans-serif; line-height:1.7; }
+header.site { max-width:1100px; margin:0 auto; padding:22px 24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; border-bottom:1px solid color-mix(in srgb, var(--ink) 15%, transparent); }
+header.site .brand { color:var(--ink); text-decoration:none; font-family:"Familjen Grotesk", system-ui, sans-serif; font-weight:700; font-size:1.15rem; margin-right:auto; }
+header.site nav { display:flex; gap:18px; flex-wrap:wrap; }
+header.site nav a { color:var(--ink); opacity:.75; text-decoration:none; font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; }
+header.site nav a:hover, header.site nav a[aria-current] { opacity:1; color:var(--accent); }
+.wrap { max-width:760px; margin:0 auto; padding:40px 24px 80px; }
+h1, h2, h3 { font-family:"Familjen Grotesk", system-ui, sans-serif; color:var(--ink); line-height:1.25; }
+h1 { font-size:2.3rem; margin:0 0 18px; }
+h2 { font-size:1.45rem; margin:40px 0 14px; color:var(--accent); }
+h3 { font-size:1.15rem; margin:28px 0 10px; }
+p, li { font-size:1.08rem; }
+p { margin:0 0 18px; }
+ul { margin:0 0 18px; padding-left:1.2em; }
+li { margin-bottom:6px; }
+a { color:var(--accent); }
+.lede { font-size:1.2rem; opacity:.85; margin-bottom:28px; }
+.note { border:1px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius:10px; padding:14px 18px; font-size:1rem; }
+.cta a { display:inline-block; background:var(--cta); color:#fff; padding:14px 28px; border-radius:999px; text-decoration:none; font-weight:700; margin-top:14px; }
+footer.site { max-width:1100px; margin:0 auto; padding:24px; border-top:1px solid color-mix(in srgb, var(--ink) 15%, transparent); font-size:.85rem; opacity:.7; }
+@media (max-width:640px) { h1 { font-size:1.8rem; } }
+
+.work-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:18px; }
+.work-grid figure { margin:0; }
+.work-grid img { width:100%; height:230px; object-fit:cover; border-radius:14px; border:1px solid var(--line); display:block; }
+.work-grid figcaption { font-size:13.5px; color:var(--ink-soft); margin-top:7px; }
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="../">Home Services</a><nav id="subnav"><a href="../">Home</a><a href="../house-sitting/" aria-current="page">House Sitting</a></nav></header>
+
+<main class="wrap">
+<h1>House Sitting, Compared and Covered — Property Care &amp; House Sitting in Concord &amp; the East Bay</h1>
+<p>Boarding costs more than your own lodging.</p>
+<p>The dog comes home stressed from the kennel.</p>
+<p>And the other option is handing your keys to a stranger.</p>
+<p>If you own pets and you travel, you already know the three bad choices. These comparison guides exist to sort out the fourth one: a sitter in your own home, your pets on their own routine, chosen well.</p>
+<p>The guides compare the house sitting platforms side by side — how each one verifies sitters, how the reviews actually work, which membership is worth paying for in your situation, and what gets a new sitter chosen instead of rejected without a reason. Whether you are a homeowner screening hard before anyone gets your keys, a solo traveler trying to travel without paying for lodging, a retiree with no fixed return date, or a brand-new sitter stuck in the catch-22 where reviews need sits and sits need reviews, there is a comparison here written for your angle.</p>
+<p>And when a platform sit falls through — or you would rather skip the platform entirely — the guides lead to a local option: property care and house sitting service in Concord &amp; the East Bay. Pet care in your own home while you travel, pets kept on their routine, from an ID-checked, review-proven local sitter. Short local sits, long trips, time away with no fixed end — covered close to home.</p>
+<p>Start with the comparison for your situation. Then, if you want it handled locally:</p>
+<p class="cta"><a href="tel:+19255902258">Call (925) 590-2258</a></p>
+</main>
+<footer class="site">Home Services · General Services LLC · Concord &amp; the East Bay</footer>
+<script>
+// the hub's current Sub Pages (pages added after this one was built show here too)
+fetch('../pages.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(list => {
+  if (!Array.isArray(list) || !list.length) return;
+  const here = "house-sitting", nav = document.getElementById('subnav'), e = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  nav.innerHTML = '<a href="../">Home</a>' + list.filter(x => x && /^[a-z0-9-]+$/.test(x.slug || '')).map(x => '<a href="../' + x.slug + '/"' + (x.slug === here ? ' aria-current="page"' : '') + '>' + e(x.label || x.title) + '</a>').join('');
+}).catch(() => {});
+</script>
+</body>
+</html>

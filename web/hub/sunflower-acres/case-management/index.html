@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunflower Acres Case Management — Real Caregiver Stories, Interview First</title>
+<meta name="description" content="These are the stories caregivers tell when someone finally asks.">
+<meta property="og:title" content="Sunflower Acres Case Management — Real Caregiver Stories, Interview First">
+<meta property="og:description" content="These are the stories caregivers tell when someone finally asks.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS — EDIT PER HUB
+   Change colour / type / logo here. Everything below this block
+   is shared layout and must stay identical across every hub.
+   Also swap the Google Fonts <link> above to match --font-*.
+   ============================================================ */
+:root{
+  --bg:        #fdfaf0;   /* warm sunlight on a clear day */
+  --surface:   #ffffff;   /* raised card */
+  --ink:       #29230f;   /* rich soil brown-black — high contrast on purpose */
+  --ink-head:  #29230f;   /* headings (h1-h3) — defaults to --ink */
+  --ink-soft:  #675e44;   /* secondary text */
+  --line:      #e6dfc8;   /* hairline */
+  --sea:       #3c6b30;   /* primary — leaf green */
+  --deep:      #21301a;   /* dark leaf band */
+  --deep-ink:  #e9edd6;   /* text on --deep */
+  --accent:    #a86011;   /* deep seed-head gold — carries white button text; used once, loudly */
+  --paper:     #ffffff;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:    "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono:    "Space Mono", ui-monospace, monospace;
+
+  --logo-text: "Sunflower Acres";
+  --logo-img:  none;
+}
+
+/* ============================================================
+   SHARED LAYOUT — do not edit per hub
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px} /* web-interface-guidelines 2026-11-20: anchors + focus land below the sticky header */
+a,button{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+.skip{position:absolute;left:1rem;top:-3rem;z-index:50;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-family:var(--font-mono);font-size:.8rem}
+.skip:focus{top:.75rem}
+.dispatch .d-date{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){a.card:hover,.btn:hover{transform:none}}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:1.0625rem;line-height:1.62;
+  font-weight:400;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:2px}
+
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+.eyebrow{
+  font-family:var(--font-mono);font-weight:700;
+  font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--sea);
+}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.04;letter-spacing:-.015em;color:var(--ink-head)}
+
+.site-head{
+  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-top:3px solid var(--sea);border-bottom:1px solid var(--line);
+}
+.site-head .wrap{display:flex;align-items:center;gap:1.5rem;height:64px}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand .brand-mark{height:26px;width:auto}
+.nav{margin-left:auto;display:flex;gap:1.6rem}
+.nav a{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft)}
+.nav a:hover{color:var(--ink)}
+.nav-cta{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;padding:.5rem .85rem;border:1px solid var(--sea);border-radius:999px;color:var(--sea);
+}
+.nav-cta:hover{background:var(--sea);color:var(--bg)}
+.nav-toggle{display:none}
+
+.ribbon{background:var(--deep);overflow:hidden}
+.ribbon-track{
+  display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;padding:.7rem 0;
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--deep-ink);
+}
+.ribbon-track span{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap}
+.ribbon-track span::before{content:"";width:7px;height:7px;background:color-mix(in srgb,var(--accent) 72%,#fff);border-radius:1px;transform:rotate(45deg);flex:none}
+
+.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5rem);background:color-mix(in srgb,var(--sea) 7%,var(--bg));border-bottom:4px solid var(--sea)}
+.hero .eyebrow{display:inline-block;margin-bottom:1.4rem;background:var(--sea);color:var(--bg);padding:.42rem .8rem;border-radius:999px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.8rem);max-width:16ch}
+.hero p{margin-top:1.5rem;max-width:46ch;font-size:1.15rem;color:var(--ink-soft)}
+.hero-actions{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.btn{
+  font-family:var(--font-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:none;
+  padding:.95rem 1.5rem;border-radius:999px;background:var(--accent);color:#fff;
+  transition:transform .12s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-ghost{background:none;color:var(--ink);border:1px solid var(--line);padding:.95rem 1.5rem}
+.btn-ghost:hover{border-color:var(--ink)}
+
+.sec{padding:clamp(3rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--sea)}
+.sec-head .eyebrow{flex:none}
+.sec-note{color:var(--ink-soft);max-width:42ch;margin-left:auto;text-align:right;font-size:.95rem}
+
+.grid{display:grid;gap:1.25rem}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.grid.cols-2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sea);border-radius:4px 4px 14px 14px;
+  padding:1.5rem;display:flex;flex-direction:column;gap:.65rem;text-decoration:none;color:inherit;
+  transition:border-color .15s ease,transform .15s ease;
+}
+a.card:hover{border-color:var(--sea);transform:translateY(-3px)}
+.card .kicker{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+.card h3{font-size:1.22rem;font-weight:600}
+.card p{font-size:.95rem;color:var(--ink-soft)}
+.card .more{margin-top:auto;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+
+.dispatch{border-top:1px solid var(--line)}
+.dispatch li{list-style:none;border-bottom:1px solid var(--line)}
+.dispatch a{display:grid;grid-template-columns:5.5rem 1fr auto;gap:1.25rem;align-items:baseline;padding:1.1rem 0;text-decoration:none}
+.dispatch a:hover .d-title{color:var(--sea)}
+.dispatch .d-date{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-soft)}
+.dispatch .d-title{font-family:var(--font-display);font-size:1.1rem;font-weight:500}
+.dispatch .d-src{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+
+.empty{
+  border:1px dashed var(--line);border-radius:14px;padding:2.25rem 1.75rem;
+  color:var(--ink-soft);font-size:1rem;max-width:52ch;
+}
+.empty strong{display:block;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.05rem;margin-bottom:.4rem}
+
+.report{background:var(--deep);color:var(--deep-ink);border:none}
+.report .eyebrow{color:color-mix(in srgb,#ffffff 60%,var(--sea))}
+.report h2{color:#fff;max-width:18ch}
+.report p{color:var(--deep-ink);max-width:44ch;margin-top:1rem}
+.signup{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem;max-width:520px}
+.signup input[type=email]{
+  flex:1 1 240px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);
+  color:#fff;font:inherit;padding:.95rem 1.1rem;border-radius:999px;
+}
+.signup input[type=email]::placeholder{color:rgba(255,255,255,.5)}
+.signup .btn{flex:0 0 auto}
+.signup-note{margin-top:.9rem;font-size:.82rem;color:rgba(255,255,255,.55)}
+.report-link{margin-top:.7rem}
+.report-link a{color:#fff;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.05em;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px}
+.report-link a:hover{border-color:#fff}
+.form-msg{margin-top:1rem;font-family:var(--font-mono);font-size:.8rem;letter-spacing:.04em}
+.form-msg.ok{color:#8fe3b0}.form-msg.err{color:#ff9b7a}
+.cf-turnstile{margin-top:.25rem}
+
+.elsewhere .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+.elsewhere .eyebrow{flex:none}
+.social-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.social-row a{
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);
+}
+.social-row a:hover{border-color:var(--ink);color:var(--ink)}
+
+.site-foot{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:baseline}
+.site-foot .f-brand{font-family:var(--font-display);font-weight:700}
+.site-foot small{color:var(--ink-soft);font-size:.85rem;display:block;margin-top:.3rem;max-width:40ch}
+.site-foot .f-legal{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);letter-spacing:.05em}
+.site-foot .f-email{display:inline-block;margin-top:.5rem;font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);letter-spacing:.05em;text-decoration:none}
+.site-foot .f-email:hover{text-decoration:underline}
+.site-foot .f-disclosure{font-family:var(--font-mono);font-size:.68rem;color:var(--ink-soft);letter-spacing:.03em;opacity:.75;margin-top:.75rem;max-width:70ch}
+
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+}
+
+@media (max-width:860px){
+  .grid.cols-3{grid-template-columns:1fr 1fr}
+  .sec-note{display:none}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);margin:0}
+  .nav.open{display:flex}
+  .nav a{padding:1rem 1.25rem;border-top:1px solid var(--line)}
+  .site-head .wrap{gap:.75rem}
+  .nav-cta{order:2;margin-left:auto}
+  .nav-toggle{order:3;display:inline-flex;background:none;border:1px solid var(--line);border-radius:8px;width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem}
+  .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+  .dispatch a{grid-template-columns:1fr;gap:.3rem}
+  .dispatch .d-src{display:none}
+}
+.hero .wrap, .sec.report .wrap { display:grid; gap:1.8rem; }
+.hub-aside { margin:0; align-self:center; }
+.hub-aside img { display:block; width:100%; height:auto; border-radius:14px; }
+.hub-aside.ph { aspect-ratio:4/3; border-radius:14px; background:linear-gradient(135deg, var(--sea) 0%, var(--accent) 100%); opacity:.30; }
+@media (min-width:820px){
+  .hero .wrap, .sec.report .wrap { grid-template-columns: minmax(0,2fr) minmax(0,1fr); align-items:center; }
+  .hub-aside { order:2; }
+  .hub-aside img, .hub-aside.ph { width:100%; max-width:340px; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:center; margin-inline:auto; }
+}
+.card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 12px;}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Sunflower Acres</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" id="navToggle">☰</button>
+    <nav class="nav" id="nav"><a href="../#trips">Visit</a><a href="../#report">Free guide</a><a href="../#journal">Journal</a></nav>
+    <a class="nav-cta" href="../#report">Free guide</a>
+  </div>
+</header>
+
+<div class="ribbon" aria-hidden="true"><div class="wrap"><div class="ribbon-track"><span>Step-free throughout</span><span>Accessible parking &amp; restrooms</span><span>Loaner wheelchairs on site</span><span>Companion enters free</span><span>Sensory-friendly hours</span><span>Concord, CA</span></div></div></div>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hub-main">
+      <h1>Sunflower Acres Case Management — Real Caregiver Stories, Interview First</h1>
+      <p>These are the stories caregivers tell when someone finally asks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p>&quot;My siblings won&#x27;t help&quot; → named jobs handed out, decisions made without waiting.<br>&quot;They don&#x27;t see what a Tuesday requires&quot; → the family seeing the real scope of the work.<br>&quot;I feel completely alone in this&quot; → accompanied by people who get it.<br>&quot;Caregiving is eating my savings&quot; → paid-care programs, benefits, a plan.<br>&quot;Nobody trained me, and I&#x27;m doing medical tasks&quot; → knowing how to do them safely.<br>&quot;I keep leaving work early&quot; → keeping the job and career intact.<br>&quot;Constantly pressed for time&quot; → coordination that isn&#x27;t all in one head.<br>&quot;My own health is going under&quot; → caring for myself without guilt.<br>&quot;40-plus hours a week of care&quot; → real respite: hours of the week back.</p>
+      <p>Sunflower Acres tells these stories as they are lived — by adult daughters coordinating a parent&#x27;s care, by working caregivers holding a job at the same time, by dementia caregivers, by spouses, by people five-plus years in, by rural caregivers far from services, and by the home-care and direct-care professionals who do this work every day.</p>
+      <p>Behind the stories is the offer: Sunflower Acres case management. It starts with an interview — your situation, in your words, first. From there, the coordination, the programs and benefits, the respite, and the plan get built around the real scope of your week, not the version everyone else imagines.</p>
+      <p><strong>Case management inquiry — interview first.</strong></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div class="f-brand">Sunflower Acres</div>
+      <small>A working flower farm in Concord, California, built step-free so everyone gets the same day out — and a program helping others do the same.</small>
+      <a class="f-email" href="../privacy/">Privacy policy</a>
+    </div>
+    <div class="f-legal">© 2026 Sunflower Acres · Concord, CA</div>
+  </div>
+  <div class="f-disclosure">As an Amazon Associate, we earn from qualifying purchases. This site may also contain other affiliate links, and we may earn a commission at no additional cost to you.</div>
+</footer>
+
+<script>
+document.getElementById("navToggle").addEventListener("click", function (e) {
+  var nav = document.getElementById("nav");
+  var open = nav.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", String(open));
+});
+</script>
+</body>
+</html>
